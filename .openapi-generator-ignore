@@ -2,7 +2,7 @@
 README.md
 CLAUDE.md
 LICENSE
-justfile
+scripts/**
 campfire.json
 .github/**
 package.json

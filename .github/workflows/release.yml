@@ -32,8 +32,8 @@ jobs:
           # Do not auto-cache. packageManager is pnpm, which today's setup-node
           # ignores, and false keeps a later bump from restoring a store here.
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec tsc
+      - run: pnpm install --frozen-lockfile --no-trust-lockfile
+      - run: pnpm run check
       - name: Get version
         id: version
         # A block scalar, not a one-liner. The previous form escaped its inner quotes
