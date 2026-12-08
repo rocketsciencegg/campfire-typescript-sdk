@@ -27,7 +27,16 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc"
+    "build": "node scripts/build.ts",
+    "gen:fetch-spec": "node scripts/gen-fetch-spec.ts",
+    "gen:sdk": "node scripts/gen-sdk.ts",
+    "gen:refresh": "node scripts/gen-refresh.ts",
+    "check": "node scripts/check.ts",
+    "ops:install-jdk": "node scripts/ops.ts install-jdk",
+    "ops:clean": "node scripts/ops.ts clean",
+    "ops:lint-spec": "node scripts/ops.ts lint-spec",
+    "ops:feedback-package": "node scripts/ops.ts feedback-package",
+    "ops:smoke-live": "node scripts/ops.ts smoke-live"
   },
   "dependencies": {
     "axios": "^1.21.1"

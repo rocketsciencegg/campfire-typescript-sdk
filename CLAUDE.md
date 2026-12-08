@@ -9,21 +9,24 @@ Auto-generated TypeScript SDK for the [Campfire API](https://api.meetcampfire.co
 ## Build Commands
 
 ```bash
-pnpm install           # pnpm 12.25.1; dependencies from pnpm-lock.yaml
-pnpm run build         # Compile TypeScript to dist/
-just refresh           # Download Campfire's spec, apply scripts/fix_spec.py, write campfire.patch, regenerate + compile
-just build             # Full regeneration: generate SDK from campfire.json OpenAPI spec + compile
-just lint-spec         # Speakeasy lint of campfire.json
-just compile           # Compile TypeScript only (no regeneration)
-just install-jdk       # Install OpenJDK via Homebrew (macOS). Not `install`: app repos use that name for pnpm install.
-just clean             # Remove dist/ directory
+pnpm install                 # pnpm 12.25.1; dependencies from pnpm-lock.yaml
+pnpm run build               # Compile TypeScript to dist/. Does not regenerate or publish.
+pnpm run check               # CI gate: build, committed dist/ must match, every request sets Authorization
+pnpm run gen:refresh         # Download Campfire's spec, apply scripts/fix_spec.py, write campfire.patch, regenerate + compile
+pnpm run gen:sdk             # Regenerate from campfire.json and compile
+pnpm run gen:fetch-spec      # Download Campfire's published spec to campfire.upstream.json
+pnpm run ops:lint-spec       # Speakeasy lint of campfire.json
+pnpm run ops:install-jdk     # Install OpenJDK via Homebrew (macOS). The JDK is for OpenAPI Generator.
+pnpm run ops:clean           # Remove dist/
+pnpm run ops:feedback-package # Zip the spec feedback for Campfire
+pnpm run ops:smoke-live      # Read-only live check. Needs CAMPFIRE_API_KEY.
 ```
 
 There are **no tests, linting, or formatting** configured. Source files contain `/* tslint:disable */` / `/* eslint-disable */` markers from the generator.
 
 ## Architecture
 
-All TypeScript source files in the root directory are **auto-generated** from the OpenAPI spec. Do not manually edit these files — changes will be overwritten on next `just build`.
+All TypeScript source files in the root directory are **auto-generated** from the OpenAPI spec. Do not manually edit these files — changes will be overwritten on next `pnpm run gen:sdk`.
 
 | File | Purpose |
 |------|---------|
@@ -47,14 +50,14 @@ All TypeScript source files in the root directory are **auto-generated** from th
 - `CustomFieldsApi` — custom field definitions
 
 **Key files that are NOT auto-generated:**
-- `justfile` — build/generation orchestration
-- `campfire.upstream.json` — Campfire's published spec, untouched (`just fetch-spec`, from `https://api.meetcampfire.com/api/schema/?format=json`)
+- `package.json` scripts and `scripts/*.ts` — build, generation, the CI gate, and one-off commands. `node` runs the TypeScript directly
+- `campfire.upstream.json` — Campfire's published spec, untouched (`pnpm run gen:fetch-spec`, from `https://api.meetcampfire.com/api/schema/?format=json`)
 - `campfire.json` — the spec the SDK is generated from: `campfire.upstream.json` after `scripts/fix_spec.py`. Never hand-edit it; add a named step to the script, so the next refresh keeps the fix
-- `campfire.patch` — `diff -u campfire.upstream.json campfire.json`, written by `just spec-diff`. This is what we send Campfire
-- `scripts/feedback_package.sh` (`just feedback-package`) and `feedback/README.md` — the zip we send Campfire, and its README. The `campfire-refresh` skill has the full refresh → release → package procedure
+- `campfire.patch` — `diff -u campfire.upstream.json campfire.json`, written by `pnpm run gen:refresh`. This is what we send Campfire
+- `scripts/feedback_package.sh` (`pnpm run ops:feedback-package`) and `feedback/README.md` — the zip we send Campfire, and its README. The `campfire-refresh` skill has the full refresh → release → package procedure
 - `scripts/fix_spec.py` — every fix we apply to Campfire's spec, each with its reason and a count of what it touched. A step that touches nothing after a refresh is a fix Campfire adopted; delete it
 
-Speakeasy lint (`just lint-spec`) gives 0 errors. The warnings left are expected: boolean `exclusiveMinimum`/`exclusiveMaximum` (valid OAS 3.0.3; Speakeasy wants the 3.1 form), optional request bodies whose schema has no required field, and free-form error objects Speakeasy does not support.
+Speakeasy lint (`pnpm run ops:lint-spec`) gives 0 errors. The warnings left are expected: boolean `exclusiveMinimum`/`exclusiveMaximum` (valid OAS 3.0.3; Speakeasy wants the 3.1 form), optional request bodies whose schema has no required field, and free-form error objects Speakeasy does not support.
 - `.openapi-generator-ignore` — controls which files the generator preserves
 - `.github/` — CI/CD workflows and Dependabot config
 - `LICENSE` — MIT license
