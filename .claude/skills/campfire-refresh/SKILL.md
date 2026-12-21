@@ -18,15 +18,15 @@ Report to the user before you change anything. Call out anything that changes SD
 ## 2. Regenerate and open the PR
 
 1. `git checkout -b <branch>` off an up-to-date `main`.
-2. `just refresh` (download → fix → `campfire.patch` → generate → compile). It must compile clean.
-   Then `just check-auth`: every request must set the `Authorization` header (CI runs it too).
+2. `pnpm run gen:refresh` (download → fix → `campfire.patch` → generate → compile). It must compile clean.
+   Then `pnpm run check`: every request must set the `Authorization` header (CI runs the same gate).
 3. `git diff api.ts` to find breaking signature changes.
 4. `npm version <x.y.z> --no-git-tag-version`. Major for a breaking signature change, minor for additions only.
 5. Commit with `feat!:` (breaking) or `feat:`, listing what Campfire changed. Push, `gh pr create`, `gh pr checks <n> --watch`.
 
 ## 3. Merge and release
 
-Before the merge, test against the real API: `CAMPFIRE_API_KEY=<key> just smoke-live` (read-only; it needs 200 with the key and 401 or 403 without). The user runs it, or provides the key; do not go looking for it.
+Before the merge, test against the real API: `CAMPFIRE_API_KEY=<key> pnpm run ops:smoke-live` (read-only; it needs 200 with the key and 401 or 403 without). The user runs it, or provides the key; do not go looking for it.
 
 The auto-mode classifier blocks `gh pr merge` ("Merge Without Review") even when the user approves in chat. Do not retry it. Ask the user to run `! gh pr merge <n> --squash --delete-branch` themselves.
 

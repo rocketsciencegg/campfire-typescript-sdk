@@ -3,10 +3,11 @@
 
     python3 scripts/fix_spec.py campfire.upstream.json campfire.json
 
-campfire.upstream.json is Campfire's spec exactly as downloaded (`just fetch-spec`), so
-`just spec-diff` (campfire.patch) is always the full list of what we changed, and is what we send
-back to Campfire. Every fix below is a named step that prints how many places it touched; a step
-that touches nothing on a fresh download is a fix Campfire has adopted, and can be deleted.
+campfire.upstream.json is Campfire's spec exactly as downloaded (`pnpm run gen:fetch-spec`), so
+the patch `pnpm run gen:refresh` writes (campfire.patch) is always the full list of what we changed,
+and is what we send back to Campfire. Every fix below is a named step that prints how many places it
+touched; a step that touches nothing on a fresh download is a fix Campfire has adopted, and can be
+deleted.
 
 Python, not Node, because `json.dumps(indent=4, ensure_ascii=False)` writes Campfire's file byte
 for byte (Node turns `50000.0` into `50000`). So the patch holds only real changes and applies

@@ -36,7 +36,7 @@ console.log(accounts.data);
 
 All API calls require an API key passed via `Configuration.apiKey` with the `Token` prefix (e.g. `Token your-api-key-here`). The key is sent in the `Authorization` header.
 
-Do not use v2.0.0 through v5.0.0. Campfire's spec declared no security scheme in that period, so those builds ignore `Configuration.apiKey`, send no `Authorization` header, and every call returns 401. `scripts/fix_spec.py` restores the scheme, and `just check-auth` (run in CI) fails the build if any request goes out without the header.
+Do not use v2.0.0 through v5.0.0. Campfire's spec declared no security scheme in that period, so those builds ignore `Configuration.apiKey`, send no `Authorization` header, and every call returns 401. `scripts/fix_spec.py` restores the scheme, and `pnpm run check` (the CI gate) fails the build if any request goes out without the header.
 
 ## API Classes
 
@@ -76,19 +76,19 @@ pnpm run build
 Generated from `campfire.json` using [OpenAPI Generator](https://openapi-generator.tech/) v7.19.0 (`typescript-axios`).
 
 ```bash
-just install-jdk # OpenJDK via Homebrew (macOS). Not `install`: app repos use that name for pnpm install.
-just refresh     # Download Campfire's spec, apply our fixes, regenerate + compile
-just build       # Regenerate + compile from campfire.json
-just lint-spec   # Lint campfire.json with Speakeasy
-just compile     # TypeScript only
+pnpm run ops:install-jdk # OpenJDK via Homebrew (macOS). The JDK is for OpenAPI Generator.
+pnpm run gen:refresh     # Download Campfire's spec, apply our fixes, regenerate + compile
+pnpm run gen:sdk         # Regenerate + compile from campfire.json
+pnpm run ops:lint-spec   # Lint campfire.json with Speakeasy
+pnpm run build           # TypeScript only
 ```
 
-`campfire.upstream.json` is Campfire's published spec exactly as downloaded. `campfire.json` is that spec after `scripts/fix_spec.py`, which fixes validation problems (empty response descriptions, undefined tags, nullable enums) and fills a few missing summaries. Each fix in the script says why it exists, and `campfire.patch` (`just spec-diff`) is the full set of changes, as a patch Campfire can apply to their own copy.
+`campfire.upstream.json` is Campfire's published spec exactly as downloaded. `campfire.json` is that spec after `scripts/fix_spec.py`, which fixes validation problems (empty response descriptions, undefined tags, nullable enums) and fills a few missing summaries. Each fix in the script says why it exists, and `campfire.patch` (written by `pnpm run gen:refresh`) is the full set of changes, as a patch Campfire can apply to their own copy.
 
 ## Generated Files
 
 All `.ts` source files and `docs/` are auto-generated. Do not edit manually.
-Custom files (README, justfile, .github/, CLAUDE.md) are protected via `.openapi-generator-ignore`.
+Custom files (README, scripts/, .github/, CLAUDE.md) are protected via `.openapi-generator-ignore`.
 
 ## License
 

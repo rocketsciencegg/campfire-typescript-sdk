@@ -1,7 +1,7 @@
 // Live check against Campfire's real API before a release. Read-only: one GET with the key,
 // one GET without it. Needs CAMPFIRE_API_KEY (the bare key, without the "Token " prefix).
 //
-//   CAMPFIRE_API_KEY=... node scripts/smoke-live.mjs
+//   CAMPFIRE_API_KEY=... pnpm run ops:smoke-live
 
 import { createRequire } from 'node:module';
 
