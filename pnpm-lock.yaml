@@ -183,6 +183,7 @@ settings:
 
 overrides:
   follow-redirects@^1.16.0: 1.16.2
+  form-data@>=4.0.0 <4.0.7: 4.0.7
 
 importers:
 
@@ -384,8 +385,8 @@ packages:
       debug:
         optional: true
 
-  form-data@4.0.6:
-    resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
 
   function-bind@1.1.2:
@@ -519,7 +520,7 @@ snapshots:
   axios@1.22.0(debug@4.4.3):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3)
-      form-data: 4.0.6
+      form-data: 4.0.7
       https-proxy-agent: 5.0.1
     transitivePeerDependencies:
       - debug
@@ -565,7 +566,7 @@ snapshots:
     optionalDependencies:
       debug: 4.4.3
 
-  form-data@4.0.6:
+  form-data@4.0.7:
     dependencies:
       asynckit: 0.4.0
       combined-stream: 1.0.8
