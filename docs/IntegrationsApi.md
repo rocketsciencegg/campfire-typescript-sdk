@@ -13,7 +13,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**integrationsApiV1WebhookUpdate**](#integrationsapiv1webhookupdate) | **PUT** /integrations/api/v1/webhook/{id} | Update Webhook|
 
 # **integrationsApiV1WebhookCreate**
-> Webhook integrationsApiV1WebhookCreate(webhook)
+> Webhook integrationsApiV1WebhookCreate(webhookRequest)
 
 
 ### Example
@@ -22,16 +22,16 @@ All URIs are relative to *https://api.meetcampfire.com*
 import {
     IntegrationsApi,
     Configuration,
-    Webhook
+    WebhookRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
-let webhook: Webhook; //
+let webhookRequest: WebhookRequest; //
 
 const { status, data } = await apiInstance.integrationsApiV1WebhookCreate(
-    webhook
+    webhookRequest
 );
 ```
 
@@ -39,7 +39,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **webhook** | **Webhook**|  | |
+| **webhookRequest** | **WebhookRequest**|  | |
 
 
 ### Return type
@@ -48,7 +48,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -98,7 +98,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -148,7 +148,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookEventsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -191,7 +191,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -216,18 +216,18 @@ This endpoint does not have any parameters.
 import {
     IntegrationsApi,
     Configuration,
-    PatchedWebhook
+    PatchedWebhookRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedWebhook: PatchedWebhook; // (optional)
+let patchedWebhookRequest: PatchedWebhookRequest; // (optional)
 
 const { status, data } = await apiInstance.integrationsApiV1WebhookPartialUpdate(
     id,
-    patchedWebhook
+    patchedWebhookRequest
 );
 ```
 
@@ -235,7 +235,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookPartialUpdate
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedWebhook** | **PatchedWebhook**|  | |
+| **patchedWebhookRequest** | **PatchedWebhookRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -245,7 +245,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookPartialUpdate
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -295,7 +295,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -311,7 +311,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsApiV1WebhookUpdate**
-> Webhook integrationsApiV1WebhookUpdate(webhook)
+> Webhook integrationsApiV1WebhookUpdate(webhookRequest)
 
 
 ### Example
@@ -320,18 +320,18 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookRetrieve(
 import {
     IntegrationsApi,
     Configuration,
-    Webhook
+    WebhookRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
 let id: number; // (default to undefined)
-let webhook: Webhook; //
+let webhookRequest: WebhookRequest; //
 
 const { status, data } = await apiInstance.integrationsApiV1WebhookUpdate(
     id,
-    webhook
+    webhookRequest
 );
 ```
 
@@ -339,7 +339,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **webhook** | **Webhook**|  | |
+| **webhookRequest** | **WebhookRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -349,7 +349,7 @@ const { status, data } = await apiInstance.integrationsApiV1WebhookUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 

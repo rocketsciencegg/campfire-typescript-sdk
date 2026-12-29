@@ -7,17 +7,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
 **contacts** | [**Array&lt;VendorContact&gt;**](VendorContact.md) |  | [optional] [default to undefined]
-**parentName** | **string** |  | [readonly] [default to undefined]
-**stripeConnectionName** | **string** |  | [readonly] [default to undefined]
-**stripeConnectionEntity** | **number** |  | [readonly] [default to undefined]
-**stripeConnectionPortalUrl** | **string** |  | [readonly] [default to undefined]
-**stripeConnectionPortalEnabled** | **boolean** |  | [readonly] [default to undefined]
-**stripeConnectionInvoicingEnabled** | **boolean** |  | [readonly] [default to undefined]
-**vendorCustomField1Name** | **string** |  | [readonly] [default to undefined]
-**paymentTermNameDisplay** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**parentName** | **string** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionName** | **string** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionEntity** | **number** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionPortalUrl** | **string** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionPortalEnabled** | **boolean** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionInvoicingEnabled** | **boolean** |  | [optional] [readonly] [default to undefined]
+**vendorCustomField1Name** | **string** |  | [optional] [readonly] [default to undefined]
+**paymentTermNameDisplay** | **string** |  | [optional] [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **searchVector** | **string** |  | [readonly] [default to undefined]
 **searchText** | **string** |  | [readonly] [default to undefined]
 **campfireId** | **string** |  | [readonly] [default to undefined]
@@ -73,8 +73,7 @@ Name | Type | Description | Notes
 **terms** | [**TermsEnum**](TermsEnum.md) |  | [optional] [default to undefined]
 **invoiceLabels** | **any** |  | [optional] [default to undefined]
 **invoiceLanguage** | **string** |  | [optional] [default to undefined]
-**lineageArray** | **Array&lt;string&gt;** | Pre-computed lineage array from root to this vendor | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
+**lineageArray** | **Array&lt;string&gt;** | Pre-computed lineage array from root to this vendor | [readonly] [default to undefined]
 **parent** | **number** |  | [optional] [default to undefined]
 **stripeConnection** | **number** |  | [optional] [default to undefined]
 **defaultExpenseCategory** | **number** |  | [optional] [default to undefined]
@@ -156,7 +155,6 @@ const instance: Vendor = {
     invoiceLabels,
     invoiceLanguage,
     lineageArray,
-    customer,
     parent,
     stripeConnection,
     defaultExpenseCategory,

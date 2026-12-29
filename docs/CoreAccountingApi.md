@@ -44,6 +44,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**coaApiTagBulkSearchCreate**](#coaapitagbulksearchcreate) | **POST** /coa/api/tag/bulk-search | Bulk Search Custom Dimensions by Name|
 |[**coaApiTransactionList**](#coaapitransactionlist) | **GET** /coa/api/transaction | List Chart Transactions|
 |[**coaApiTransactionMatchesBulkAcceptCreate**](#coaapitransactionmatchesbulkacceptcreate) | **POST** /coa/api/transaction-matches/bulk-accept | Bulk Accept Suggestions|
+|[**coaApiTransactionMatchesReviewPageRetrieve**](#coaapitransactionmatchesreviewpageretrieve) | **GET** /coa/api/transaction-matches/review-page | Next page of pending transaction matches|
 |[**coaApiTransactionPartialUpdate**](#coaapitransactionpartialupdate) | **PATCH** /coa/api/transaction/{id} | Partial Update Chart Transaction|
 |[**coaApiTransactionRetrieve**](#coaapitransactionretrieve) | **GET** /coa/api/transaction/{id} | Retrieve Chart Transaction|
 |[**coaApiTransactionUpdate**](#coaapitransactionupdate) | **PUT** /coa/api/transaction/{id} | Update Chart Transaction|
@@ -64,6 +65,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**deleteTransactionMatch**](#deletetransactionmatch) | **DELETE** /coa/api/transaction-matches/{id} | Delete Transaction Match|
 |[**discoverTransactionMatchCandidates**](#discovertransactionmatchcandidates) | **GET** /coa/api/transaction-matches/candidates | Discover bill or invoice match candidates for a bank transaction|
 |[**getChartTransactionTotals**](#getcharttransactiontotals) | **GET** /coa/api/transaction/totals | Get Chart Transaction Totals|
+|[**getChartTransactionTransferCounterpart**](#getcharttransactiontransfercounterpart) | **GET** /coa/api/transaction/{id}/transfer-counterpart | Find the other side of a transfer|
 |[**getFixedAssetAutomation**](#getfixedassetautomation) | **GET** /coa/api/fixed-asset-automation/{id} | Retrieve Fixed Asset Automation|
 |[**getFixedAssetAutomationMatch**](#getfixedassetautomationmatch) | **GET** /coa/api/fixed-asset-automation-match/{id} | Retrieve Fixed Asset Automation Match|
 |[**getTransactionMatch**](#gettransactionmatch) | **GET** /coa/api/transaction-matches/{id} | Retrieve Transaction Match|
@@ -119,7 +121,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -130,12 +132,12 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | Bulk update queued for asynchronous processing; no response body. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiBudgetsAccountsCreate**
-> BudgetAccount coaApiBudgetsAccountsCreate(budgetAccount)
+> BudgetAccount coaApiBudgetsAccountsCreate()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -145,18 +147,18 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     CoreAccountingApi,
     Configuration,
-    BudgetAccount
+    BudgetAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let budgetPk: number; // (default to undefined)
-let budgetAccount: BudgetAccount; //
+let budgetAccountRequest: BudgetAccountRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiBudgetsAccountsCreate(
     budgetPk,
-    budgetAccount
+    budgetAccountRequest
 );
 ```
 
@@ -164,7 +166,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **budgetAccount** | **BudgetAccount**|  | |
+| **budgetAccountRequest** | **BudgetAccountRequest**|  | |
 | **budgetPk** | [**number**] |  | defaults to undefined|
 
 
@@ -174,7 +176,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -227,7 +229,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -259,7 +261,7 @@ const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let budgetPk: number; // (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 
@@ -276,7 +278,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **budgetPk** | [**number**] |  | defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 
@@ -287,7 +289,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -312,7 +314,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsList(
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedBudgetAccount
+    PatchedBudgetAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -320,12 +322,12 @@ const apiInstance = new CoreAccountingApi(configuration);
 
 let budgetPk: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedBudgetAccount: PatchedBudgetAccount; // (optional)
+let patchedBudgetAccountRequest: PatchedBudgetAccountRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiBudgetsAccountsPartialUpdate(
     budgetPk,
     id,
-    patchedBudgetAccount
+    patchedBudgetAccountRequest
 );
 ```
 
@@ -333,7 +335,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedBudgetAccount** | **PatchedBudgetAccount**|  | |
+| **patchedBudgetAccountRequest** | **PatchedBudgetAccountRequest**|  | |
 | **budgetPk** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -344,7 +346,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -397,7 +399,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -413,7 +415,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiBudgetsAccountsUpdate**
-> BudgetAccount coaApiBudgetsAccountsUpdate(budgetAccount)
+> BudgetAccount coaApiBudgetsAccountsUpdate()
 
 
 ### Example
@@ -422,7 +424,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsRetrieve(
 import {
     CoreAccountingApi,
     Configuration,
-    BudgetAccount
+    BudgetAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -430,12 +432,12 @@ const apiInstance = new CoreAccountingApi(configuration);
 
 let budgetPk: number; // (default to undefined)
 let id: number; // (default to undefined)
-let budgetAccount: BudgetAccount; //
+let budgetAccountRequest: BudgetAccountRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiBudgetsAccountsUpdate(
     budgetPk,
     id,
-    budgetAccount
+    budgetAccountRequest
 );
 ```
 
@@ -443,7 +445,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **budgetAccount** | **BudgetAccount**|  | |
+| **budgetAccountRequest** | **BudgetAccountRequest**|  | |
 | **budgetPk** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -454,7 +456,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -470,7 +472,7 @@ const { status, data } = await apiInstance.coaApiBudgetsAccountsUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiBudgetsCreate**
-> Budget coaApiBudgetsCreate(budget)
+> Budget coaApiBudgetsCreate(budgetRequest)
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -480,16 +482,16 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     CoreAccountingApi,
     Configuration,
-    Budget
+    BudgetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let budget: Budget; //
+let budgetRequest: BudgetRequest; //
 
 const { status, data } = await apiInstance.coaApiBudgetsCreate(
-    budget
+    budgetRequest
 );
 ```
 
@@ -497,7 +499,7 @@ const { status, data } = await apiInstance.coaApiBudgetsCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **budget** | **Budget**|  | |
+| **budgetRequest** | **BudgetRequest**|  | |
 
 
 ### Return type
@@ -506,7 +508,7 @@ const { status, data } = await apiInstance.coaApiBudgetsCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -522,7 +524,7 @@ const { status, data } = await apiInstance.coaApiBudgetsCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiBudgetsDestroy**
-> coaApiBudgetsDestroy()
+> DraftQueue coaApiBudgetsDestroy()
 
 
 ### Example
@@ -552,22 +554,23 @@ const { status, data } = await apiInstance.coaApiBudgetsDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -587,17 +590,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
 let entity: number; //Filter by entity ID (optional) (default to undefined)
 let entityName: string; //Filter by entity name (partial match) (optional) (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
 let q: string; //Search query - searches by budget name (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: string; //Sort order. Use field name for ascending, -field for descending. Supports multiple fields separated by comma. Default: name (optional) (default to 'name')
 
 const { status, data } = await apiInstance.coaApiBudgetsList(
+    cursor,
     entity,
     entityName,
     includeDeleted,
@@ -606,6 +612,7 @@ const { status, data } = await apiInstance.coaApiBudgetsList(
     limit,
     offset,
     q,
+    skipCount,
     sort
 );
 ```
@@ -614,14 +621,16 @@ const { status, data } = await apiInstance.coaApiBudgetsList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
 | **entity** | [**number**] | Filter by entity ID | (optional) defaults to undefined|
 | **entityName** | [**string**] | Filter by entity name (partial match) | (optional) defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
 | **q** | [**string**] | Search query - searches by budget name | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**string**] | Sort order. Use field name for ascending, -field for descending. Supports multiple fields separated by comma. Default: name | (optional) defaults to 'name'|
 
 
@@ -631,7 +640,7 @@ const { status, data } = await apiInstance.coaApiBudgetsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -656,18 +665,18 @@ const { status, data } = await apiInstance.coaApiBudgetsList(
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedBudget
+    PatchedBudgetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedBudget: PatchedBudget; // (optional)
+let patchedBudgetRequest: PatchedBudgetRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiBudgetsPartialUpdate(
     id,
-    patchedBudget
+    patchedBudgetRequest
 );
 ```
 
@@ -675,7 +684,7 @@ const { status, data } = await apiInstance.coaApiBudgetsPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedBudget** | **PatchedBudget**|  | |
+| **patchedBudgetRequest** | **PatchedBudgetRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -685,7 +694,7 @@ const { status, data } = await apiInstance.coaApiBudgetsPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -735,7 +744,7 @@ const { status, data } = await apiInstance.coaApiBudgetsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -751,7 +760,7 @@ const { status, data } = await apiInstance.coaApiBudgetsRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiBudgetsUpdate**
-> Budget coaApiBudgetsUpdate(budget)
+> Budget coaApiBudgetsUpdate(budgetRequest)
 
 
 ### Example
@@ -760,18 +769,18 @@ const { status, data } = await apiInstance.coaApiBudgetsRetrieve(
 import {
     CoreAccountingApi,
     Configuration,
-    Budget
+    BudgetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let budget: Budget; //
+let budgetRequest: BudgetRequest; //
 
 const { status, data } = await apiInstance.coaApiBudgetsUpdate(
     id,
-    budget
+    budgetRequest
 );
 ```
 
@@ -779,7 +788,7 @@ const { status, data } = await apiInstance.coaApiBudgetsUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **budget** | **Budget**|  | |
+| **budgetRequest** | **BudgetRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -789,7 +798,7 @@ const { status, data } = await apiInstance.coaApiBudgetsUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -805,7 +814,7 @@ const { status, data } = await apiInstance.coaApiBudgetsUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiDepartmentBulkSearchCreate**
-> Array<Department> coaApiDepartmentBulkSearchCreate(bulkDepartmentSearch)
+> Array<Department> coaApiDepartmentBulkSearchCreate(bulkDepartmentSearchRequest)
 
 Search for thousands of departments by exact name match in a single request. Optimized for performance. Supports upsert to create missing departments.
 
@@ -815,16 +824,16 @@ Search for thousands of departments by exact name match in a single request. Opt
 import {
     CoreAccountingApi,
     Configuration,
-    BulkDepartmentSearch
+    BulkDepartmentSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let bulkDepartmentSearch: BulkDepartmentSearch; //
+let bulkDepartmentSearchRequest: BulkDepartmentSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiDepartmentBulkSearchCreate(
-    bulkDepartmentSearch
+    bulkDepartmentSearchRequest
 );
 ```
 
@@ -832,7 +841,7 @@ const { status, data } = await apiInstance.coaApiDepartmentBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkDepartmentSearch** | **BulkDepartmentSearch**|  | |
+| **bulkDepartmentSearchRequest** | **BulkDepartmentSearchRequest**|  | |
 
 
 ### Return type
@@ -841,7 +850,7 @@ const { status, data } = await apiInstance.coaApiDepartmentBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -867,18 +876,18 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     CoreAccountingApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiFixedAssetAutomationDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -886,7 +895,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetAutomationDeleteCreat
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -896,7 +905,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -913,7 +922,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiFixedAssetCreate**
-> FixedAsset coaApiFixedAssetCreate(fixedAsset)
+> FixedAsset coaApiFixedAssetCreate(fixedAssetRequest)
 
 Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempotency-Key`` handling.  Place this mixin **before** the view\'s other base classes so its ``create`` overrides the inherited one::      class JournalEntryListCreate(         IdempotentCreateMixin,         HistoryFilteringMixin,         ListCreateAPIView,     ):         ...
 
@@ -923,16 +932,16 @@ Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempo
 import {
     CoreAccountingApi,
     Configuration,
-    FixedAsset
+    FixedAssetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let fixedAsset: FixedAsset; //
+let fixedAssetRequest: FixedAssetRequest; //
 
 const { status, data } = await apiInstance.coaApiFixedAssetCreate(
-    fixedAsset
+    fixedAssetRequest
 );
 ```
 
@@ -940,7 +949,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **fixedAsset** | **FixedAsset**|  | |
+| **fixedAssetRequest** | **FixedAssetRequest**|  | |
 
 
 ### Return type
@@ -949,7 +958,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -961,6 +970,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -975,18 +985,18 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     CoreAccountingApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiFixedAssetDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -994,7 +1004,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1004,7 +1014,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1021,7 +1031,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiFixedAssetDestroy**
-> coaApiFixedAssetDestroy()
+> DraftQueue coaApiFixedAssetDestroy()
 
 Deprecated: use `POST /coa/api/fixed-asset/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -1052,22 +1062,23 @@ const { status, data } = await apiInstance.coaApiFixedAssetDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1087,18 +1098,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiFixedAssetList(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1106,11 +1119,12 @@ const { status, data } = await apiInstance.coaApiFixedAssetList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1119,7 +1133,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1144,18 +1158,18 @@ const { status, data } = await apiInstance.coaApiFixedAssetList(
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedFixedAsset
+    PatchedFixedAssetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedFixedAsset: PatchedFixedAsset; // (optional)
+let patchedFixedAssetRequest: PatchedFixedAssetRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiFixedAssetPartialUpdate(
     id,
-    patchedFixedAsset
+    patchedFixedAssetRequest
 );
 ```
 
@@ -1163,7 +1177,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedFixedAsset** | **PatchedFixedAsset**|  | |
+| **patchedFixedAssetRequest** | **PatchedFixedAssetRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1173,7 +1187,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1185,6 +1199,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1223,7 +1238,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1239,7 +1254,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiFixedAssetUpdate**
-> FixedAsset coaApiFixedAssetUpdate(fixedAsset)
+> FixedAsset coaApiFixedAssetUpdate(fixedAssetRequest)
 
 
 ### Example
@@ -1248,18 +1263,18 @@ const { status, data } = await apiInstance.coaApiFixedAssetRetrieve(
 import {
     CoreAccountingApi,
     Configuration,
-    FixedAsset
+    FixedAssetRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let fixedAsset: FixedAsset; //
+let fixedAssetRequest: FixedAssetRequest; //
 
 const { status, data } = await apiInstance.coaApiFixedAssetUpdate(
     id,
-    fixedAsset
+    fixedAssetRequest
 );
 ```
 
@@ -1267,7 +1282,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **fixedAsset** | **FixedAsset**|  | |
+| **fixedAssetRequest** | **FixedAssetRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1277,7 +1292,7 @@ const { status, data } = await apiInstance.coaApiFixedAssetUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1289,11 +1304,12 @@ const { status, data } = await apiInstance.coaApiFixedAssetUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiIntercompanyJournalEntryBalanceCreate**
-> coaApiIntercompanyJournalEntryBalanceCreate(coaApiIntercompanyJournalEntryBalanceCreateRequest)
+> IntercompanyJournalBalanceResponse coaApiIntercompanyJournalEntryBalanceCreate(coaApiIntercompanyJournalEntryBalanceCreateRequest)
 
          Balances an intercompany journal entry by entity and currency.          This endpoint performs the same balancing logic as the frontend, applying:         1. Auto-fetching of exchange rates if not provided (requires date field)         2. Exchange rate roll-forward from native to book to consolidation currencies         3. Exchange rate plugging to ensure consolidation amounts match across currencies within an entity         4. Automatic creation of balancing transactions when debits != credits at any currency level          The endpoint accepts a partial intercompany journal entry with transactions and optionally exchange rates,         and returns the balanced version with:         - Auto-fetched exchange rates (if exchange_rates is empty and date is provided)         - Updated transactions with calculated book and consolidation amounts         - New balancing transactions added where needed         - Plugged exchange rates to maintain consolidation consistency          This is useful for:         - Validating journal entries before submission         - Understanding what balancing entries will be created         - Testing multi-currency and multi-entity scenarios         - Auto-fetching exchange rates for the journal date         
 
@@ -1325,29 +1341,29 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryBalance
 
 ### Return type
 
-void (empty response body)
+**IntercompanyJournalBalanceResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | The submitted journal entry with balanced transactions and exchange rates; other request fields are echoed back. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiIntercompanyJournalEntryCreate**
-> IntercompanyJournalEntry coaApiIntercompanyJournalEntryCreate(intercompanyJournalEntry)
+> IntercompanyJournalEntry coaApiIntercompanyJournalEntryCreate()
 
-         Creates a new intercompany journal entry          This endpoint allows for complex multi-entity transactions where:         - Transactions are balanced across different entities         - Exchange rates are handled for multi-currency transactions          Key requirements:         - Total debits must equal total credits for each entity (debit_amount_native must equal credit_amount_native)         - Cannot create entries before closed book dates         - All referenced accounts must be active         - Exchange rates must be provided for all currency conversions (native to book, book to consolidation)         
+         Creates a new intercompany journal entry          This endpoint allows for complex multi-entity transactions where:         - Transactions are balanced across different entities         - Exchange rates are handled for multi-currency transactions          Key requirements:         - Total debits must equal total credits for each entity (debit_amount_native must equal credit_amount_native)         - Cannot create entries before closed book dates         - All referenced accounts must be active         - Exchange rates must be provided for all currency conversions (native to book, book to consolidation)          For customers with intercompany settlement links enabled, a transaction may carry `settlements`, a list         of `{settled_transaction, applied_native}` naming the open intercompany lines it settles. Its book amount         is then the book value of the amounts settled, each at the settled line\'s own rate, the difference from         the journal\'s rate is posted as one realized gain or loss line, and the settlements are stored. The         applied amounts must add up to the transaction\'s amount. A settled line that names no other entity takes         the other entity of the transaction settling it.         
 
 ### Example
 
@@ -1355,16 +1371,16 @@ void (empty response body)
 import {
     CoreAccountingApi,
     Configuration,
-    IntercompanyJournalEntry
+    IntercompanyJournalEntryRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let intercompanyJournalEntry: IntercompanyJournalEntry; //
+let intercompanyJournalEntryRequest: IntercompanyJournalEntryRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryCreate(
-    intercompanyJournalEntry
+    intercompanyJournalEntryRequest
 );
 ```
 
@@ -1372,7 +1388,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **intercompanyJournalEntry** | **IntercompanyJournalEntry**|  | |
+| **intercompanyJournalEntryRequest** | **IntercompanyJournalEntryRequest**|  | |
 
 
 ### Return type
@@ -1381,7 +1397,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1393,6 +1409,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1407,18 +1424,18 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryCreate(
 import {
     CoreAccountingApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -1426,7 +1443,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryDeleteC
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1436,7 +1453,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1453,7 +1470,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiIntercompanyJournalEntryDestroy**
-> coaApiIntercompanyJournalEntryDestroy()
+> DraftQueue coaApiIntercompanyJournalEntryDestroy()
 
 Deprecated: use `POST /coa/api/intercompany-journal-entry/{id}/delete`, which also takes an optional reason for the audit log.           Permanently deletes an intercompany journal entry and all related transactions.          This endpoint performs a comprehensive cleanup when deleting an intercompany journal entry:         - Validates that the entry can be deleted (not in closed period)         - Removes all associated journal entries across entities         - Updates summary tables and account balances         - Handles cascade deletion of related transactions         - Ensures data integrity across the accounting system          Deletion restrictions:         - Cannot delete entries in closed accounting periods          Error conditions:         - 400 Bad Request: Entry date is in a closed period         - 409 Conflict: Entry has protected relationships (e.g., close checklist tasks)         - 404 Not Found: Entry does not exist or user lacks access          On successful deletion, all related journal entries are removed and accounting summaries are recalculated.         
 
@@ -1484,22 +1501,23 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryDestroy
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1519,18 +1537,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryList(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1538,11 +1558,12 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1551,7 +1572,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1577,18 +1598,18 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryList(
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedIntercompanyJournalEntry
+    PatchedIntercompanyJournalEntryRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedIntercompanyJournalEntry: PatchedIntercompanyJournalEntry; // (optional)
+let patchedIntercompanyJournalEntryRequest: PatchedIntercompanyJournalEntryRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryPartialUpdate(
     id,
-    patchedIntercompanyJournalEntry
+    patchedIntercompanyJournalEntryRequest
 );
 ```
 
@@ -1596,7 +1617,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryPartial
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedIntercompanyJournalEntry** | **PatchedIntercompanyJournalEntry**|  | |
+| **patchedIntercompanyJournalEntryRequest** | **PatchedIntercompanyJournalEntryRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1606,7 +1627,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryPartial
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1618,13 +1639,14 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryPartial
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiIntercompanyJournalEntryRetrieve**
 > IntercompanyJournalEntry coaApiIntercompanyJournalEntryRetrieve()
 
-         Retrieves a single intercompany journal entry by its ID with complete details.          This endpoint returns:         - Complete intercompany journal entry information         - Full transaction details with all accounting fields         - Entity information and exchange rates         - Attachment and reversal information         - Comprehensive transaction metadata          The response includes:         - All transaction details with account information         - Exchange rate data for all currency conversions (native to book, book to consolidation)         - Vendor, department, and tag information         - Balance calculations and transaction history         - File attachments and reversal relationships         - Complete audit trail information          This is the detailed view used for editing and complete transaction analysis.         
+         Retrieves a single intercompany journal entry by its ID with complete details.          This endpoint returns:         - Complete intercompany journal entry information         - Full transaction details with all accounting fields         - Entity information and exchange rates         - Attachment and reversal information         - Comprehensive transaction metadata          The response includes:         - All transaction details with account information         - Exchange rate data for all currency conversions (native to book, book to consolidation)         - Vendor, department, and tag information         - Balance calculations and transaction history         - File attachments and reversal relationships         - Complete audit trail information         - Per transaction, `settlements` (the lines it settles) and `settled_by` (the lines that settle it), each           with the other line\'s id, journal, intercompany journal, journal order and date, `applied_native` and           `book_relieved`          This is the detailed view used for editing and complete transaction analysis.         
 
 ### Example
 
@@ -1657,7 +1679,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryRetriev
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1673,9 +1695,9 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryRetriev
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiIntercompanyJournalEntryUpdate**
-> IntercompanyJournalEntry coaApiIntercompanyJournalEntryUpdate(intercompanyJournalEntry)
+> IntercompanyJournalEntry coaApiIntercompanyJournalEntryUpdate()
 
-         Updates an existing intercompany journal entry with new transaction details.          This endpoint allows for:         - Modifying transaction amounts and details         - Updating entity assignments and exchange rates         - Changing account assignments and categorizations         - Updating vendor, department, and tag information         - Maintaining balance validation across all entities          Key requirements:         - Total debits must equal total credits for each entity         - All account balances must be valid in all currencies         - Cannot modify entries in closed periods         - All referenced accounts must be active         - Existing transactions are replaced with new transaction set         - Exchange rates must be provided for all currency conversions          The update process atomically replaces all transactions while preserving the journal entry ID and audit trail.         
+         Updates an existing intercompany journal entry with new transaction details.          This endpoint allows for:         - Modifying transaction amounts and details         - Updating entity assignments and exchange rates         - Changing account assignments and categorizations         - Updating vendor, department, and tag information         - Maintaining balance validation across all entities          Key requirements:         - Total debits must equal total credits for each entity         - All account balances must be valid in all currencies         - Cannot modify entries in closed periods         - All referenced accounts must be active         - Existing transactions are replaced with new transaction set         - Exchange rates must be provided for all currency conversions         - The `settlements` sent on a transaction replace the ones stored for it; a transaction sent without           `settlements` keeps none          The update process atomically replaces all transactions while preserving the journal entry ID and audit trail.         
 
 ### Example
 
@@ -1683,18 +1705,18 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryRetriev
 import {
     CoreAccountingApi,
     Configuration,
-    IntercompanyJournalEntry
+    IntercompanyJournalEntryRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let intercompanyJournalEntry: IntercompanyJournalEntry; //
+let intercompanyJournalEntryRequest: IntercompanyJournalEntryRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryUpdate(
     id,
-    intercompanyJournalEntry
+    intercompanyJournalEntryRequest
 );
 ```
 
@@ -1702,7 +1724,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **intercompanyJournalEntry** | **IntercompanyJournalEntry**|  | |
+| **intercompanyJournalEntryRequest** | **IntercompanyJournalEntryRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1712,7 +1734,7 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1724,11 +1746,12 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiJournalEntryCreate**
-> JournalEntry coaApiJournalEntryCreate(journalEntryWrite)
+> JournalEntry coaApiJournalEntryCreate(journalEntryWriteRequest)
 
          Create a new journal entry with transactions. Journal entries must balance - total debits must equal total credits.          **Key Features:**         - Automatic currency conversion using exchange rates         - Vendor, Department and Custom Dimension assignment         - Optional reversal date for automatic reversal entries         - Validation against closed book periods          **Validation Rules:**         - Debits must equal credits in transaction currency (debit_native and credit_native)         - Cannot create entries before closed book dates         - Accounts must be active         - Exchange rates are auto-calculated if not provided         
 
@@ -1738,16 +1761,20 @@ const { status, data } = await apiInstance.coaApiIntercompanyJournalEntryUpdate(
 import {
     CoreAccountingApi,
     Configuration,
-    JournalEntryWrite
+    JournalEntryWriteRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let journalEntryWrite: JournalEntryWrite; //
+let journalEntryWriteRequest: JournalEntryWriteRequest; //
+let async: boolean; //When `true`, the journal entry is created in the background and the response is `202`. (optional) (default to undefined)
+let skipCreatedBody: boolean; //When `true`, the `201` body is only `{\"id\": ...}` instead of the created journal entry. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiJournalEntryCreate(
-    journalEntryWrite
+    journalEntryWriteRequest,
+    async,
+    skipCreatedBody
 );
 ```
 
@@ -1755,7 +1782,9 @@ const { status, data } = await apiInstance.coaApiJournalEntryCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **journalEntryWrite** | **JournalEntryWrite**|  | |
+| **journalEntryWriteRequest** | **JournalEntryWriteRequest**|  | |
+| **async** | [**boolean**] | When &#x60;true&#x60;, the journal entry is created in the background and the response is &#x60;202&#x60;. | (optional) defaults to undefined|
+| **skipCreatedBody** | [**boolean**] | When &#x60;true&#x60;, the &#x60;201&#x60; body is only &#x60;{\&quot;id\&quot;: ...}&#x60; instead of the created journal entry. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1764,7 +1793,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1776,6 +1805,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1790,18 +1820,18 @@ const { status, data } = await apiInstance.coaApiJournalEntryCreate(
 import {
     CoreAccountingApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiJournalEntryDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -1809,7 +1839,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1819,7 +1849,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1836,7 +1866,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiJournalEntryDestroy**
-> coaApiJournalEntryDestroy()
+> DraftQueue coaApiJournalEntryDestroy()
 
 Deprecated: use `POST /coa/api/journal_entry/{id}/delete`, which also takes an optional reason for the audit log.           Delete a journal entry and all its associated transactions.          **Restrictions:**         - Cannot delete entries before closed book dates          **Response Codes:**         - 204: Successfully deleted         - 400: Cannot delete (books closed for this date)         - 409: Cannot delete (associated with other objects)         
 
@@ -1867,11 +1897,11 @@ const { status, data } = await apiInstance.coaApiJournalEntryDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1885,11 +1915,12 @@ void (empty response body)
 |**204** | No response body |  -  |
 |**400** | Books are closed for this date |  -  |
 |**409** | Journal entry is associated with other objects |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiJournalEntryList**
-> PaginatedJournalEntryList coaApiJournalEntryList()
+> PaginatedJournalEntryListItemList coaApiJournalEntryList()
 
          Retrieve a paginated list of journal entries with optional filtering and sorting.          **Query Parameters:**         - `start_date`, `end_date`: Filter by date range (defaults to last 6 months)         - `account`: Filter by account ID(s) - supports multiple values         - `source`: Filter by journal entry source. Payroll auto-sync sources           (`rippling_payroll_auto`, `finch_payroll_auto`, `deel_payroll_auto`, `adp_workforce_now_payroll_auto`) are exempt from the default           window, since they page on `last_modified_at` and re-post back-dated corrections.         - `journal_id`: Filter by specific journal ID         - `all_time`: Include all entries regardless of date (true/false)         - `sort`: Sort field (default: \"date\")          **Response includes:**         - Complete journal entry details with all transactions         - Account information with names and numbers         - Vendor and department details         - Tag associations with groups         - Attachment information         - Exchange rate data for multi-currency entries         
 
@@ -1906,18 +1937,28 @@ const apiInstance = new CoreAccountingApi(configuration);
 
 let account: string; //Filter by account ID(s). Can specify multiple values. (optional) (default to undefined)
 let allTime: boolean; //Return entries across the full history instead of the default 6-month window. Ignored when both start_date and end_date are supplied. (optional) (default to false)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
 let endDate: string; //End date, YYYY-MM-DD. Omit both dates and the range defaults to the last 6 months; pass all_time=true for the full history. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
+let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let source: string; //Filter by journal entry source (e.g., \'manual\', \'CSV Upload\') (optional) (default to undefined)
 let startDate: string; //Start date, YYYY-MM-DD. Omit both dates and the range defaults to the last 6 months; pass all_time=true for the full history. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiJournalEntryList(
     account,
     allTime,
+    cursor,
     endDate,
+    includeDeleted,
+    lastModifiedAtGte,
+    lastModifiedAtLte,
     limit,
     offset,
+    skipCount,
     source,
     startDate
 );
@@ -1929,20 +1970,25 @@ const { status, data } = await apiInstance.coaApiJournalEntryList(
 |------------- | ------------- | ------------- | -------------|
 | **account** | [**string**] | Filter by account ID(s). Can specify multiple values. | (optional) defaults to undefined|
 | **allTime** | [**boolean**] | Return entries across the full history instead of the default 6-month window. Ignored when both start_date and end_date are supplied. | (optional) defaults to false|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
 | **endDate** | [**string**] | End date, YYYY-MM-DD. Omit both dates and the range defaults to the last 6 months; pass all_time&#x3D;true for the full history. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
+| **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **source** | [**string**] | Filter by journal entry source (e.g., \&#39;manual\&#39;, \&#39;CSV Upload\&#39;) | (optional) defaults to undefined|
 | **startDate** | [**string**] | Start date, YYYY-MM-DD. Omit both dates and the range defaults to the last 6 months; pass all_time&#x3D;true for the full history. | (optional) defaults to undefined|
 
 
 ### Return type
 
-**PaginatedJournalEntryList**
+**PaginatedJournalEntryListItemList**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1968,18 +2014,18 @@ const { status, data } = await apiInstance.coaApiJournalEntryList(
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedJournalEntryWrite
+    PatchedJournalEntryWriteRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedJournalEntryWrite: PatchedJournalEntryWrite; // (optional)
+let patchedJournalEntryWriteRequest: PatchedJournalEntryWriteRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiJournalEntryPartialUpdate(
     id,
-    patchedJournalEntryWrite
+    patchedJournalEntryWriteRequest
 );
 ```
 
@@ -1987,7 +2033,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedJournalEntryWrite** | **PatchedJournalEntryWrite**|  | |
+| **patchedJournalEntryWriteRequest** | **PatchedJournalEntryWriteRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1997,7 +2043,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2009,6 +2055,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2048,7 +2095,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2064,7 +2111,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiJournalEntryUpdate**
-> JournalEntry coaApiJournalEntryUpdate(journalEntryWrite)
+> JournalEntry coaApiJournalEntryUpdate(journalEntryWriteRequest)
 
          Update a journal entry completely. All transactions will be replaced with the new ones provided.          **Important Notes:**         - Cannot update entries before closed book dates         - Must maintain double-entry bookkeeping (debits = credits)         - All existing transactions will be replaced         - Exchange rates will be recalculated if not provided          **Validation Rules:**         - Journal entry must balance in all currencies         - Accounts must be active         - Cannot modify entries in closed periods         
 
@@ -2074,18 +2121,18 @@ const { status, data } = await apiInstance.coaApiJournalEntryRetrieve(
 import {
     CoreAccountingApi,
     Configuration,
-    JournalEntryWrite
+    JournalEntryWriteRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let journalEntryWrite: JournalEntryWrite; //
+let journalEntryWriteRequest: JournalEntryWriteRequest; //
 
 const { status, data } = await apiInstance.coaApiJournalEntryUpdate(
     id,
-    journalEntryWrite
+    journalEntryWriteRequest
 );
 ```
 
@@ -2093,7 +2140,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **journalEntryWrite** | **JournalEntryWrite**|  | |
+| **journalEntryWriteRequest** | **JournalEntryWriteRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2103,7 +2150,7 @@ const { status, data } = await apiInstance.coaApiJournalEntryUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2115,11 +2162,12 @@ const { status, data } = await apiInstance.coaApiJournalEntryUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiTagBulkSearchCreate**
-> Array<TransactionTag> coaApiTagBulkSearchCreate(bulkTagSearch)
+> Array<TransactionTag> coaApiTagBulkSearchCreate(bulkTagSearchRequest)
 
 Search for tags by exact name match in a single request. Supports upsert to create missing tags.
 
@@ -2129,16 +2177,16 @@ Search for tags by exact name match in a single request. Supports upsert to crea
 import {
     CoreAccountingApi,
     Configuration,
-    BulkTagSearch
+    BulkTagSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let bulkTagSearch: BulkTagSearch; //
+let bulkTagSearchRequest: BulkTagSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiTagBulkSearchCreate(
-    bulkTagSearch
+    bulkTagSearchRequest
 );
 ```
 
@@ -2146,7 +2194,7 @@ const { status, data } = await apiInstance.coaApiTagBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkTagSearch** | **BulkTagSearch**|  | |
+| **bulkTagSearchRequest** | **BulkTagSearchRequest**|  | |
 
 
 ### Return type
@@ -2155,7 +2203,7 @@ const { status, data } = await apiInstance.coaApiTagBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2205,6 +2253,7 @@ let creditAmountGte: number; // (optional) (default to undefined)
 let creditAmountLte: number; // (optional) (default to undefined)
 let creditAmountNull: boolean; // (optional) (default to false)
 let currency: string; // (optional) (default to undefined)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
 let dateFrom: string; //Alias of `start_date`; `start_date` wins when both are sent (optional) (default to undefined)
 let dateTo: string; //Alias of `end_date`; `end_date` wins when both are sent (optional) (default to undefined)
 let debitAmountEqual: number; // (optional) (default to undefined)
@@ -2233,7 +2282,7 @@ let groupId: number; // (optional) (default to undefined)
 let groupKeys: string; //Comma-separated values matched positionally to group_fields for drill-down (optional) (default to undefined)
 let hasLinkedFixedAsset: string; // (optional) (default to undefined)
 let hasParentBankTransaction: string; // (optional) (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let includeMatches: boolean; //If true, include match metadata (has_matches, primary_action_type) in serialized rows (optional) (default to false)
 let isNotReconciled: boolean; // (optional) (default to false)
 let isReconciled: boolean; // (optional) (default to false)
@@ -2247,7 +2296,7 @@ let matchType: 'all' | 'any'; // (optional) (default to 'all')
 let needsReview: boolean; // (optional) (default to false)
 let noCounterparty: boolean; //If true, only lines with no intercompany counterparty (optional) (default to undefined)
 let noDepartment: boolean; // (optional) (default to undefined)
-let noTag: boolean; // (optional) (default to undefined)
+let noTag: boolean; //Untagged lines only. With tag, returns lines with those tags OR no tags. (optional) (default to undefined)
 let noVendor: boolean; // (optional) (default to undefined)
 let offset: number; //Number of records to skip before collecting the result page. Use with limit to paginate (optional) (default to 0)
 let opposingAccount: number; // (optional) (default to undefined)
@@ -2260,6 +2309,7 @@ let q: string; //Free-text search across journal memo, bank description, and rel
 let reconciliationReport: number; // (optional) (default to undefined)
 let revenueOrReceivables: boolean; // (optional) (default to undefined)
 let shouldPivot: boolean; // (optional) (default to false)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: string; //Sort field; prefix with - for descending. Default: -posted_at (optional) (default to undefined)
 let startDate: string; //Earliest date (inclusive) for which to retrieve data. Defaults to six months ago (optional) (default to undefined)
 let tag: number; // (optional) (default to undefined)
@@ -2288,6 +2338,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
     creditAmountLte,
     creditAmountNull,
     currency,
+    cursor,
     dateFrom,
     dateTo,
     debitAmountEqual,
@@ -2343,6 +2394,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
     reconciliationReport,
     revenueOrReceivables,
     shouldPivot,
+    skipCount,
     sort,
     startDate,
     tag,
@@ -2376,6 +2428,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 | **creditAmountLte** | [**number**] |  | (optional) defaults to undefined|
 | **creditAmountNull** | [**boolean**] |  | (optional) defaults to false|
 | **currency** | [**string**] |  | (optional) defaults to undefined|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
 | **dateFrom** | [**string**] | Alias of &#x60;start_date&#x60;; &#x60;start_date&#x60; wins when both are sent | (optional) defaults to undefined|
 | **dateTo** | [**string**] | Alias of &#x60;end_date&#x60;; &#x60;end_date&#x60; wins when both are sent | (optional) defaults to undefined|
 | **debitAmountEqual** | [**number**] |  | (optional) defaults to undefined|
@@ -2404,7 +2457,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 | **groupKeys** | [**string**] | Comma-separated values matched positionally to group_fields for drill-down | (optional) defaults to undefined|
 | **hasLinkedFixedAsset** | [**string**] |  | (optional) defaults to undefined|
 | **hasParentBankTransaction** | [**string**] |  | (optional) defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **includeMatches** | [**boolean**] | If true, include match metadata (has_matches, primary_action_type) in serialized rows | (optional) defaults to false|
 | **isNotReconciled** | [**boolean**] |  | (optional) defaults to false|
 | **isReconciled** | [**boolean**] |  | (optional) defaults to false|
@@ -2418,7 +2471,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 | **needsReview** | [**boolean**] |  | (optional) defaults to false|
 | **noCounterparty** | [**boolean**] | If true, only lines with no intercompany counterparty | (optional) defaults to undefined|
 | **noDepartment** | [**boolean**] |  | (optional) defaults to undefined|
-| **noTag** | [**boolean**] |  | (optional) defaults to undefined|
+| **noTag** | [**boolean**] | Untagged lines only. With tag, returns lines with those tags OR no tags. | (optional) defaults to undefined|
 | **noVendor** | [**boolean**] |  | (optional) defaults to undefined|
 | **offset** | [**number**] | Number of records to skip before collecting the result page. Use with limit to paginate | (optional) defaults to 0|
 | **opposingAccount** | [**number**] |  | (optional) defaults to undefined|
@@ -2431,6 +2484,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 | **reconciliationReport** | [**number**] |  | (optional) defaults to undefined|
 | **revenueOrReceivables** | [**boolean**] |  | (optional) defaults to undefined|
 | **shouldPivot** | [**boolean**] |  | (optional) defaults to false|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**string**] | Sort field; prefix with - for descending. Default: -posted_at | (optional) defaults to undefined|
 | **startDate** | [**string**] | Earliest date (inclusive) for which to retrieve data. Defaults to six months ago | (optional) defaults to undefined|
 | **tag** | [**number**] |  | (optional) defaults to undefined|
@@ -2446,7 +2500,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2462,7 +2516,7 @@ const { status, data } = await apiInstance.coaApiTransactionList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiTransactionMatchesBulkAcceptCreate**
-> coaApiTransactionMatchesBulkAcceptCreate(bulkAcceptSuggestions)
+> BulkAcceptSuggestionsResponse coaApiTransactionMatchesBulkAcceptCreate(bulkAcceptSuggestionsRequest)
 
 Apply one class of pending suggestions (match | rule | merge | ai) across an explicit or filter-implicit transaction selection, each through its existing single-item flow. Per-item outcomes; capped per call — drain until \'truncated\' is false, excluding blocked transaction ids on subsequent calls.
 
@@ -2472,16 +2526,16 @@ Apply one class of pending suggestions (match | rule | merge | ai) across an exp
 import {
     CoreAccountingApi,
     Configuration,
-    BulkAcceptSuggestions
+    BulkAcceptSuggestionsRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let bulkAcceptSuggestions: BulkAcceptSuggestions; //
+let bulkAcceptSuggestionsRequest: BulkAcceptSuggestionsRequest; //
 
 const { status, data } = await apiInstance.coaApiTransactionMatchesBulkAcceptCreate(
-    bulkAcceptSuggestions
+    bulkAcceptSuggestionsRequest
 );
 ```
 
@@ -2489,27 +2543,81 @@ const { status, data } = await apiInstance.coaApiTransactionMatchesBulkAcceptCre
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkAcceptSuggestions** | **BulkAcceptSuggestions**|  | |
+| **bulkAcceptSuggestionsRequest** | **BulkAcceptSuggestionsRequest**|  | |
 
 
 ### Return type
 
-void (empty response body)
+**BulkAcceptSuggestionsResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **coaApiTransactionMatchesReviewPageRetrieve**
+> PendingMatchPage coaApiTransactionMatchesReviewPageRetrieve()
+
+GET the next 25 pending matches after the last row already on the card.
+
+### Example
+
+```typescript
+import {
+    CoreAccountingApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new CoreAccountingApi(configuration);
+
+let afterMatchId: number; // (default to undefined)
+let matchType: string; //bill, invoice, or both (optional) (default to undefined)
+
+const { status, data } = await apiInstance.coaApiTransactionMatchesReviewPageRetrieve(
+    afterMatchId,
+    matchType
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **afterMatchId** | [**number**] |  | defaults to undefined|
+| **matchType** | [**string**] | bill, invoice, or both | (optional) defaults to undefined|
+
+
+### Return type
+
+**PendingMatchPage**
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2523,18 +2631,18 @@ void (empty response body)
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedChartTransaction
+    PatchedChartTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedChartTransaction: PatchedChartTransaction; // (optional)
+let patchedChartTransactionRequest: PatchedChartTransactionRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiTransactionPartialUpdate(
     id,
-    patchedChartTransaction
+    patchedChartTransactionRequest
 );
 ```
 
@@ -2542,7 +2650,7 @@ const { status, data } = await apiInstance.coaApiTransactionPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedChartTransaction** | **PatchedChartTransaction**|  | |
+| **patchedChartTransactionRequest** | **PatchedChartTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2552,7 +2660,7 @@ const { status, data } = await apiInstance.coaApiTransactionPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2564,6 +2672,7 @@ const { status, data } = await apiInstance.coaApiTransactionPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2602,7 +2711,7 @@ const { status, data } = await apiInstance.coaApiTransactionRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2618,7 +2727,7 @@ const { status, data } = await apiInstance.coaApiTransactionRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiTransactionUpdate**
-> ChartTransaction coaApiTransactionUpdate(chartTransaction)
+> ChartTransaction coaApiTransactionUpdate(chartTransactionRequest)
 
 
 ### Example
@@ -2627,18 +2736,18 @@ const { status, data } = await apiInstance.coaApiTransactionRetrieve(
 import {
     CoreAccountingApi,
     Configuration,
-    ChartTransaction
+    ChartTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let chartTransaction: ChartTransaction; //
+let chartTransactionRequest: ChartTransactionRequest; //
 
 const { status, data } = await apiInstance.coaApiTransactionUpdate(
     id,
-    chartTransaction
+    chartTransactionRequest
 );
 ```
 
@@ -2646,7 +2755,7 @@ const { status, data } = await apiInstance.coaApiTransactionUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **chartTransaction** | **ChartTransaction**|  | |
+| **chartTransactionRequest** | **ChartTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2656,7 +2765,7 @@ const { status, data } = await apiInstance.coaApiTransactionUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2668,11 +2777,12 @@ const { status, data } = await apiInstance.coaApiTransactionUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiVendorBulkSearchCreate**
-> BulkVendorSearchResult coaApiVendorBulkSearchCreate(bulkVendorSearch)
+> BulkVendorSearchResult coaApiVendorBulkSearchCreate(bulkVendorSearchRequest)
 
 Search for thousands of vendors in a single request, resolving each cell by external_id, then a Campfire ID or internal pk parsed from the cell, then name. Optimized for performance. Supports upsert to create missing vendors.  A row that supplies an external_id matching no payee is reported rather than failing the request: the body becomes `{vendors, errors}` instead of the payee list, still a 200, so the payees that did resolve are not discarded along with it. A name-only row that matches nothing is not reported — with `upsert` it is created, and without it the row is simply absent from `vendors`.
 
@@ -2682,16 +2792,16 @@ Search for thousands of vendors in a single request, resolving each cell by exte
 import {
     CoreAccountingApi,
     Configuration,
-    BulkVendorSearch
+    BulkVendorSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let bulkVendorSearch: BulkVendorSearch; //
+let bulkVendorSearchRequest: BulkVendorSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiVendorBulkSearchCreate(
-    bulkVendorSearch
+    bulkVendorSearchRequest
 );
 ```
 
@@ -2699,7 +2809,7 @@ const { status, data } = await apiInstance.coaApiVendorBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkVendorSearch** | **BulkVendorSearch**|  | |
+| **bulkVendorSearchRequest** | **BulkVendorSearchRequest**|  | |
 
 
 ### Return type
@@ -2708,7 +2818,7 @@ const { status, data } = await apiInstance.coaApiVendorBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2724,7 +2834,7 @@ const { status, data } = await apiInstance.coaApiVendorBulkSearchCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiVendorContactDestroy**
-> coaApiVendorContactDestroy()
+> DraftQueue coaApiVendorContactDestroy()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -2755,22 +2865,23 @@ const { status, data } = await apiInstance.coaApiVendorContactDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2785,18 +2896,18 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedVendorContact
+    PatchedVendorContactRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedVendorContact: PatchedVendorContact; // (optional)
+let patchedVendorContactRequest: PatchedVendorContactRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiVendorContactPartialUpdate(
     id,
-    patchedVendorContact
+    patchedVendorContactRequest
 );
 ```
 
@@ -2804,7 +2915,7 @@ const { status, data } = await apiInstance.coaApiVendorContactPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedVendorContact** | **PatchedVendorContact**|  | |
+| **patchedVendorContactRequest** | **PatchedVendorContactRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2814,7 +2925,7 @@ const { status, data } = await apiInstance.coaApiVendorContactPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2826,6 +2937,7 @@ const { status, data } = await apiInstance.coaApiVendorContactPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2865,7 +2977,7 @@ const { status, data } = await apiInstance.coaApiVendorContactRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2881,7 +2993,7 @@ const { status, data } = await apiInstance.coaApiVendorContactRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiVendorContactUpdate**
-> VendorContact coaApiVendorContactUpdate(vendorContact)
+> VendorContact coaApiVendorContactUpdate()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -2891,18 +3003,18 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     CoreAccountingApi,
     Configuration,
-    VendorContact
+    VendorContactRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let vendorContact: VendorContact; //
+let vendorContactRequest: VendorContactRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiVendorContactUpdate(
     id,
-    vendorContact
+    vendorContactRequest
 );
 ```
 
@@ -2910,7 +3022,7 @@ const { status, data } = await apiInstance.coaApiVendorContactUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **vendorContact** | **VendorContact**|  | |
+| **vendorContactRequest** | **VendorContactRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2920,7 +3032,7 @@ const { status, data } = await apiInstance.coaApiVendorContactUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2932,11 +3044,12 @@ const { status, data } = await apiInstance.coaApiVendorContactUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiVendorContactsCreate**
-> VendorContact coaApiVendorContactsCreate(vendorContact)
+> VendorContact coaApiVendorContactsCreate()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -2946,18 +3059,18 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     CoreAccountingApi,
     Configuration,
-    VendorContact
+    VendorContactRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let vendorContact: VendorContact; //
+let vendorContactRequest: VendorContactRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiVendorContactsCreate(
     id,
-    vendorContact
+    vendorContactRequest
 );
 ```
 
@@ -2965,7 +3078,7 @@ const { status, data } = await apiInstance.coaApiVendorContactsCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **vendorContact** | **VendorContact**|  | |
+| **vendorContactRequest** | **VendorContactRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2975,7 +3088,7 @@ const { status, data } = await apiInstance.coaApiVendorContactsCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3009,11 +3122,13 @@ const apiInstance = new CoreAccountingApi(configuration);
 let id: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiVendorContactsList(
     id,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -3024,6 +3139,7 @@ const { status, data } = await apiInstance.coaApiVendorContactsList(
 | **id** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3032,7 +3148,7 @@ const { status, data } = await apiInstance.coaApiVendorContactsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3048,7 +3164,7 @@ const { status, data } = await apiInstance.coaApiVendorContactsList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createFixedAssetAutomation**
-> FixedAssetAutomationRule createFixedAssetAutomation(fixedAssetAutomationRule)
+> FixedAssetAutomationRule createFixedAssetAutomation(fixedAssetAutomationRuleRequest)
 
 List all automation rules or create a new one. GET /api/fixed-asset-automation/ POST /api/fixed-asset-automation/
 
@@ -3058,16 +3174,16 @@ List all automation rules or create a new one. GET /api/fixed-asset-automation/ 
 import {
     CoreAccountingApi,
     Configuration,
-    FixedAssetAutomationRule
+    FixedAssetAutomationRuleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let fixedAssetAutomationRule: FixedAssetAutomationRule; //
+let fixedAssetAutomationRuleRequest: FixedAssetAutomationRuleRequest; //
 
 const { status, data } = await apiInstance.createFixedAssetAutomation(
-    fixedAssetAutomationRule
+    fixedAssetAutomationRuleRequest
 );
 ```
 
@@ -3075,7 +3191,7 @@ const { status, data } = await apiInstance.createFixedAssetAutomation(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **fixedAssetAutomationRule** | **FixedAssetAutomationRule**|  | |
+| **fixedAssetAutomationRuleRequest** | **FixedAssetAutomationRuleRequest**|  | |
 
 
 ### Return type
@@ -3084,7 +3200,7 @@ const { status, data } = await apiInstance.createFixedAssetAutomation(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3096,6 +3212,7 @@ const { status, data } = await apiInstance.createFixedAssetAutomation(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3134,7 +3251,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3184,7 +3301,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3234,7 +3351,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3284,7 +3401,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3334,7 +3451,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3350,7 +3467,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteFixedAssetAutomation**
-> deleteFixedAssetAutomation()
+> DraftQueue deleteFixedAssetAutomation()
 
 Deprecated: use `POST /coa/api/fixed-asset-automation/{id}/delete`, which also takes an optional reason for the audit log.  Retrieve, update, or delete an automation rule. GET/PUT/PATCH/DELETE /api/fixed-asset-automation/<id>/
 
@@ -3381,22 +3498,23 @@ const { status, data } = await apiInstance.deleteFixedAssetAutomation(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3435,7 +3553,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3451,7 +3569,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **discoverTransactionMatchCandidates**
-> discoverTransactionMatchCandidates()
+> TransactionMatchCandidatesResponse discoverTransactionMatchCandidates()
 
 
 ### Example
@@ -3474,22 +3592,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**TransactionMatchCandidatesResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3529,7 +3647,61 @@ const { status, data } = await apiInstance.getChartTransactionTotals(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getChartTransactionTransferCounterpart**
+> TransferCounterpart getChartTransactionTransferCounterpart()
+
+If this line were coded to `account`, another connected bank, return the line on that bank\'s feed it would book the same transfer twice with: the line to merge instead. Null when there is no single such line.
+
+### Example
+
+```typescript
+import {
+    CoreAccountingApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new CoreAccountingApi(configuration);
+
+let account: number; // (default to undefined)
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.getChartTransactionTransferCounterpart(
+    account,
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **account** | [**number**] |  | defaults to undefined|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**TransferCounterpart**
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3580,7 +3752,7 @@ const { status, data } = await apiInstance.getFixedAssetAutomation(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3631,7 +3803,7 @@ const { status, data } = await apiInstance.getFixedAssetAutomationMatch(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3681,7 +3853,7 @@ const { status, data } = await apiInstance.getTransactionMatch(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3697,7 +3869,7 @@ const { status, data } = await apiInstance.getTransactionMatch(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTransactionMatchesCount**
-> getTransactionMatchesCount()
+> Array<TransactionMatchCountRow> getTransactionMatchesCount()
 
 
 ### Example
@@ -3720,27 +3892,27 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**Array<TransactionMatchCountRow>**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listFixedAssetAutomationAccounts**
-> listFixedAssetAutomationAccounts()
+> Array<FixedAssetAutomationAccount> listFixedAssetAutomationAccounts()
 
 List accounts that are of type FIXED_ASSET for use in automation rule creation. GET /api/fixed-asset-automation/accounts  This endpoint returns only accounts with account_subtype=\'FIXED_ASSET\' to ensure automation rules are created with appropriate accounts.
 
@@ -3764,27 +3936,27 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**Array<FixedAssetAutomationAccount>**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listFixedAssetAutomationAssetClasses**
-> listFixedAssetAutomationAssetClasses()
+> Array<FixedAssetAutomationAssetClass> listFixedAssetAutomationAssetClasses()
 
 List fixed asset classes that match a specific account. GET /api/fixed-asset-automation/asset-classes?account_id=<id>  Filters asset classes to only those where asset_account matches the provided account_id. This ensures users can only select compatible asset classes for the chosen account.
 
@@ -3808,22 +3980,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**Array<FixedAssetAutomationAssetClass>**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3846,11 +4018,13 @@ const apiInstance = new CoreAccountingApi(configuration);
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
 let ordering: string; //Which field to use when ordering the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listFixedAssetAutomationMatches(
     limit,
     offset,
-    ordering
+    ordering,
+    skipCount
 );
 ```
 
@@ -3861,6 +4035,7 @@ const { status, data } = await apiInstance.listFixedAssetAutomationMatches(
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
 | **ordering** | [**string**] | Which field to use when ordering the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3869,7 +4044,7 @@ const { status, data } = await apiInstance.listFixedAssetAutomationMatches(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3904,12 +4079,14 @@ let limit: number; //Number of results to return per page. (optional) (default t
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
 let ordering: string; //Which field to use when ordering the results. (optional) (default to undefined)
 let search: string; //A search term. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listFixedAssetAutomations(
     limit,
     offset,
     ordering,
-    search
+    search,
+    skipCount
 );
 ```
 
@@ -3921,6 +4098,7 @@ const { status, data } = await apiInstance.listFixedAssetAutomations(
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
 | **ordering** | [**string**] | Which field to use when ordering the results. | (optional) defaults to undefined|
 | **search** | [**string**] | A search term. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3929,7 +4107,7 @@ const { status, data } = await apiInstance.listFixedAssetAutomations(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3945,7 +4123,7 @@ const { status, data } = await apiInstance.listFixedAssetAutomations(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listFixedAssetReconciliationUnmatchedGl**
-> listFixedAssetReconciliationUnmatchedGl()
+> FixedAssetReconciliationUnmatchedGlResponse listFixedAssetReconciliationUnmatchedGl()
 
 Drilldown showing GL transactions NOT linked to any fixed asset.  Returns the journal entries on a control account that cannot be traced back to a specific asset\'s purchase, depreciation, or disposal entries. These are the transactions that make up the \"Unmatched GL\" amount in the reconciliation report.
 
@@ -3969,22 +4147,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**FixedAssetReconciliationUnmatchedGlResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4005,10 +4183,12 @@ const apiInstance = new CoreAccountingApi(configuration);
 
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listTransactionMatches(
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -4018,6 +4198,7 @@ const { status, data } = await apiInstance.listTransactionMatches(
 |------------- | ------------- | ------------- | -------------|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -4026,7 +4207,7 @@ const { status, data } = await apiInstance.listTransactionMatches(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4078,7 +4259,7 @@ const { status, data } = await apiInstance.mergeChartTransactions(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4105,18 +4286,18 @@ Retrieve, update, or delete an automation rule. GET/PUT/PATCH/DELETE /api/fixed-
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedFixedAssetAutomationRule
+    PatchedFixedAssetAutomationRuleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedFixedAssetAutomationRule: PatchedFixedAssetAutomationRule; // (optional)
+let patchedFixedAssetAutomationRuleRequest: PatchedFixedAssetAutomationRuleRequest; // (optional)
 
 const { status, data } = await apiInstance.partialUpdateFixedAssetAutomation(
     id,
-    patchedFixedAssetAutomationRule
+    patchedFixedAssetAutomationRuleRequest
 );
 ```
 
@@ -4124,7 +4305,7 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomation(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedFixedAssetAutomationRule** | **PatchedFixedAssetAutomationRule**|  | |
+| **patchedFixedAssetAutomationRuleRequest** | **PatchedFixedAssetAutomationRuleRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4134,7 +4315,7 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomation(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4146,6 +4327,7 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomation(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4160,18 +4342,18 @@ Retrieve or update an automation match (for editing proposed values before accep
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedFixedAssetAutomationMatch
+    PatchedFixedAssetAutomationMatchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedFixedAssetAutomationMatch: PatchedFixedAssetAutomationMatch; // (optional)
+let patchedFixedAssetAutomationMatchRequest: PatchedFixedAssetAutomationMatchRequest; // (optional)
 
 const { status, data } = await apiInstance.partialUpdateFixedAssetAutomationMatch(
     id,
-    patchedFixedAssetAutomationMatch
+    patchedFixedAssetAutomationMatchRequest
 );
 ```
 
@@ -4179,7 +4361,7 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomationMatc
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedFixedAssetAutomationMatch** | **PatchedFixedAssetAutomationMatch**|  | |
+| **patchedFixedAssetAutomationMatchRequest** | **PatchedFixedAssetAutomationMatchRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4189,7 +4371,7 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomationMatc
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4214,18 +4396,18 @@ const { status, data } = await apiInstance.partialUpdateFixedAssetAutomationMatc
 import {
     CoreAccountingApi,
     Configuration,
-    PatchedTransactionMatch
+    PatchedTransactionMatchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedTransactionMatch: PatchedTransactionMatch; // (optional)
+let patchedTransactionMatchRequest: PatchedTransactionMatchRequest; // (optional)
 
 const { status, data } = await apiInstance.partialUpdateTransactionMatch(
     id,
-    patchedTransactionMatch
+    patchedTransactionMatchRequest
 );
 ```
 
@@ -4233,7 +4415,7 @@ const { status, data } = await apiInstance.partialUpdateTransactionMatch(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedTransactionMatch** | **PatchedTransactionMatch**|  | |
+| **patchedTransactionMatchRequest** | **PatchedTransactionMatchRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4243,7 +4425,7 @@ const { status, data } = await apiInstance.partialUpdateTransactionMatch(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4259,7 +4441,7 @@ const { status, data } = await apiInstance.partialUpdateTransactionMatch(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **previewChartTransactionMerge**
-> JournalEntry previewChartTransactionMerge()
+> MergePreview previewChartTransactionMerge()
 
          Preview the result of merging two chart transactions.          This endpoint shows what the merged journal entry will look like, allowing you to verify         the merge before committing. The preview includes the journal that will be retained and         the transactions that will remain after the merge.          **Parameters:**         - `transaction_ids` (query, required): Comma-separated list of exactly two transaction IDs          **Returns:**         A journal entry object containing the merged result with all remaining transactions.          **Requirements:**         - Must provide exactly two transaction IDs         - Transactions must be from different journals         - Transactions must have matching amounts         - Transactions must belong to the same entity         
 
@@ -4283,11 +4465,11 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**JournalEntry**
+**MergePreview**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4331,7 +4513,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4342,12 +4524,12 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **proposeTransactionGlCoding**
-> proposeTransactionGlCoding(proposeGlCoding)
+> TransactionGlCodingProposeResponse proposeTransactionGlCoding(proposeGlCodingRequest)
 
 Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempotency-Key`` handling.  Place this mixin **before** the view\'s other base classes so its ``create`` overrides the inherited one::      class JournalEntryListCreate(         IdempotentCreateMixin,         HistoryFilteringMixin,         ListCreateAPIView,     ):         ...
 
@@ -4357,16 +4539,16 @@ Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempo
 import {
     CoreAccountingApi,
     Configuration,
-    ProposeGlCoding
+    ProposeGlCodingRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let proposeGlCoding: ProposeGlCoding; //
+let proposeGlCodingRequest: ProposeGlCodingRequest; //
 
 const { status, data } = await apiInstance.proposeTransactionGlCoding(
-    proposeGlCoding
+    proposeGlCodingRequest
 );
 ```
 
@@ -4374,32 +4556,33 @@ const { status, data } = await apiInstance.proposeTransactionGlCoding(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **proposeGlCoding** | **ProposeGlCoding**|  | |
+| **proposeGlCodingRequest** | **ProposeGlCodingRequest**|  | |
 
 
 ### Return type
 
-void (empty response body)
+**TransactionGlCodingProposeResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **proposeTransactionMatches**
-> proposeTransactionMatches()
+> TransactionMatchProposeResponse proposeTransactionMatches()
 
 Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempotency-Key`` handling.  Place this mixin **before** the view\'s other base classes so its ``create`` overrides the inherited one::      class JournalEntryListCreate(         IdempotentCreateMixin,         HistoryFilteringMixin,         ListCreateAPIView,     ):         ...
 
@@ -4409,16 +4592,16 @@ Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempo
 import {
     CoreAccountingApi,
     Configuration,
-    ProposeMatches
+    ProposeMatchesRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let proposeMatches: ProposeMatches; // (optional)
+let proposeMatchesRequest: ProposeMatchesRequest; // (optional)
 
 const { status, data } = await apiInstance.proposeTransactionMatches(
-    proposeMatches
+    proposeMatchesRequest
 );
 ```
 
@@ -4426,32 +4609,33 @@ const { status, data } = await apiInstance.proposeTransactionMatches(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **proposeMatches** | **ProposeMatches**|  | |
+| **proposeMatchesRequest** | **ProposeMatchesRequest**|  | |
 
 
 ### Return type
 
-void (empty response body)
+**TransactionMatchProposeResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **proposeTransactionMerge**
-> proposeTransactionMerge(proposeMerge)
+> TransactionMergeProposeResponse proposeTransactionMerge(proposeMergeRequest)
 
 Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempotency-Key`` handling.  Place this mixin **before** the view\'s other base classes so its ``create`` overrides the inherited one::      class JournalEntryListCreate(         IdempotentCreateMixin,         HistoryFilteringMixin,         ListCreateAPIView,     ):         ...
 
@@ -4461,16 +4645,16 @@ Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempo
 import {
     CoreAccountingApi,
     Configuration,
-    ProposeMerge
+    ProposeMergeRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
-let proposeMerge: ProposeMerge; //
+let proposeMergeRequest: ProposeMergeRequest; //
 
 const { status, data } = await apiInstance.proposeTransactionMerge(
-    proposeMerge
+    proposeMergeRequest
 );
 ```
 
@@ -4478,27 +4662,28 @@ const { status, data } = await apiInstance.proposeTransactionMerge(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **proposeMerge** | **ProposeMerge**|  | |
+| **proposeMergeRequest** | **ProposeMergeRequest**|  | |
 
 
 ### Return type
 
-void (empty response body)
+**TransactionMergeProposeResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4537,7 +4722,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4548,12 +4733,12 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **runFixedAssetAutomation**
-> runFixedAssetAutomation()
+> RunFixedAssetAutomationResponse runFixedAssetAutomation()
 
 Trigger automation processing. POST /api/fixed-asset-automation/run  Optional body: {\"rule_id\": 123}
 
@@ -4577,22 +4762,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**RunFixedAssetAutomationResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4632,7 +4817,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4643,12 +4828,12 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateFixedAssetAutomation**
-> FixedAssetAutomationRule updateFixedAssetAutomation(fixedAssetAutomationRule)
+> FixedAssetAutomationRule updateFixedAssetAutomation(fixedAssetAutomationRuleRequest)
 
 Retrieve, update, or delete an automation rule. GET/PUT/PATCH/DELETE /api/fixed-asset-automation/<id>/
 
@@ -4658,18 +4843,18 @@ Retrieve, update, or delete an automation rule. GET/PUT/PATCH/DELETE /api/fixed-
 import {
     CoreAccountingApi,
     Configuration,
-    FixedAssetAutomationRule
+    FixedAssetAutomationRuleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let fixedAssetAutomationRule: FixedAssetAutomationRule; //
+let fixedAssetAutomationRuleRequest: FixedAssetAutomationRuleRequest; //
 
 const { status, data } = await apiInstance.updateFixedAssetAutomation(
     id,
-    fixedAssetAutomationRule
+    fixedAssetAutomationRuleRequest
 );
 ```
 
@@ -4677,7 +4862,7 @@ const { status, data } = await apiInstance.updateFixedAssetAutomation(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **fixedAssetAutomationRule** | **FixedAssetAutomationRule**|  | |
+| **fixedAssetAutomationRuleRequest** | **FixedAssetAutomationRuleRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4687,7 +4872,7 @@ const { status, data } = await apiInstance.updateFixedAssetAutomation(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4699,11 +4884,12 @@ const { status, data } = await apiInstance.updateFixedAssetAutomation(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateFixedAssetAutomationMatch**
-> FixedAssetAutomationMatch updateFixedAssetAutomationMatch(fixedAssetAutomationMatch)
+> FixedAssetAutomationMatch updateFixedAssetAutomationMatch(fixedAssetAutomationMatchRequest)
 
 Retrieve or update an automation match (for editing proposed values before acceptance). GET/PATCH /api/fixed-asset-automation-match/<id>/
 
@@ -4713,18 +4899,18 @@ Retrieve or update an automation match (for editing proposed values before accep
 import {
     CoreAccountingApi,
     Configuration,
-    FixedAssetAutomationMatch
+    FixedAssetAutomationMatchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let fixedAssetAutomationMatch: FixedAssetAutomationMatch; //
+let fixedAssetAutomationMatchRequest: FixedAssetAutomationMatchRequest; //
 
 const { status, data } = await apiInstance.updateFixedAssetAutomationMatch(
     id,
-    fixedAssetAutomationMatch
+    fixedAssetAutomationMatchRequest
 );
 ```
 
@@ -4732,7 +4918,7 @@ const { status, data } = await apiInstance.updateFixedAssetAutomationMatch(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **fixedAssetAutomationMatch** | **FixedAssetAutomationMatch**|  | |
+| **fixedAssetAutomationMatchRequest** | **FixedAssetAutomationMatchRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4742,7 +4928,7 @@ const { status, data } = await apiInstance.updateFixedAssetAutomationMatch(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4758,7 +4944,7 @@ const { status, data } = await apiInstance.updateFixedAssetAutomationMatch(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateTransactionMatch**
-> TransactionMatch updateTransactionMatch(transactionMatch)
+> TransactionMatch updateTransactionMatch(transactionMatchRequest)
 
 
 ### Example
@@ -4767,18 +4953,18 @@ const { status, data } = await apiInstance.updateFixedAssetAutomationMatch(
 import {
     CoreAccountingApi,
     Configuration,
-    TransactionMatch
+    TransactionMatchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CoreAccountingApi(configuration);
 
 let id: number; // (default to undefined)
-let transactionMatch: TransactionMatch; //
+let transactionMatchRequest: TransactionMatchRequest; //
 
 const { status, data } = await apiInstance.updateTransactionMatch(
     id,
-    transactionMatch
+    transactionMatchRequest
 );
 ```
 
@@ -4786,7 +4972,7 @@ const { status, data } = await apiInstance.updateTransactionMatch(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **transactionMatch** | **TransactionMatch**|  | |
+| **transactionMatchRequest** | **TransactionMatchRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4796,7 +4982,7 @@ const { status, data } = await apiInstance.updateTransactionMatch(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4846,7 +5032,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4857,7 +5043,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

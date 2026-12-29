@@ -6,14 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
-**contractBundle** | **number** |  | [optional] [default to undefined]
-**productName** | **string** |  | [readonly] [default to undefined]
+**productName** | **string** |  | [optional] [readonly] [default to undefined]
 **amount** | **number** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **product** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -25,12 +23,10 @@ const instance: ContractBundleLine = {
     id,
     isDeleted,
     deletedAt,
-    contractBundle,
     productName,
     amount,
     createdAt,
     lastModifiedAt,
-    customer,
     product,
 };
 ```

@@ -5,13 +5,13 @@ description: Check Campfire for a new OpenAPI spec, regenerate the SDK, cut a re
 
 # Campfire spec refresh → release → feedback package
 
-Campfire republishes its spec often (twice on 2026-10-15) and `info.version` stays `1.0.0`, so compare content, never the version field.
+Campfire republishes its spec often (twice on 2026-10-15) and `info.version` rarely moves (`1.0.0` until December 2026, then `2.0.0`), so compare content, never the version field.
 
 ## 1. Check for a new spec (no repo changes)
 
 Download `https://api.meetcampfire.com/api/schema/?format=json` to the scratchpad and diff it against `campfire.upstream.json`: operations added/removed (path + method), operationIds added/removed, schemas added/removed/changed, operations changed, and every other top-level key and `components` section — `info.description` carries the published rate limit (5 → 10 requests per second on 2026-10-21) and lands in the header of every generated file. Then run `python3 -I scripts/fix_spec.py <new> <out>` and compare its counts with a run on the current `campfire.upstream.json`. A step whose count drops is a fix Campfire adopted (delete that step from the script; see CLAUDE.md).
 
-Also check the things a diff against the last spec cannot show, because they may have gone missing earlier: the new spec has `components.securitySchemes` and a `security` requirement (Campfire dropped both on 2026-10-15, and four releases sent no `Authorization` header; `fix_spec.py` step 0 now restores them). If Campfire ships its own scheme again, step 0 prints 0: delete it.
+Also check the things a diff against the last spec cannot show, because they may have gone missing earlier: the new spec has `components.securitySchemes` and a `security` requirement on every operation (Campfire dropped both on 2026-10-15, and four releases sent no `Authorization` header; spec 2.0.0 brought them back, so `fix_spec.py` no longer adds them). `just check-auth` catches it if they go missing again; restore them in `fix_spec.py` (see its git history).
 
 Report to the user before you change anything. Call out anything that changes SDK signatures (parameter types, operationIds → method names): that makes the release a major bump.
 

@@ -6,13 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **eligibleUsageProducts** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**usagePricing** | [**CommitUsagePricing**](CommitUsagePricing.md) |  | [optional] [default to undefined]
-**usagePricingTerms** | [**Array&lt;LifetimePriceEntry&gt;**](LifetimePriceEntry.md) |  | [optional] [default to undefined]
 **contractUsageTerm** | **string** |  | [optional] [default to undefined]
 **drawdownBasis** | [**DrawdownBasisEnum**](DrawdownBasisEnum.md) |  | [optional] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **product** | **number** |  | [optional] [default to undefined]
 **invoiceBasis** | [**InvoiceBasisEnum**](InvoiceBasisEnum.md) |  | [optional] [default to undefined]
+**splitBillingByUsageProduct** | **boolean** |  | [optional] [default to false]
 **billingCadence** | [**BillingCadence450Enum**](BillingCadence450Enum.md) |  | [optional] [default to undefined]
 **billingTiming** | [**BillingTimingEnum**](BillingTimingEnum.md) |  | [optional] [default to undefined]
 **firstInvoiceDate** | **string** |  | [optional] [default to undefined]
@@ -44,13 +43,12 @@ import { NestedContractPrepaidCommit } from 'campfire-typescript-sdk';
 
 const instance: NestedContractPrepaidCommit = {
     eligibleUsageProducts,
-    usagePricing,
-    usagePricingTerms,
     contractUsageTerm,
     drawdownBasis,
     entity,
     product,
     invoiceBasis,
+    splitBillingByUsageProduct,
     billingCadence,
     billingTiming,
     firstInvoiceDate,

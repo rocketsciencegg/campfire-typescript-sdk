@@ -23,8 +23,8 @@ Name | Type | Description | Notes
 **product** | **number** |  | [optional] [default to undefined]
 **productName** | **string** |  | [readonly] [default to undefined]
 **eligibleUsageProducts** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**eligibleUsageProductDetails** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
-**eligibilityLocked** | **boolean** |  | [readonly] [default to undefined]
+**eligibleUsageProductDetails** | **Array&lt;{ [key: string]: any; }&gt;** |  | [optional] [readonly] [default to undefined]
+**eligibilityLocked** | **boolean** |  | [optional] [readonly] [default to undefined]
 **eligibilityLockReason** | **string** |  | [readonly] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
@@ -33,15 +33,15 @@ Name | Type | Description | Notes
 **exchangeRateBook** | **number** |  | [optional] [default to undefined]
 **totalValue** | **number** |  | [default to undefined]
 **remainingValue** | **number** |  | [readonly] [default to undefined]
+**attributedUsageValue** | **string** |  | [readonly] [default to undefined]
 **discountPercentage** | **number** | Discount applied to gross usage (e.g. 20.00 for 20%) | [optional] [default to undefined]
 **rate** | **number** | List price per unit. Prepaid usage &#x3D; rate * (1 - discount%). Overage &#x3D; rate (no discount). | [optional] [default to undefined]
 **quantity** | **string** |  | [optional] [default to undefined]
 **unit** | **string** |  | [optional] [default to undefined]
 **drawdownBasis** | [**DrawdownBasisEnum**](DrawdownBasisEnum.md) |  | [optional] [default to undefined]
+**splitBillingByUsageProduct** | **boolean** | Bill PAYGO usage as one line per usage product\&#39;s accounting product instead of one commit line. | [optional] [default to undefined]
 **contractUsageTerm** | **string** |  | [optional] [default to undefined]
 **valuationPool** | **number** |  | [optional] [default to undefined]
-**usagePricing** | [**CommitUsagePricing**](CommitUsagePricing.md) |  | [optional] [default to undefined]
-**usagePricingTerms** | [**Array&lt;LifetimePriceEntry&gt;**](LifetimePriceEntry.md) |  | [optional] [default to undefined]
 **startDate** | **string** |  | [default to undefined]
 **expirationDate** | **string** |  | [optional] [default to undefined]
 **status** | [**ContractPrepaidCommitStatusEnum**](ContractPrepaidCommitStatusEnum.md) |  | [readonly] [default to undefined]
@@ -54,7 +54,7 @@ Name | Type | Description | Notes
 **overageInvoiceStartMonth** | **string** | Anchor date for overage billing cycles. Defaults to start_date. | [optional] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
 **departmentName** | **string** |  | [readonly] [default to undefined]
-**tags** | **string** |  | [optional] [default to undefined]
+**tags** | [**Array&lt;TagInfo&gt;**](TagInfo.md) |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
 
@@ -92,15 +92,15 @@ const instance: ContractPrepaidCommit = {
     exchangeRateBook,
     totalValue,
     remainingValue,
+    attributedUsageValue,
     discountPercentage,
     rate,
     quantity,
     unit,
     drawdownBasis,
+    splitBillingByUsageProduct,
     contractUsageTerm,
     valuationPool,
-    usagePricing,
-    usagePricingTerms,
     startDate,
     expirationDate,
     status,

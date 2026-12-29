@@ -11,24 +11,24 @@ Name | Type | Description | Notes
 **amountRemaining** | **number** | Calculate amount remaining from database fields | [readonly] [default to undefined]
 **entityName** | **string** |  | [readonly] [default to undefined]
 **entityCurrency** | **string** |  | [readonly] [default to undefined]
-**clientName** | **string** |  | [readonly] [default to undefined]
+**clientName** | **string** |  | [optional] [readonly] [default to undefined]
 **clientCampfireId** | **string** |  | [readonly] [default to undefined]
 **clientEmail** | **string** |  | [readonly] [default to undefined]
-**contractName** | **string** |  | [readonly] [default to undefined]
+**contractName** | **string** |  | [optional] [readonly] [default to undefined]
+**sourceInvoice** | **number** |  | [readonly] [default to undefined]
+**sourceInvoiceNumber** | **string** |  | [readonly] [default to undefined]
 **revenueContract** | **number** | Revenue contract to link this credit memo to at creation. | [optional] [default to undefined]
 **revenueContractName** | **string** |  | [readonly] [default to undefined]
 **revenueContractNumber** | **string** |  | [readonly] [default to undefined]
-**creditAccountNumber** | **string** |  | [readonly] [default to undefined]
+**creditAccountNumber** | **string** |  | [optional] [readonly] [default to undefined]
 **creditAccountName** | **string** | Combines account number and name in the format \&quot;number - name\&quot; | [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
 **creditMemoNumber** | **string** |  | [optional] [default to undefined]
-**migratedJournalId** | **number** |  | [optional] [default to undefined]
 **voidedDate** | **string** |  | [readonly] [default to undefined]
-**voidedJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
-**chatUuid** | **string** |  | [optional] [default to undefined]
+**voidedJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **searchVector** | **string** |  | [readonly] [default to undefined]
 **searchText** | **string** |  | [readonly] [default to undefined]
 **creditMemoType** | [**CreditMemoTypeEnum**](CreditMemoTypeEnum.md) |  | [optional] [default to undefined]
@@ -36,7 +36,7 @@ Name | Type | Description | Notes
 **creditMemoDate** | **string** |  | [default to undefined]
 **appliedDate** | **string** |  | [optional] [default to undefined]
 **messageOnCreditMemo** | **string** |  | [optional] [default to undefined]
-**applicationStatus** | [**ApplicationStatusEnum**](ApplicationStatusEnum.md) |  | [optional] [default to undefined]
+**applicationStatus** | [**ApplicationStatusEnum**](ApplicationStatusEnum.md) |  | [readonly] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
 **exchangeRate** | **number** |  | [optional] [default to undefined]
 **exchangeRateBook** | **number** |  | [optional] [default to undefined]
@@ -53,9 +53,8 @@ Name | Type | Description | Notes
 **shippingAddress** | **string** |  | [optional] [default to undefined]
 **purchaseOrderNumber** | **string** |  | [optional] [default to undefined]
 **totalAmount** | **number** | Sum of all line item amounts | [optional] [default to undefined]
-**amountUsed** | **number** | Sum of all non-voided payment amounts | [optional] [default to undefined]
+**amountUsed** | **number** | Sum of all non-voided payment amounts | [readonly] [default to undefined]
 **chatId** | **number** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [default to undefined]
 **client** | **number** |  | [optional] [default to undefined]
 **creditAccount** | **number** |  | [optional] [default to undefined]
@@ -82,6 +81,8 @@ const instance: AccountingCreditMemo = {
     clientCampfireId,
     clientEmail,
     contractName,
+    sourceInvoice,
+    sourceInvoiceNumber,
     revenueContract,
     revenueContractName,
     revenueContractNumber,
@@ -89,13 +90,11 @@ const instance: AccountingCreditMemo = {
     creditAccountName,
     attachments,
     creditMemoNumber,
-    migratedJournalId,
     voidedDate,
     voidedJournalEntryOrder,
     lastModifiedAt,
     isDeleted,
     deletedAt,
-    chatUuid,
     searchVector,
     searchText,
     creditMemoType,
@@ -122,7 +121,6 @@ const instance: AccountingCreditMemo = {
     totalAmount,
     amountUsed,
     chatId,
-    customer,
     entity,
     client,
     creditAccount,

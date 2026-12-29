@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **value** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 
 ## Example
 
@@ -21,7 +20,6 @@ const instance: VendorCustomField1 = {
     value,
     createdAt,
     lastModifiedAt,
-    customer,
 };
 ```
 

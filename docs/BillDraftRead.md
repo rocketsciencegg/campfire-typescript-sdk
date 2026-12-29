@@ -7,7 +7,6 @@ Full BillDraft read shape — feeds the Drafts tab and detail view.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **source** | [**Source340Enum**](Source340Enum.md) |  | [default to undefined]
 **sourceFile** | **number** |  | [optional] [default to undefined]
@@ -40,7 +39,6 @@ import { BillDraftRead } from 'campfire-typescript-sdk';
 
 const instance: BillDraftRead = {
     id,
-    customer,
     entity,
     source,
     sourceFile,

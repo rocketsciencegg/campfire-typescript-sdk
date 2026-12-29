@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **breakdown** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **basis** | **{ [key: string]: any; }** |  | [default to undefined]
 **activityBasis** | **string** |  | [default to undefined]
+**activityAvailable** | **boolean** |  | [optional] [default to undefined]
+**currency** | **string** |  | [optional] [default to undefined]
 **translationWarnings** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **translationUnresolved** | **Array&lt;{ [key: string]: any; }&gt;** |  | [optional] [default to undefined]
 
@@ -28,6 +30,8 @@ const instance: TrialBalanceResponse = {
     breakdown,
     basis,
     activityBasis,
+    activityAvailable,
+    currency,
     translationWarnings,
     translationUnresolved,
 };

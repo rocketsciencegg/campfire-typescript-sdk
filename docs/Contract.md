@@ -6,22 +6,21 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
-**clientName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
+**clientName** | **string** |  | [optional] [readonly] [default to undefined]
 **clientCampfireId** | **string** |  | [readonly] [default to undefined]
-**clientTerms** | **string** |  | [readonly] [default to undefined]
+**clientTerms** | **string** |  | [optional] [readonly] [default to undefined]
 **defaultPaymentTermName** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
-**parentDepartmentName** | **string** |  | [readonly] [default to undefined]
-**parentDepartment** | **number** |  | [readonly] [default to undefined]
-**tags** | **string** |  | [optional] [default to undefined]
-**totalRevenue** | **number** |  | [readonly] [default to undefined]
-**totalMrr** | **number** |  | [readonly] [default to undefined]
-**totalDeferredRevenue** | **number** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**parentDepartmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**parentDepartment** | **number** |  | [optional] [readonly] [default to undefined]
+**tags** | [**Array&lt;TagInfo&gt;**](TagInfo.md) |  | [optional] [default to undefined]
+**totalRevenue** | **number** |  | [optional] [readonly] [default to undefined]
+**totalMrr** | **number** |  | [optional] [readonly] [default to undefined]
+**totalDeferredRevenue** | **number** |  | [optional] [readonly] [default to undefined]
 **currency** | **string** |  | [optional] [default to 'USD']
-**entityCurrency** | **string** |  | [readonly] [default to undefined]
+**entityCurrency** | **string** |  | [optional] [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
-**prepaidCommits** | [**Array&lt;NestedContractPrepaidCommit&gt;**](NestedContractPrepaidCommit.md) |  | [optional] [default to undefined]
 **contractEndDate** | **string** | Fixed end date for standard contracts. Leave null for evergreen contracts (is_evergreen&#x3D;true). | [optional] [default to undefined]
 **terminationDate** | **string** | First unearned service date when a standard contract was terminated early. | [optional] [default to undefined]
 **isEvergreen** | **boolean** | Set true for evergreen contracts (no fixed end date). Evergreen contracts cannot also be auto-renew. Auto-renew is a legacy method to extend contracts. | [optional] [default to false]
@@ -29,13 +28,13 @@ Name | Type | Description | Notes
 **skipEvergreenInvoiceGeneration** | **boolean** | For Evergreen contracts only. Set at contract creation; existing contracts cannot change this setting. False means current behavior. True skips only Campfire\&#39;s auto-generated evergreen invoices; revenue transactions still generate; existing invoices are not cleaned up. | [optional] [default to false]
 **autoApplyCustomerStripeConfigToInvoices** | **boolean** | Evergreen contracts only. When true, evergreen-generated invoices inherit stripe_connection and use_stripe_auto_bill from the contract customer. | [optional] [default to false]
 **excludeFromTaxConnection** | **boolean** | When true, invoices generated from this contract are created with exclude_from_tax_connection set, so no tax is calculated through the entity\&#39;s tax connection. | [optional] [default to false]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **string** |  | [readonly] [default to undefined]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** | Return True if contract status is DELETED | [readonly] [default to undefined]
+**deletedAt** | **string** | Return deleted_at timestamp if available, otherwise use last_modified_at for status-based deletion | [readonly] [default to undefined]
 **usageTiers** | **string** |  | [optional] [default to undefined]
-**hasInvoices** | **boolean** |  | [readonly] [default to false]
-**hasJournalEntries** | **boolean** |  | [readonly] [default to false]
-**hasCreditMemos** | **boolean** |  | [readonly] [default to false]
+**hasInvoices** | **boolean** |  | [optional] [readonly] [default to false]
+**hasJournalEntries** | **boolean** |  | [optional] [readonly] [default to false]
+**hasCreditMemos** | **boolean** |  | [optional] [readonly] [default to false]
 **monthlyBillingAlignmentLocked** | **boolean** | Whether financial activity makes monthly billing period alignment immutable. | [readonly] [default to undefined]
 **effectiveEndDate** | **string** | Rolling horizon end date for active evergreen contracts. It will be auto-generated by Campfire backend. Null for standard contracts. | [readonly] [default to undefined]
 **workingEndDate** | **string** | Canonical end date used by the system. Equals contract_end_date for standard or terminated contracts, and effective_end_date for active evergreen contracts. | [readonly] [default to undefined]
@@ -48,6 +47,8 @@ Name | Type | Description | Notes
 **monthlyBillingPeriodAlignment** | [**MonthlyBillingPeriodAlignmentEnum**](MonthlyBillingPeriodAlignmentEnum.md) | Controls service-period boundaries for monthly subscription and usage billing. Anniversary preserves contract-date boundaries; calendar month creates leading and trailing stubs.  * &#x60;anniversary&#x60; - Contract anniversary * &#x60;calendar_month&#x60; - Calendar month | [optional] [default to undefined]
 **dealName** | **string** |  | [optional] [default to undefined]
 **dealId** | **string** |  | [optional] [default to undefined]
+**salesforceOpportunityId** | **string** |  | [readonly] [default to undefined]
+**stripeSubscriptionId** | **string** |  | [readonly] [default to undefined]
 **consultant** | **string** |  | [optional] [default to undefined]
 **closedDate** | **string** |  | [optional] [default to undefined]
 **totalContractValue** | **number** |  | [optional] [default to undefined]
@@ -63,7 +64,9 @@ Name | Type | Description | Notes
 **autoRenew** | **boolean** |  | [optional] [default to undefined]
 **autoRenewDuration** | **number** |  | [optional] [default to undefined]
 **autoRenewInvoice** | **boolean** |  | [optional] [default to undefined]
+**splitUsageInvoicesByChannel** | **boolean** | Bill this contract\&#39;s PAYGO usage and overage as one invoice per sales channel named on the usage. | [optional] [default to undefined]
 **evergreenDateBoundaryMode** | [**EvergreenDateBoundaryModeEnum**](EvergreenDateBoundaryModeEnum.md) | Controls evergreen subscription date boundaries. CONTRACT_PERIOD preserves contract billing-period alignment; EXACT_DATE uses the subscriptions\&#39; exact service dates.  * &#x60;CONTRACT_PERIOD&#x60; - Contract billing period * &#x60;EXACT_DATE&#x60; - Exact service dates | [optional] [default to undefined]
+**evergreenBillingStartsOn** | **string** |  | [readonly] [default to undefined]
 **tagIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **tagGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **minimumMonthlyCommitmentAmount** | **number** | Minimum monthly commitment amount (allowance threshold) | [optional] [default to undefined]
@@ -75,7 +78,6 @@ Name | Type | Description | Notes
 **shippingAddressee** | **string** | Ship-to addressee for invoices from this contract. Null inherits the client\&#39;s. | [optional] [default to undefined]
 **invoiceCcEmails** | **string** | Comma-separated addresses copied on invoices from this contract. | [optional] [default to undefined]
 **vatNumber** | **string** | Tax ID printed on invoices from this contract. Null inherits the client\&#39;s. | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **client** | **number** |  | [optional] [default to undefined]
 **defaultPaymentTerm** | **number** | Contract-level default payment term for generated invoices. Currently applied only to automatically generated Evergreen invoices; other contract invoice flows retain their existing payment-term selection behavior. Support may be extended to additional contract types in the future. | [optional] [default to undefined]
@@ -104,7 +106,6 @@ const instance: Contract = {
     currency,
     entityCurrency,
     attachments,
-    prepaidCommits,
     contractEndDate,
     terminationDate,
     isEvergreen,
@@ -131,6 +132,8 @@ const instance: Contract = {
     monthlyBillingPeriodAlignment,
     dealName,
     dealId,
+    salesforceOpportunityId,
+    stripeSubscriptionId,
     consultant,
     closedDate,
     totalContractValue,
@@ -146,7 +149,9 @@ const instance: Contract = {
     autoRenew,
     autoRenewDuration,
     autoRenewInvoice,
+    splitUsageInvoicesByChannel,
     evergreenDateBoundaryMode,
+    evergreenBillingStartsOn,
     tagIds,
     tagGroupIds,
     minimumMonthlyCommitmentAmount,
@@ -158,7 +163,6 @@ const instance: Contract = {
     shippingAddressee,
     invoiceCcEmails,
     vatNumber,
-    customer,
     entity,
     client,
     defaultPaymentTerm,

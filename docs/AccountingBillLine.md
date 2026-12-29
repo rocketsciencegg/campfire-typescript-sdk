@@ -6,16 +6,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [optional] [default to undefined]
-**bill** | **number** |  | [optional] [default to undefined]
 **accountNumber** | **string** |  | [readonly] [default to undefined]
 **accountName** | **string** | Combines account number and name in the format \&quot;number - name\&quot; | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
-**departmentCode** | **string** |  | [readonly] [default to undefined]
-**billCustomerName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**departmentCode** | **string** |  | [optional] [readonly] [default to undefined]
+**billCustomerName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
 **amortizationSchedule** | [**Array&lt;AmortizationSchedule&gt;**](AmortizationSchedule.md) |  | [readonly] [default to undefined]
-**taxRateName** | **string** |  | [readonly] [default to undefined]
-**taxRateValue** | **number** |  | [readonly] [default to undefined]
+**taxRateName** | **string** |  | [optional] [readonly] [default to undefined]
+**taxRateValue** | **number** |  | [optional] [readonly] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **amount** | **number** |  | [optional] [default to undefined]
 **tax** | **number** |  | [optional] [default to undefined]
@@ -27,7 +26,6 @@ Name | Type | Description | Notes
 **currency** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **account** | **number** |  | [default to undefined]
 **taxRate** | **number** |  | [optional] [default to undefined]
 **billCustomer** | **number** |  | [optional] [default to undefined]
@@ -40,7 +38,6 @@ import { AccountingBillLine } from 'campfire-typescript-sdk';
 
 const instance: AccountingBillLine = {
     id,
-    bill,
     accountNumber,
     accountName,
     departmentName,
@@ -61,7 +58,6 @@ const instance: AccountingBillLine = {
     currency,
     createdAt,
     lastModifiedAt,
-    customer,
     account,
     taxRate,
     billCustomer,

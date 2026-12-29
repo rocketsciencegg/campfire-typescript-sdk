@@ -46,7 +46,6 @@ Name | Type | Description | Notes
 **splitInvoicePaymentsByLine** | **boolean** | When enabled, invoice payments will be split by line items | [optional] [default to undefined]
 **splitEliminationsByDepartment** | **boolean** | When enabled, elimination entries are broken out by department in addition to account and entity | [optional] [default to undefined]
 **foldRetainedEarnings** | **boolean** | When enabled, the Retained Earnings account\&#39;s directly posted balances combine with the calculated retained earnings into a single line on the balance sheet and trial balance. | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **uncategorized** | **number** |  | [optional] [default to undefined]
 **accountsPayable** | **number** |  | [optional] [default to undefined]
 **accountsReceivable** | **number** |  | [optional] [default to undefined]
@@ -129,7 +128,6 @@ const instance: ChartAccountSettings = {
     splitInvoicePaymentsByLine,
     splitEliminationsByDepartment,
     foldRetainedEarnings,
-    customer,
     uncategorized,
     accountsPayable,
     accountsReceivable,

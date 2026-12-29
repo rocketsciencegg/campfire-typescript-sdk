@@ -6,24 +6,24 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**invoice** | **number** |  | [optional] [default to undefined]
-**productName** | **string** |  | [readonly] [default to undefined]
-**productBundleName** | **string** |  | [readonly] [default to undefined]
-**stripeProductId** | **string** |  | [readonly] [default to undefined]
-**productIsTaxable** | **boolean** |  | [readonly] [default to undefined]
-**anrokItemId** | **string** |  | [readonly] [default to undefined]
-**sphereItemId** | **string** |  | [readonly] [default to undefined]
+**productName** | **string** |  | [optional] [readonly] [default to undefined]
+**productBundleName** | **string** |  | [optional] [readonly] [default to undefined]
+**stripeProductId** | **string** |  | [optional] [readonly] [default to undefined]
+**productIsTaxable** | **boolean** |  | [optional] [readonly] [default to undefined]
+**anrokItemId** | **string** |  | [optional] [readonly] [default to undefined]
+**sphereItemId** | **string** |  | [optional] [readonly] [default to undefined]
 **serviceDate** | **string** |  | [optional] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
-**departmentCode** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**departmentCode** | **string** |  | [optional] [readonly] [default to undefined]
 **taxRateName** | **string** |  | [readonly] [default to undefined]
 **taxRateValue** | **number** |  | [readonly] [default to undefined]
-**withholdingTaxRateName** | **string** |  | [readonly] [default to undefined]
+**withholdingTaxRateName** | **string** |  | [optional] [readonly] [default to undefined]
 **withholdingTaxRateValue** | **number** | Sum of the selected withholding rate\&#39;s component rates, for line-level preview. | [readonly] [default to undefined]
 **billedExpenseIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**billedTimeIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
-**chargeType** | [**ChargeTypeEnum**](ChargeTypeEnum.md) | Billing charge classification for generated invoice lines; null when unclassified.  * &#x60;prepaid_commit&#x60; - Prepaid commitment * &#x60;overage&#x60; - Overage | [optional] [default to undefined]
+**chargeType** | [**ChargeTypeEnum**](ChargeTypeEnum.md) | Billing charge classification for generated invoice lines; null when unclassified.  * &#x60;prepaid_commit&#x60; - Prepaid commitment * &#x60;overage&#x60; - Overage * &#x60;paygo&#x60; - Pay-as-you-go | [optional] [default to undefined]
 **quantity** | **number** |  | [optional] [default to undefined]
 **rate** | **number** |  | [optional] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
@@ -38,7 +38,6 @@ Name | Type | Description | Notes
 **tagGroupIds** | **Array&lt;number&gt;** |  | [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **product** | **number** |  | [optional] [default to undefined]
 **productBundle** | **number** |  | [optional] [default to undefined]
 **taxRate** | **number** |  | [optional] [default to undefined]
@@ -52,7 +51,6 @@ import { AccountingInvoiceLine } from 'campfire-typescript-sdk';
 
 const instance: AccountingInvoiceLine = {
     id,
-    invoice,
     productName,
     productBundleName,
     stripeProductId,
@@ -68,6 +66,7 @@ const instance: AccountingInvoiceLine = {
     withholdingTaxRateName,
     withholdingTaxRateValue,
     billedExpenseIds,
+    billedTimeIds,
     description,
     chargeType,
     quantity,
@@ -84,7 +83,6 @@ const instance: AccountingInvoiceLine = {
     tagGroupIds,
     createdAt,
     lastModifiedAt,
-    customer,
     product,
     productBundle,
     taxRate,

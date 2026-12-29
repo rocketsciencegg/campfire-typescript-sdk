@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** |  | [optional] [default to undefined]
 **pricingModel** | [**PricingModelEnum**](PricingModelEnum.md) |  | [optional] [default to undefined]
 **unitOfMeasure** | **string** |  | [optional] [default to undefined]
-**tierCount** | **number** |  | [readonly] [default to 0]
+**tierCount** | **number** |  | [optional] [readonly] [default to 0]
 **tiers** | [**Array&lt;ProductUsageTierSummary&gt;**](ProductUsageTierSummary.md) |  | [readonly] [default to undefined]
 
 ## Example

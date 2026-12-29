@@ -6,16 +6,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
-**reconciliationEndingDate** | **string** |  | [readonly] [default to undefined]
-**reconciliationEndingBalance** | **number** |  | [readonly] [default to undefined]
-**balanceYtd** | **number** |  | [readonly] [default to undefined]
+**reconciliationEndingDate** | **string** |  | [optional] [readonly] [default to undefined]
+**reconciliationEndingBalance** | **number** |  | [optional] [readonly] [default to undefined]
+**balanceYtd** | **number** |  | [optional] [readonly] [default to undefined]
 **nameAndNumber** | **string** |  | [readonly] [default to undefined]
 **parentNameAndNumber** | **string** |  | [readonly] [default to undefined]
-**sortKey** | **string** |  | [readonly] [default to undefined]
+**sortKey** | **string** |  | [optional] [readonly] [default to undefined]
 **hasAssociatedData** | **boolean** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **accountId** | **string** |  | [readonly] [default to undefined]
 **number** | **string** |  | [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
@@ -38,8 +38,7 @@ Name | Type | Description | Notes
 **lockRecomputeBalanceKey** | **string** |  | [optional] [default to undefined]
 **currentBalance** | **number** |  | [optional] [default to undefined]
 **currentBalanceBook** | **number** |  | [optional] [default to undefined]
-**lineageArray** | **Array&lt;string&gt;** | Pre-computed lineage array from root to this account | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
+**lineageArray** | **Array&lt;string&gt;** | Pre-computed lineage array from root to this account | [readonly] [default to undefined]
 **parent** | **number** |  | [optional] [default to undefined]
 **parentBankAccount** | **number** |  | [optional] [default to undefined]
 **defaultDepartment** | **number** |  | [optional] [default to undefined]
@@ -85,7 +84,6 @@ const instance: ChartAccount = {
     currentBalance,
     currentBalanceBook,
     lineageArray,
-    customer,
     parent,
     parentBankAccount,
     defaultDepartment,

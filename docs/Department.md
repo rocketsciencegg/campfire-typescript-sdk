@@ -6,9 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**parentName** | **string** |  | [readonly] [default to undefined]
+**parentName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | [**Array&lt;TransactionTag&gt;**](TransactionTag.md) |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **active** | **boolean** |  | [optional] [default to true]
 **code** | **string** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
@@ -18,7 +18,6 @@ Name | Type | Description | Notes
 **tagIds** | **Array&lt;number&gt;** |  | [readonly] [default to undefined]
 **tagGroupIds** | **Array&lt;number&gt;** |  | [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **parent** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -40,7 +39,6 @@ const instance: Department = {
     tagIds,
     tagGroupIds,
     createdAt,
-    customer,
     parent,
 };
 ```

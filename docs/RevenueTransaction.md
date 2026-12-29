@@ -6,42 +6,44 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
-**entityCurrency** | **string** |  | [readonly] [default to undefined]
-**clientName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
+**entityCurrency** | **string** |  | [optional] [readonly] [default to undefined]
+**clientName** | **string** |  | [optional] [readonly] [default to undefined]
 **clientCampfireId** | **string** |  | [readonly] [default to undefined]
-**contractName** | **string** |  | [readonly] [default to undefined]
-**contractStatus** | **string** |  | [readonly] [default to undefined]
-**productName** | **string** |  | [readonly] [default to undefined]
-**productBundleName** | **string** |  | [readonly] [default to undefined]
-**productIsTaxable** | **boolean** |  | [readonly] [default to undefined]
+**contractName** | **string** |  | [optional] [readonly] [default to undefined]
+**contractStatus** | **string** |  | [optional] [readonly] [default to undefined]
+**productName** | **string** |  | [optional] [readonly] [default to undefined]
+**productBundleName** | **string** |  | [optional] [readonly] [default to undefined]
+**productIsTaxable** | **boolean** |  | [optional] [readonly] [default to undefined]
 **contractIdentifier** | **string** |  | [readonly] [default to undefined]
 **clientIdentifier** | **string** |  | [readonly] [default to undefined]
 **productIdentifier** | **string** |  | [readonly] [default to undefined]
-**grossAmount** | **string** |  | [readonly] [default to undefined]
+**grossAmount** | **number** |  | [readonly] [default to undefined]
 **countsTowardMrr** | **boolean** |  | [readonly] [default to undefined]
-**invoiceNumber** | **string** |  | [readonly] [default to undefined]
-**invoiceDate** | **string** |  | [readonly] [default to undefined]
-**invoicePaymentStatus** | **string** |  | [readonly] [default to undefined]
-**invoiceVoidedDate** | **string** |  | [readonly] [default to undefined]
-**creditMemoNumber** | **string** |  | [readonly] [default to undefined]
-**creditMemoDate** | **string** |  | [readonly] [default to undefined]
-**creditMemoVoidedDate** | **string** |  | [readonly] [default to undefined]
-**creditMemoApplicationStatus** | **string** |  | [readonly] [default to undefined]
-**revenueType** | **string** |  | [readonly] [default to undefined]
-**journalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**contractSubscriptionNotes** | **string** |  | [readonly] [default to undefined]
+**recognizedRevenue** | **number** | What the close credits to revenue: recognized less any discount that nets into revenue. | [readonly] [default to undefined]
+**invoiceNumber** | **string** |  | [optional] [readonly] [default to undefined]
+**invoiceDate** | **string** |  | [optional] [readonly] [default to undefined]
+**invoicePaymentStatus** | **string** |  | [optional] [readonly] [default to undefined]
+**invoiceVoidedDate** | **string** |  | [optional] [readonly] [default to undefined]
+**creditMemoNumber** | **string** |  | [optional] [readonly] [default to undefined]
+**creditMemoDate** | **string** |  | [optional] [readonly] [default to undefined]
+**creditMemoVoidedDate** | **string** |  | [optional] [readonly] [default to undefined]
+**creditMemoApplicationStatus** | **string** |  | [optional] [readonly] [default to undefined]
+**revenueType** | **string** |  | [optional] [readonly] [default to undefined]
+**journalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**contractSubscriptionNotes** | **string** |  | [optional] [readonly] [default to undefined]
 **subscriptionDiscount** | **number** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
-**parentDepartmentName** | **string** |  | [readonly] [default to undefined]
-**parentDepartment** | **number** |  | [readonly] [default to undefined]
-**tags** | **string** |  | [optional] [default to undefined]
-**usageTierName** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**anrokItemId** | **string** |  | [readonly] [default to undefined]
-**sphereItemId** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**parentDepartmentName** | **string** |  | [optional] [readonly] [default to undefined]
+**parentDepartment** | **number** |  | [optional] [readonly] [default to undefined]
+**tags** | [**Array&lt;TagInfo&gt;**](TagInfo.md) |  | [optional] [default to undefined]
+**usageTierName** | **string** |  | [optional] [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**anrokItemId** | **string** |  | [optional] [readonly] [default to undefined]
+**sphereItemId** | **string** |  | [optional] [readonly] [default to undefined]
+**fundingInstallment** | [**RevenueTransactionFundingInstallment**](RevenueTransactionFundingInstallment.md) |  | [default to undefined]
 **source** | **string** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **externalId** | **string** |  | [optional] [default to undefined]
@@ -55,6 +57,7 @@ Name | Type | Description | Notes
 **transactionDate** | **string** |  | [optional] [default to undefined]
 **transactionEndDate** | **string** |  | [optional] [default to undefined]
 **scheduledInvoiceDate** | **string** |  | [optional] [default to undefined]
+**billingChannel** | **string** |  | [readonly] [default to undefined]
 **billedAmount** | **number** | Amount to invoice for this period when it differs from the recognized amount, as it does once catch-up moves revenue between periods. Null means invoice the recognized amount. | [optional] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
 **exchangeRate** | **number** |  | [optional] [default to undefined]
@@ -76,7 +79,6 @@ Name | Type | Description | Notes
 **tagGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **isMigrationInvoiced** | **boolean** | Marked as invoiced during migration. Does not create GL entries or AR. | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **client** | **number** |  | [optional] [default to undefined]
 **contract** | **number** |  | [optional] [default to undefined]
@@ -121,6 +123,7 @@ const instance: RevenueTransaction = {
     productIdentifier,
     grossAmount,
     countsTowardMrr,
+    recognizedRevenue,
     invoiceNumber,
     invoiceDate,
     invoicePaymentStatus,
@@ -141,6 +144,7 @@ const instance: RevenueTransaction = {
     lastModifiedAt,
     anrokItemId,
     sphereItemId,
+    fundingInstallment,
     source,
     description,
     externalId,
@@ -154,6 +158,7 @@ const instance: RevenueTransaction = {
     transactionDate,
     transactionEndDate,
     scheduledInvoiceDate,
+    billingChannel,
     billedAmount,
     currency,
     exchangeRate,
@@ -175,7 +180,6 @@ const instance: RevenueTransaction = {
     tagGroupIds,
     isMigrationInvoiced,
     createdAt,
-    customer,
     entity,
     client,
     contract,

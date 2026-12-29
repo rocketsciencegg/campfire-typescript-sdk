@@ -7,47 +7,50 @@ Lightweight serializer for the invoice list endpoint.  Excludes heavy nested fie
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
+**usageBillingChannel** | **string** | Null for ordinary invoices, empty for Direct, otherwise the marketplace. | [readonly] [default to undefined]
 **overageAmount** | **string** | Invoice-currency overage before tax, as a two-decimal string. | [readonly] [default to undefined]
+**paygoAmount** | **string** | Invoice-currency PAYGO usage and commitment true-ups before tax, as a two-decimal string. | [readonly] [default to undefined]
 **lines** | [**Array&lt;AccountingInvoiceLine&gt;**](AccountingInvoiceLine.md) |  | [readonly] [default to undefined]
-**journalEntryIntercompany** | **string** |  | [readonly] [default to undefined]
-**clientName** | **string** |  | [readonly] [default to undefined]
+**journalEntryIntercompany** | **string** |  | [optional] [readonly] [default to undefined]
+**clientName** | **string** |  | [optional] [readonly] [default to undefined]
 **clientCampfireId** | **string** |  | [readonly] [default to undefined]
 **clientEmail** | **string** |  | [readonly] [default to undefined]
-**anrokCustomerId** | **string** |  | [readonly] [default to undefined]
-**clientInvoiceMessage** | **string** |  | [readonly] [default to undefined]
-**clientUseStripeAutoBill** | **boolean** |  | [readonly] [default to undefined]
-**clientIsReseller** | **boolean** |  | [readonly] [default to undefined]
+**anrokCustomerId** | **string** |  | [optional] [readonly] [default to undefined]
+**clientInvoiceMessage** | **string** |  | [optional] [readonly] [default to undefined]
+**clientUseStripeAutoBill** | **boolean** |  | [optional] [readonly] [default to undefined]
+**clientIsReseller** | **boolean** |  | [optional] [readonly] [default to undefined]
 **contractCustomFields** | **Array&lt;{ [key: string]: AccountingInvoiceContractCustomFieldsInnerValue; }&gt;** |  | [readonly] [default to undefined]
 **status** | **string** |  | [readonly] [default to undefined]
 **pastDueDays** | **number** |  | [readonly] [default to undefined]
 **entityName** | **string** |  | [readonly] [default to undefined]
 **entityCurrency** | **string** |  | [readonly] [default to undefined]
 **entityInvoiceMessage** | **string** |  | [readonly] [default to undefined]
+**emailExcludedRecipients** | **Array&lt;string&gt;** |  | [readonly] [default to undefined]
 **totalAmount** | **number** |  | [readonly] [default to undefined]
 **amountPaid** | **number** |  | [readonly] [default to undefined]
 **amountDue** | **number** |  | [readonly] [default to undefined]
-**contractName** | **string** |  | [readonly] [default to undefined]
+**contractName** | **string** |  | [optional] [readonly] [default to undefined]
 **revenueContract** | **number** |  | [readonly] [default to undefined]
 **revenueContractName** | **string** |  | [readonly] [default to undefined]
 **revenueContractNumber** | **string** |  | [readonly] [default to undefined]
 **invoiceNumber** | **string** |  | [optional] [default to undefined]
-**stripeConnectionName** | **string** |  | [readonly] [default to undefined]
-**stripeConnectionEntity** | **number** |  | [readonly] [default to undefined]
-**stripeConnectionBillingPortalEnabled** | **boolean** |  | [readonly] [default to undefined]
-**avalaraConnectionName** | **string** |  | [readonly] [default to undefined]
-**avalaraConnectionCompany** | **string** |  | [readonly] [default to undefined]
+**stripeConnectionName** | **string** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionEntity** | **number** |  | [optional] [readonly] [default to undefined]
+**stripeConnectionBillingPortalEnabled** | **boolean** |  | [optional] [readonly] [default to undefined]
+**avalaraConnectionName** | **string** |  | [optional] [readonly] [default to undefined]
+**avalaraConnectionCompany** | **string** |  | [optional] [readonly] [default to undefined]
 **taxRateName** | **string** |  | [readonly] [default to undefined]
 **taxRateValue** | **number** |  | [readonly] [default to undefined]
-**paymentTermName** | **string** |  | [readonly] [default to undefined]
-**revenueTransactions** | **Array&lt;number&gt;** | Write-only. Revenue transaction IDs to link to this invoice. This field is never included in responses. | [optional] [default to undefined]
+**paymentTermName** | **string** |  | [optional] [readonly] [default to undefined]
 **itemDate** | **string** |  | [optional] [default to undefined]
-**voidedJournalEntryOrder** | **number** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**voidedJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **autoSendInvoice** | **boolean** |  | [optional] [default to undefined]
 **autoSendInvoiceAt** | **string** |  | [optional] [default to undefined]
 **autoSentAt** | **string** |  | [readonly] [default to undefined]
+**invoiceEmailTo** | [**InvoiceEmailToEnum**](InvoiceEmailToEnum.md) | Which party\&#39;s addresses the invoice email goes to. Null means Bill To.  * &#x60;bill_to&#x60; - Bill To * &#x60;ship_to&#x60; - Ship To * &#x60;both&#x60; - Both | [optional] [default to undefined]
 **reminderSentDates** | **any** | Dictionary tracking when reminders were sent for each day overdue (e.g., {\&#39;5\&#39;: \&#39;2024-01-15\&#39;, \&#39;10\&#39;: \&#39;2024-01-20\&#39;}) | [optional] [default to undefined]
 **preDueReminderSentDates** | **any** | Dictionary tracking when pre-due reminders were sent for each day before due date (e.g., {\&#39;3\&#39;: \&#39;2024-01-10\&#39;, \&#39;7\&#39;: \&#39;2024-01-06\&#39;}) | [optional] [default to undefined]
 **billingAddress** | **string** |  | [optional] [default to undefined]
@@ -99,7 +102,6 @@ Name | Type | Description | Notes
 **invoiceLabels** | **any** |  | [optional] [default to undefined]
 **invoiceLanguage** | **string** |  | [optional] [default to undefined]
 **chatId** | **number** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [default to undefined]
 **client** | **number** |  | [optional] [default to undefined]
 **paymentTerm** | **number** |  | [optional] [default to undefined]
@@ -124,7 +126,9 @@ import { AccountingInvoiceList } from 'campfire-typescript-sdk';
 
 const instance: AccountingInvoiceList = {
     id,
+    usageBillingChannel,
     overageAmount,
+    paygoAmount,
     lines,
     journalEntryIntercompany,
     clientName,
@@ -140,6 +144,7 @@ const instance: AccountingInvoiceList = {
     entityName,
     entityCurrency,
     entityInvoiceMessage,
+    emailExcludedRecipients,
     totalAmount,
     amountPaid,
     amountDue,
@@ -156,7 +161,6 @@ const instance: AccountingInvoiceList = {
     taxRateName,
     taxRateValue,
     paymentTermName,
-    revenueTransactions,
     itemDate,
     voidedJournalEntryOrder,
     lastModifiedAt,
@@ -165,6 +169,7 @@ const instance: AccountingInvoiceList = {
     autoSendInvoice,
     autoSendInvoiceAt,
     autoSentAt,
+    invoiceEmailTo,
     reminderSentDates,
     preDueReminderSentDates,
     billingAddress,
@@ -216,7 +221,6 @@ const instance: AccountingInvoiceList = {
     invoiceLabels,
     invoiceLanguage,
     chatId,
-    customer,
     entity,
     client,
     paymentTerm,

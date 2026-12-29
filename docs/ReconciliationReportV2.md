@@ -6,44 +6,46 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
 **accountName** | **string** |  | [readonly] [default to undefined]
 **accountNumber** | **string** |  | [readonly] [default to undefined]
 **accountType** | **string** |  | [readonly] [default to undefined]
 **accountSubtype** | **string** |  | [readonly] [default to undefined]
-**reconciledByName** | **string** |  | [readonly] [default to undefined]
-**reconciledByEmail** | **string** |  | [readonly] [default to undefined]
-**approvedByName** | **string** |  | [readonly] [default to undefined]
-**approvedByEmail** | **string** |  | [readonly] [default to undefined]
+**reconciledByName** | **string** |  | [optional] [readonly] [default to undefined]
+**reconciledByEmail** | **string** |  | [optional] [readonly] [default to undefined]
+**approvedByName** | **string** |  | [optional] [readonly] [default to undefined]
+**approvedByEmail** | **string** |  | [optional] [readonly] [default to undefined]
 **asyncTask** | [**AsyncTask**](AsyncTask.md) |  | [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
-**csvStatements** | **string** |  | [readonly] [default to undefined]
-**clearedTotalDebits** | **string** |  | [readonly] [default to undefined]
-**clearedTotalCredits** | **string** |  | [readonly] [default to undefined]
-**clearedActivity** | **string** |  | [readonly] [default to undefined]
-**clearedItemCount** | **string** |  | [readonly] [default to undefined]
-**matchedTotalDebits** | **string** |  | [readonly] [default to undefined]
-**matchedTotalCredits** | **string** |  | [readonly] [default to undefined]
-**matchedActivity** | **string** |  | [readonly] [default to undefined]
-**matchedItemCount** | **string** |  | [readonly] [default to undefined]
-**unreconciledTotalDebits** | **string** |  | [readonly] [default to undefined]
-**unreconciledTotalCredits** | **string** |  | [readonly] [default to undefined]
-**unreconciledActivity** | **string** |  | [readonly] [default to undefined]
-**unreconciledGlItemCount** | **string** |  | [readonly] [default to undefined]
-**unreconciledStatementLineCount** | **string** |  | [readonly] [default to undefined]
-**unreconciledStatementActivity** | **string** |  | [readonly] [default to undefined]
-**reconciliationDifference** | **string** |  | [readonly] [default to undefined]
-**openTotalDebits** | **string** |  | [readonly] [default to undefined]
-**openTotalCredits** | **string** |  | [readonly] [default to undefined]
-**openActivity** | **string** |  | [readonly] [default to undefined]
-**openGlItemCount** | **string** |  | [readonly] [default to undefined]
-**openStatementLineCount** | **string** |  | [readonly] [default to undefined]
-**openStatementActivity** | **string** |  | [readonly] [default to undefined]
-**statementActivity** | **string** |  | [readonly] [default to undefined]
-**openDifference** | **string** |  | [readonly] [default to undefined]
+**csvStatements** | **Array&lt;{ [key: string]: any; }&gt;** | Get CSV statement pages (always page 1) | [readonly] [default to undefined]
+**clearedTotalDebits** | **number** |  | [readonly] [default to undefined]
+**clearedTotalCredits** | **number** |  | [readonly] [default to undefined]
+**clearedActivity** | **number** |  | [readonly] [default to undefined]
+**clearedItemCount** | **number** |  | [readonly] [default to undefined]
+**matchedTotalDebits** | **number** |  | [readonly] [default to undefined]
+**matchedTotalCredits** | **number** |  | [readonly] [default to undefined]
+**matchedActivity** | **number** |  | [readonly] [default to undefined]
+**matchedItemCount** | **number** |  | [readonly] [default to undefined]
+**unreconciledTotalDebits** | **number** |  | [readonly] [default to undefined]
+**unreconciledTotalCredits** | **number** |  | [readonly] [default to undefined]
+**unreconciledActivity** | **number** |  | [readonly] [default to undefined]
+**unreconciledGlItemCount** | **number** |  | [readonly] [default to undefined]
+**unreconciledStatementLineCount** | **number** |  | [readonly] [default to undefined]
+**unreconciledStatementActivity** | **number** |  | [readonly] [default to undefined]
+**reconciliationDifference** | **number** |  | [readonly] [default to undefined]
+**openTotalDebits** | **number** |  | [readonly] [default to undefined]
+**openTotalCredits** | **number** |  | [readonly] [default to undefined]
+**openActivity** | **number** |  | [readonly] [default to undefined]
+**openGlItemCount** | **number** |  | [readonly] [default to undefined]
+**openStatementLineCount** | **number** |  | [readonly] [default to undefined]
+**openStatementActivity** | **number** |  | [readonly] [default to undefined]
+**statementActivity** | **number** |  | [readonly] [default to undefined]
+**openDifference** | **number** |  | [readonly] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
 **statementStartingDate** | **string** |  | [optional] [default to undefined]
 **statementEndingDate** | **string** |  | [optional] [default to undefined]
+**statementTransactionsStartDate** | **string** | Overrides statement_starting_date when reading statement lines. Null uses statement_starting_date. | [optional] [default to undefined]
+**statementTransactionsEndDate** | **string** | Overrides statement_ending_date when reading statement lines. Null uses statement_ending_date. | [optional] [default to undefined]
 **startingBalance** | **number** |  | [optional] [default to undefined]
 **endingBalance** | **number** |  | [optional] [default to undefined]
 **totalCreditAmount** | **number** |  | [optional] [default to undefined]
@@ -60,7 +62,6 @@ Name | Type | Description | Notes
 **statementRecognitionOutputTokens** | **number** | Sum of output tokens from statement parsing across all pages (set on finalize). | [optional] [default to undefined]
 **statementRecognitionTokenTotal** | **number** | Input plus output tokens for this report (set on finalize). | [optional] [default to undefined]
 **statementRecognitionModelName** | **string** | LLM model used for statement parsing when token totals were recorded. | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **account** | **number** |  | [default to undefined]
 **matchingTask** | **number** |  | [optional] [default to undefined]
@@ -112,6 +113,8 @@ const instance: ReconciliationReportV2 = {
     currency,
     statementStartingDate,
     statementEndingDate,
+    statementTransactionsStartDate,
+    statementTransactionsEndDate,
     startingBalance,
     endingBalance,
     totalCreditAmount,
@@ -128,7 +131,6 @@ const instance: ReconciliationReportV2 = {
     statementRecognitionOutputTokens,
     statementRecognitionTokenTotal,
     statementRecognitionModelName,
-    customer,
     entity,
     account,
     matchingTask,

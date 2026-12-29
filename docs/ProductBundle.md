@@ -10,10 +10,11 @@ Name | Type | Description | Notes
 **bundleDescription** | **string** |  | [optional] [default to undefined]
 **stripeProductId** | **string** |  | [optional] [default to undefined]
 **anrokItemId** | **string** |  | [readonly] [default to undefined]
+**combineInvoiceLines** | **boolean** |  | [optional] [default to undefined]
 **lines** | [**Array&lt;ProductBundleLine&gt;**](ProductBundleLine.md) |  | [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 
 ## Example
@@ -27,6 +28,7 @@ const instance: ProductBundle = {
     bundleDescription,
     stripeProductId,
     anrokItemId,
+    combineInvoiceLines,
     lines,
     createdAt,
     lastModifiedAt,

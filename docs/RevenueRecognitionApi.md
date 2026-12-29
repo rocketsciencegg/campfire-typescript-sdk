@@ -103,7 +103,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**uploadPrepaidCommitUsageEvents**](#uploadprepaidcommitusageevents) | **POST** /rr/api/v1/contracts/{contract_id}/prepaid-commits/{commit_id}/usage-events/upload | Upload Prepaid Commit Usage Events|
 
 # **createContract**
-> Contract createContract(contract)
+> Contract createContract()
 
      Create a new contract.      Evergreen vs standard:     - Standard contract: set is_evergreen=false and provide a fixed contract_end_date.     - Evergreen contract: set is_evergreen=true and leave contract_end_date as null.       The system manages a rolling effective_end_date, exposes working_end_date for downstream usage,       and returns evergreen_locked_date for immutable historical boundary rules.      Additional evergreen constraints:     - is_evergreen and auto_renew cannot both be true.     - billing_frequency is required for evergreen behavior.     - default_payment_term is not implemented yet for standard contracts. It can currently be set only for Evergreen       contracts and is applied to their automatically generated invoices. Other contract invoice flows retain their       existing payment-term selection behavior; support may be extended to additional contract types in the future.     - When default_payment_term is omitted or null, automatically generated Evergreen invoices retain the existing       Net 30 fallback.     - skip_evergreen_invoice_generation is creation-time only and cannot be changed on existing contracts.     - skip_evergreen_invoice_generation=true skips only Campfire\'s auto-generated evergreen invoices.       Revenue transactions still generate.     
 
@@ -113,16 +113,16 @@ All URIs are relative to *https://api.meetcampfire.com*
 import {
     RevenueRecognitionApi,
     Configuration,
-    Contract
+    ContractRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let contract: Contract; //
+let contractRequest: ContractRequest; // (optional)
 
 const { status, data } = await apiInstance.createContract(
-    contract
+    contractRequest
 );
 ```
 
@@ -130,7 +130,7 @@ const { status, data } = await apiInstance.createContract(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contract** | **Contract**|  | |
+| **contractRequest** | **ContractRequest**|  | |
 
 
 ### Return type
@@ -139,7 +139,7 @@ const { status, data } = await apiInstance.createContract(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -155,7 +155,7 @@ const { status, data } = await apiInstance.createContract(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createContractBundle**
-> ContractBundle createContractBundle(contractBundle)
+> ContractBundle createContractBundle(contractBundleRequest)
 
      Create a new contract bundle.      Evergreen vs standard:     - Standard contracts require a fixed bundle end_date.     - Evergreen contracts allow end_date to be null (open-ended) or set to a billing-period end date.       Evergreen bundle start/end dates must align with billing period boundaries.      Evergreen-specific option:     - rebalance_journal_entries_indefinitely=true keeps invoice-journal rebalancing in sync as the evergreen       contract extends.     
 
@@ -165,18 +165,18 @@ const { status, data } = await apiInstance.createContract(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractBundle
+    ContractBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let contractBundle: ContractBundle; //
+let contractBundleRequest: ContractBundleRequest; //
 
 const { status, data } = await apiInstance.createContractBundle(
     contractId,
-    contractBundle
+    contractBundleRequest
 );
 ```
 
@@ -184,7 +184,7 @@ const { status, data } = await apiInstance.createContractBundle(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractBundle** | **ContractBundle**|  | |
+| **contractBundleRequest** | **ContractBundleRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -194,7 +194,7 @@ const { status, data } = await apiInstance.createContractBundle(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -212,7 +212,7 @@ const { status, data } = await apiInstance.createContractBundle(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createContractMilestone**
-> ContractMilestone createContractMilestone(contractMilestone)
+> ContractMilestone createContractMilestone(contractMilestoneRequest)
 
 Create a new milestone for a contract. This will automatically create an associated revenue transaction.
 
@@ -222,18 +222,18 @@ Create a new milestone for a contract. This will automatically create an associa
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractMilestone
+    ContractMilestoneRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let contractMilestone: ContractMilestone; //
+let contractMilestoneRequest: ContractMilestoneRequest; //
 
 const { status, data } = await apiInstance.createContractMilestone(
     contractId,
-    contractMilestone
+    contractMilestoneRequest
 );
 ```
 
@@ -241,7 +241,7 @@ const { status, data } = await apiInstance.createContractMilestone(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractMilestone** | **ContractMilestone**|  | |
+| **contractMilestoneRequest** | **ContractMilestoneRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -251,7 +251,7 @@ const { status, data } = await apiInstance.createContractMilestone(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -263,11 +263,12 @@ const { status, data } = await apiInstance.createContractMilestone(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createContractSubscription**
-> ContractSubscription createContractSubscription(contractSubscription)
+> ContractSubscription createContractSubscription(contractSubscriptionRequest)
 
      Create a new contract subscription.      Evergreen vs standard:     - Standard contract subscriptions generally provide explicit lines and fixed start/end dates.     - Evergreen contract subscriptions can provide period_amount to auto-generate lines. Their dates must align       to billing period boundaries and must not exceed the contract\'s current working_end_date.      Notes:     - Usage and milestone subscription flows are not supported for evergreen contracts.     - For evergreen contracts, period_amount is the source-of-truth amount per billing period.     - renewal_behavior:       - FOLLOW_CONTRACT: subscription follows evergreen contract extension windows.       - FIXED_END: subscription keeps its own fixed end_date and does not extend automatically.     
 
@@ -277,18 +278,18 @@ const { status, data } = await apiInstance.createContractMilestone(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractSubscription
+    ContractSubscriptionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let contractSubscription: ContractSubscription; //
+let contractSubscriptionRequest: ContractSubscriptionRequest; //
 
 const { status, data } = await apiInstance.createContractSubscription(
     contractId,
-    contractSubscription
+    contractSubscriptionRequest
 );
 ```
 
@@ -296,7 +297,7 @@ const { status, data } = await apiInstance.createContractSubscription(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractSubscription** | **ContractSubscription**|  | |
+| **contractSubscriptionRequest** | **ContractSubscriptionRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -306,7 +307,7 @@ const { status, data } = await apiInstance.createContractSubscription(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -318,11 +319,12 @@ const { status, data } = await apiInstance.createContractSubscription(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createPrepaidCommit**
-> ContractPrepaidCommit createPrepaidCommit(contractPrepaidCommit)
+> ContractPrepaidCommit createPrepaidCommit(contractPrepaidCommitRequest)
 
 
 ### Example
@@ -331,18 +333,18 @@ const { status, data } = await apiInstance.createContractSubscription(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractPrepaidCommit
+    ContractPrepaidCommitRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let contractPrepaidCommit: ContractPrepaidCommit; //
+let contractPrepaidCommitRequest: ContractPrepaidCommitRequest; //
 
 const { status, data } = await apiInstance.createPrepaidCommit(
     contractId,
-    contractPrepaidCommit
+    contractPrepaidCommitRequest
 );
 ```
 
@@ -350,7 +352,7 @@ const { status, data } = await apiInstance.createPrepaidCommit(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractPrepaidCommit** | **ContractPrepaidCommit**|  | |
+| **contractPrepaidCommitRequest** | **ContractPrepaidCommitRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -360,7 +362,7 @@ const { status, data } = await apiInstance.createPrepaidCommit(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -376,7 +378,7 @@ const { status, data } = await apiInstance.createPrepaidCommit(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createPrepaidCommitConsumption**
-> RecordConsumptionInput createPrepaidCommitConsumption(recordConsumptionInput)
+> RecordConsumptionInput createPrepaidCommitConsumption(recordConsumptionInputRequest)
 
 
 ### Example
@@ -385,7 +387,7 @@ const { status, data } = await apiInstance.createPrepaidCommit(
 import {
     RevenueRecognitionApi,
     Configuration,
-    RecordConsumptionInput
+    RecordConsumptionInputRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -393,12 +395,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let commitId: number; // (default to undefined)
 let contractId: number; // (default to undefined)
-let recordConsumptionInput: RecordConsumptionInput; //
+let recordConsumptionInputRequest: RecordConsumptionInputRequest; //
 
 const { status, data } = await apiInstance.createPrepaidCommitConsumption(
     commitId,
     contractId,
-    recordConsumptionInput
+    recordConsumptionInputRequest
 );
 ```
 
@@ -406,7 +408,7 @@ const { status, data } = await apiInstance.createPrepaidCommitConsumption(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **recordConsumptionInput** | **RecordConsumptionInput**|  | |
+| **recordConsumptionInputRequest** | **RecordConsumptionInputRequest**|  | |
 | **commitId** | [**number**] |  | defaults to undefined|
 | **contractId** | [**number**] |  | defaults to undefined|
 
@@ -417,7 +419,7 @@ const { status, data } = await apiInstance.createPrepaidCommitConsumption(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -433,7 +435,7 @@ const { status, data } = await apiInstance.createPrepaidCommitConsumption(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createProduct**
-> Product createProduct(product)
+> Product createProduct()
 
 Create a new product
 
@@ -443,16 +445,16 @@ Create a new product
 import {
     RevenueRecognitionApi,
     Configuration,
-    Product
+    ProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let product: Product; //
+let productRequest: ProductRequest; // (optional)
 
 const { status, data } = await apiInstance.createProduct(
-    product
+    productRequest
 );
 ```
 
@@ -460,7 +462,7 @@ const { status, data } = await apiInstance.createProduct(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **product** | **Product**|  | |
+| **productRequest** | **ProductRequest**|  | |
 
 
 ### Return type
@@ -469,7 +471,7 @@ const { status, data } = await apiInstance.createProduct(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -481,11 +483,12 @@ const { status, data } = await apiInstance.createProduct(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createProductBundle**
-> ProductBundle createProductBundle(productBundle)
+> ProductBundle createProductBundle(productBundleRequest)
 
 Create a new product bundle with products and percentage allocations. Total percentage must equal 100.
 
@@ -495,16 +498,16 @@ Create a new product bundle with products and percentage allocations. Total perc
 import {
     RevenueRecognitionApi,
     Configuration,
-    ProductBundle
+    ProductBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let productBundle: ProductBundle; //
+let productBundleRequest: ProductBundleRequest; //
 
 const { status, data } = await apiInstance.createProductBundle(
-    productBundle
+    productBundleRequest
 );
 ```
 
@@ -512,7 +515,7 @@ const { status, data } = await apiInstance.createProductBundle(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **productBundle** | **ProductBundle**|  | |
+| **productBundleRequest** | **ProductBundleRequest**|  | |
 
 
 ### Return type
@@ -521,7 +524,7 @@ const { status, data } = await apiInstance.createProductBundle(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -537,7 +540,7 @@ const { status, data } = await apiInstance.createProductBundle(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createRevenueTransaction**
-> RevenueTransaction createRevenueTransaction(revenueTransaction)
+> RevenueTransaction createRevenueTransaction()
 
 Create a new revenue transaction
 
@@ -547,16 +550,16 @@ Create a new revenue transaction
 import {
     RevenueRecognitionApi,
     Configuration,
-    RevenueTransaction
+    RevenueTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let revenueTransaction: RevenueTransaction; //
+let revenueTransactionRequest: RevenueTransactionRequest; // (optional)
 
 const { status, data } = await apiInstance.createRevenueTransaction(
-    revenueTransaction
+    revenueTransactionRequest
 );
 ```
 
@@ -564,7 +567,7 @@ const { status, data } = await apiInstance.createRevenueTransaction(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **revenueTransaction** | **RevenueTransaction**|  | |
+| **revenueTransactionRequest** | **RevenueTransactionRequest**|  | |
 
 
 ### Return type
@@ -573,7 +576,7 @@ const { status, data } = await apiInstance.createRevenueTransaction(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -585,11 +588,12 @@ const { status, data } = await apiInstance.createRevenueTransaction(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deletePrepaidCommit**
-> deletePrepaidCommit()
+> DraftQueue deletePrepaidCommit()
 
 Deprecated: use `POST /rr/api/v1/contracts/{contract_id}/prepaid-commits/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -623,22 +627,23 @@ const { status, data } = await apiInstance.deletePrepaidCommit(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -683,7 +688,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -736,7 +741,7 @@ const { status, data } = await apiInstance.getPrepaidCommit(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -752,7 +757,7 @@ const { status, data } = await apiInstance.getPrepaidCommit(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPrepaidCommitSummary**
-> getPrepaidCommitSummary()
+> PrepaidCommitSummaryResponse getPrepaidCommitSummary()
 
 
 ### Example
@@ -782,27 +787,27 @@ const { status, data } = await apiInstance.getPrepaidCommitSummary(
 
 ### Return type
 
-void (empty response body)
+**PrepaidCommitSummaryResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPrepaidCommitUsageEventDistinctValues**
-> getPrepaidCommitUsageEventDistinctValues()
+> PrepaidUsageEventDistinctValuesResponse getPrepaidCommitUsageEventDistinctValues()
 
 Return distinct values for a given JSONB data field, for filter dropdowns.
 
@@ -836,27 +841,27 @@ const { status, data } = await apiInstance.getPrepaidCommitUsageEventDistinctVal
 
 ### Return type
 
-void (empty response body)
+**PrepaidUsageEventDistinctValuesResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPrepaidCommitUsageEventsTemplate**
-> getPrepaidCommitUsageEventsTemplate()
+> File getPrepaidCommitUsageEventsTemplate()
 
 Download a CSV template (commit-scoped).
 
@@ -890,22 +895,22 @@ const { status, data } = await apiInstance.getPrepaidCommitUsageEventsTemplate(
 
 ### Return type
 
-void (empty response body)
+**File**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: text/csv
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -926,7 +931,7 @@ const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 
@@ -943,7 +948,7 @@ const { status, data } = await apiInstance.listContractBundles(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **contractId** | [**number**] |  | defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 
@@ -954,7 +959,7 @@ const { status, data } = await apiInstance.listContractBundles(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -986,11 +991,12 @@ const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listContractMilestones(
     contractId,
@@ -998,7 +1004,8 @@ const { status, data } = await apiInstance.listContractMilestones(
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1007,11 +1014,12 @@ const { status, data } = await apiInstance.listContractMilestones(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **contractId** | [**number**] |  | defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1020,7 +1028,7 @@ const { status, data } = await apiInstance.listContractMilestones(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1052,7 +1060,7 @@ const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 
@@ -1069,7 +1077,7 @@ const { status, data } = await apiInstance.listContractSubscriptions(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **contractId** | [**number**] |  | defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 
@@ -1080,7 +1088,7 @@ const { status, data } = await apiInstance.listContractSubscriptions(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1111,18 +1119,24 @@ import {
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let parentClient: number; //Filter by parent client (Vendor) ID. Returns contracts for the specified client and all of its descendants via vendor lineage. Does not filter the list of deleted contracts (include_deleted=true). (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listContracts(
+    cursor,
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    parentClient,
+    skipCount
 );
 ```
 
@@ -1130,11 +1144,14 @@ const { status, data } = await apiInstance.listContracts(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **parentClient** | [**number**] | Filter by parent client (Vendor) ID. Returns contracts for the specified client and all of its descendants via vendor lineage. Does not filter the list of deleted contracts (include_deleted&#x3D;true). | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1143,7 +1160,7 @@ const { status, data } = await apiInstance.listContracts(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1177,12 +1194,14 @@ let commitId: number; // (default to undefined)
 let contractId: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listPrepaidCommitConsumption(
     commitId,
     contractId,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1194,6 +1213,7 @@ const { status, data } = await apiInstance.listPrepaidCommitConsumption(
 | **contractId** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1202,7 +1222,7 @@ const { status, data } = await apiInstance.listPrepaidCommitConsumption(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1236,12 +1256,14 @@ let commitId: number; // (default to undefined)
 let contractId: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listPrepaidCommitUsageEvents(
     commitId,
     contractId,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1253,6 +1275,7 @@ const { status, data } = await apiInstance.listPrepaidCommitUsageEvents(
 | **contractId** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1261,7 +1284,7 @@ const { status, data } = await apiInstance.listPrepaidCommitUsageEvents(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1294,11 +1317,13 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 let contractId: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listPrepaidCommits(
     contractId,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1309,6 +1334,7 @@ const { status, data } = await apiInstance.listPrepaidCommits(
 | **contractId** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1317,7 +1343,7 @@ const { status, data } = await apiInstance.listPrepaidCommits(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1348,18 +1374,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listProductBundles(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1367,11 +1395,12 @@ const { status, data } = await apiInstance.listProductBundles(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1380,7 +1409,7 @@ const { status, data } = await apiInstance.listProductBundles(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1411,18 +1440,22 @@ import {
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listProducts(
+    cursor,
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1430,11 +1463,13 @@ const { status, data } = await apiInstance.listProducts(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1443,7 +1478,7 @@ const { status, data } = await apiInstance.listProducts(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1474,18 +1509,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listRevenueTransactions(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -1493,11 +1530,12 @@ const { status, data } = await apiInstance.listRevenueTransactions(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1506,7 +1544,7 @@ const { status, data } = await apiInstance.listRevenueTransactions(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1522,7 +1560,7 @@ const { status, data } = await apiInstance.listRevenueTransactions(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **modifySubscriptionSchedule**
-> Array<ContractSubscriptionLine> modifySubscriptionSchedule(generageSubscriptionSchedule)
+> Array<ContractSubscriptionLine> modifySubscriptionSchedule(generageSubscriptionScheduleRequest)
 
 Generate a modified subscription schedule by comparing a new schedule against an existing subscription. Returns the delta between the original and modified schedules, with support for catch-up accounting and contract end date modifications.
 
@@ -1532,16 +1570,16 @@ Generate a modified subscription schedule by comparing a new schedule against an
 import {
     RevenueRecognitionApi,
     Configuration,
-    GenerageSubscriptionSchedule
+    GenerageSubscriptionScheduleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let generageSubscriptionSchedule: GenerageSubscriptionSchedule; //
+let generageSubscriptionScheduleRequest: GenerageSubscriptionScheduleRequest; //
 
 const { status, data } = await apiInstance.modifySubscriptionSchedule(
-    generageSubscriptionSchedule
+    generageSubscriptionScheduleRequest
 );
 ```
 
@@ -1549,7 +1587,7 @@ const { status, data } = await apiInstance.modifySubscriptionSchedule(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **generageSubscriptionSchedule** | **GenerageSubscriptionSchedule**|  | |
+| **generageSubscriptionScheduleRequest** | **GenerageSubscriptionScheduleRequest**|  | |
 
 
 ### Return type
@@ -1558,7 +1596,7 @@ const { status, data } = await apiInstance.modifySubscriptionSchedule(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1574,7 +1612,7 @@ const { status, data } = await apiInstance.modifySubscriptionSchedule(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **parseContract**
-> parseContract()
+> { [key: string]: any; } parseContract()
 
 Parse contract details from uploaded PDF files using AI.
 
@@ -1598,22 +1636,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**{ [key: string]: any; }**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | Contract details extracted from the contract document, or only &#x60;is_evergreen: true&#x60; for an evergreen contract. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1627,7 +1665,7 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractPrepaidCommit
+    PatchedContractPrepaidCommitRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -1635,12 +1673,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedContractPrepaidCommit: PatchedContractPrepaidCommit; // (optional)
+let patchedContractPrepaidCommitRequest: PatchedContractPrepaidCommitRequest; // (optional)
 
 const { status, data } = await apiInstance.partialUpdatePrepaidCommit(
     contractId,
     id,
-    patchedContractPrepaidCommit
+    patchedContractPrepaidCommitRequest
 );
 ```
 
@@ -1648,7 +1686,7 @@ const { status, data } = await apiInstance.partialUpdatePrepaidCommit(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractPrepaidCommit** | **PatchedContractPrepaidCommit**|  | |
+| **patchedContractPrepaidCommitRequest** | **PatchedContractPrepaidCommitRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -1659,7 +1697,7 @@ const { status, data } = await apiInstance.partialUpdatePrepaidCommit(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1671,11 +1709,12 @@ const { status, data } = await apiInstance.partialUpdatePrepaidCommit(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **processPrepaidCommitAdjustments**
-> processPrepaidCommitAdjustments()
+> PrepaidCommitProcessAdjustmentsNoopResponse processPrepaidCommitAdjustments()
 
 Process adjustment events for a prepaid commit and create credit memos.
 
@@ -1709,27 +1748,28 @@ const { status, data } = await apiInstance.processPrepaidCommitAdjustments(
 
 ### Return type
 
-void (empty response body)
+**PrepaidCommitProcessAdjustmentsNoopResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **reverseContractSubscriptionFully**
-> ContractSubscriptionFullReversalResponse reverseContractSubscriptionFully(contractSubscriptionFullReversal)
+> ContractSubscriptionFullReversalResponse reverseContractSubscriptionFully(contractSubscriptionFullReversalRequest)
 
 Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempotency-Key`` handling.  Place this mixin **before** the view\'s other base classes so its ``create`` overrides the inherited one::      class JournalEntryListCreate(         IdempotentCreateMixin,         HistoryFilteringMixin,         ListCreateAPIView,     ):         ...
 
@@ -1739,7 +1779,7 @@ Wraps ``CreateModelMixin.create`` (or any method named ``create``) with ``Idempo
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractSubscriptionFullReversal
+    ContractSubscriptionFullReversalRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -1747,12 +1787,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractSubscriptionFullReversal: ContractSubscriptionFullReversal; //
+let contractSubscriptionFullReversalRequest: ContractSubscriptionFullReversalRequest; //
 
 const { status, data } = await apiInstance.reverseContractSubscriptionFully(
     contractId,
     id,
-    contractSubscriptionFullReversal
+    contractSubscriptionFullReversalRequest
 );
 ```
 
@@ -1760,7 +1800,7 @@ const { status, data } = await apiInstance.reverseContractSubscriptionFully(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractSubscriptionFullReversal** | **ContractSubscriptionFullReversal**|  | |
+| **contractSubscriptionFullReversalRequest** | **ContractSubscriptionFullReversalRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -1771,7 +1811,7 @@ const { status, data } = await apiInstance.reverseContractSubscriptionFully(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1792,7 +1832,7 @@ const { status, data } = await apiInstance.reverseContractSubscriptionFully(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsBulkSearchCreate**
-> Array<Contract> rrApiV1ContractsBulkSearchCreate(bulkContractSearch)
+> Array<RrApiV1ContractsBulkSearchCreate200ResponseInner> rrApiV1ContractsBulkSearchCreate(bulkContractSearchRequest)
 
 Search for contracts by deal_name, Campfire contract id, or CRM deal id in a single request.
 
@@ -1802,16 +1842,16 @@ Search for contracts by deal_name, Campfire contract id, or CRM deal id in a sin
 import {
     RevenueRecognitionApi,
     Configuration,
-    BulkContractSearch
+    BulkContractSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let bulkContractSearch: BulkContractSearch; //
+let bulkContractSearchRequest: BulkContractSearchRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsBulkSearchCreate(
-    bulkContractSearch
+    bulkContractSearchRequest
 );
 ```
 
@@ -1819,16 +1859,16 @@ const { status, data } = await apiInstance.rrApiV1ContractsBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkContractSearch** | **BulkContractSearch**|  | |
+| **bulkContractSearchRequest** | **BulkContractSearchRequest**|  | |
 
 
 ### Return type
 
-**Array<Contract>**
+**Array<RrApiV1ContractsBulkSearchCreate200ResponseInner>**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1844,7 +1884,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBulkSearchCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsBundlesDestroy**
-> rrApiV1ContractsBundlesDestroy()
+> { [key: string]: any; } rrApiV1ContractsBundlesDestroy()
 
 
 ### Example
@@ -1877,22 +1917,26 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesDestroy(
 
 ### Return type
 
-void (empty response body)
+**{ [key: string]: any; }**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Draft Queue record submitted for approval; the bundle has not been deleted. |  -  |
+|**403** | Contract permission or approval requirements are not met. |  -  |
+|**404** | Bundle not found, or the draft being approved does not belong to this bundle. |  -  |
+|**409** | A Draft Queue record for this bundle is already pending approval. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1906,7 +1950,7 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractBundle
+    PatchedContractBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -1914,12 +1958,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedContractBundle: PatchedContractBundle; // (optional)
+let patchedContractBundleRequest: PatchedContractBundleRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsBundlesPartialUpdate(
     contractId,
     id,
-    patchedContractBundle
+    patchedContractBundleRequest
 );
 ```
 
@@ -1927,7 +1971,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractBundle** | **PatchedContractBundle**|  | |
+| **patchedContractBundleRequest** | **PatchedContractBundleRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -1938,7 +1982,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1993,7 +2037,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2009,7 +2053,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsBundlesUpdate**
-> ContractBundle rrApiV1ContractsBundlesUpdate(contractBundle)
+> ContractBundle rrApiV1ContractsBundlesUpdate(contractBundleRequest)
 
 
 ### Example
@@ -2018,7 +2062,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractBundle
+    ContractBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2026,12 +2070,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractBundle: ContractBundle; //
+let contractBundleRequest: ContractBundleRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsBundlesUpdate(
     contractId,
     id,
-    contractBundle
+    contractBundleRequest
 );
 ```
 
@@ -2039,7 +2083,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractBundle** | **ContractBundle**|  | |
+| **contractBundleRequest** | **ContractBundleRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -2050,7 +2094,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsBundlesUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2078,18 +2122,18 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -2097,7 +2141,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2107,7 +2151,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2124,7 +2168,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsDestroy**
-> rrApiV1ContractsDestroy()
+> DraftQueue rrApiV1ContractsDestroy()
 
 Deprecated: use `POST /rr/api/v1/contracts/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -2155,22 +2199,23 @@ const { status, data } = await apiInstance.rrApiV1ContractsDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2209,7 +2254,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsDuplicateCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2221,6 +2266,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsDuplicateCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**403** | Contract create permission is missing, the caller is an OAuth app, or approval applies. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2235,7 +2281,7 @@ Partially update bundle allocations. Same behavior as PUT.
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractProductBundleUpdate
+    PatchedContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2243,12 +2289,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let milestoneId: number; // (default to undefined)
-let patchedContractProductBundleUpdate: PatchedContractProductBundleUpdate; // (optional)
+let patchedContractProductBundleUpdateRequest: PatchedContractProductBundleUpdateRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocationsPartialUpdate(
     contractId,
     milestoneId,
-    patchedContractProductBundleUpdate
+    patchedContractProductBundleUpdateRequest
 );
 ```
 
@@ -2256,7 +2302,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractProductBundleUpdate** | **PatchedContractProductBundleUpdate**|  | |
+| **patchedContractProductBundleUpdateRequest** | **PatchedContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **milestoneId** | [**number**] |  | defaults to undefined|
 
@@ -2267,7 +2313,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2321,7 +2367,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2337,7 +2383,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsMilestonesAllocationsUpdate**
-> ContractProductBundle rrApiV1ContractsMilestonesAllocationsUpdate(contractProductBundleUpdate)
+> ContractProductBundle rrApiV1ContractsMilestonesAllocationsUpdate(contractProductBundleUpdateRequest)
 
          Update the bundle allocations for a contract item.          The sum of all line amounts must equal the bundle\'s total_amount.         Changes will cascade to related RevenueTransactions and JournalEntries.         
 
@@ -2347,7 +2393,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractProductBundleUpdate
+    ContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2355,12 +2401,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let milestoneId: number; // (default to undefined)
-let contractProductBundleUpdate: ContractProductBundleUpdate; //
+let contractProductBundleUpdateRequest: ContractProductBundleUpdateRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocationsUpdate(
     contractId,
     milestoneId,
-    contractProductBundleUpdate
+    contractProductBundleUpdateRequest
 );
 ```
 
@@ -2368,7 +2414,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractProductBundleUpdate** | **ContractProductBundleUpdate**|  | |
+| **contractProductBundleUpdateRequest** | **ContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **milestoneId** | [**number**] |  | defaults to undefined|
 
@@ -2379,7 +2425,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesAllocations
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2405,7 +2451,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2413,12 +2459,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsMilestonesDeleteCreate(
     contractId,
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -2426,7 +2472,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesDeleteCreat
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -2437,7 +2483,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2454,7 +2500,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsMilestonesDestroy**
-> rrApiV1ContractsMilestonesDestroy()
+> DraftQueue rrApiV1ContractsMilestonesDestroy()
 
 Deprecated: use `POST /rr/api/v1/contracts/{contract_id}/milestones/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -2488,22 +2534,23 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2517,7 +2564,7 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractMilestone
+    PatchedContractMilestoneRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2525,12 +2572,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedContractMilestone: PatchedContractMilestone; // (optional)
+let patchedContractMilestoneRequest: PatchedContractMilestoneRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsMilestonesPartialUpdate(
     contractId,
     id,
-    patchedContractMilestone
+    patchedContractMilestoneRequest
 );
 ```
 
@@ -2538,7 +2585,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesPartialUpda
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractMilestone** | **PatchedContractMilestone**|  | |
+| **patchedContractMilestoneRequest** | **PatchedContractMilestoneRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -2549,7 +2596,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesPartialUpda
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2561,6 +2608,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesPartialUpda
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2602,7 +2650,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2618,7 +2666,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsMilestonesUpdate**
-> ContractMilestone rrApiV1ContractsMilestonesUpdate(contractMilestone)
+> ContractMilestone rrApiV1ContractsMilestonesUpdate(contractMilestoneRequest)
 
 
 ### Example
@@ -2627,7 +2675,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractMilestone
+    ContractMilestoneRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2635,12 +2683,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractMilestone: ContractMilestone; //
+let contractMilestoneRequest: ContractMilestoneRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsMilestonesUpdate(
     contractId,
     id,
-    contractMilestone
+    contractMilestoneRequest
 );
 ```
 
@@ -2648,7 +2696,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractMilestone** | **ContractMilestone**|  | |
+| **contractMilestoneRequest** | **ContractMilestoneRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -2659,7 +2707,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2671,11 +2719,12 @@ const { status, data } = await apiInstance.rrApiV1ContractsMilestonesUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsMinimumCommitPreviewRetrieve**
-> rrApiV1ContractsMinimumCommitPreviewRetrieve()
+> MinimumCommitPreviewResponse rrApiV1ContractsMinimumCommitPreviewRetrieve()
 
 Projected monthly minimum commitment true-up for a contract.  Read-only. Returns the shortfall the month-end batch *would* post if it ran right now. Lets the contract detail screen show a live floor preview without triggering writes from the UI.
 
@@ -2706,22 +2755,22 @@ const { status, data } = await apiInstance.rrApiV1ContractsMinimumCommitPreviewR
 
 ### Return type
 
-void (empty response body)
+**MinimumCommitPreviewResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2735,18 +2784,18 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContract
+    PatchedContractRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedContract: PatchedContract; // (optional)
+let patchedContractRequest: PatchedContractRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsPartialUpdate(
     id,
-    patchedContract
+    patchedContractRequest
 );
 ```
 
@@ -2754,7 +2803,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContract** | **PatchedContract**|  | |
+| **patchedContractRequest** | **PatchedContractRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2764,7 +2813,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2776,6 +2825,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2790,7 +2840,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2798,12 +2848,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsPrepaidCommitsDeleteCreate(
     contractId,
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -2811,7 +2861,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsPrepaidCommitsDeleteC
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -2822,7 +2872,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2873,7 +2923,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2923,7 +2973,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubledgerAccountsRetr
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2949,7 +2999,7 @@ Partially update bundle allocations. Same behavior as PUT.
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractProductBundleUpdate
+    PatchedContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2957,12 +3007,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let subscriptionId: number; // (default to undefined)
-let patchedContractProductBundleUpdate: PatchedContractProductBundleUpdate; // (optional)
+let patchedContractProductBundleUpdateRequest: PatchedContractProductBundleUpdateRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocationsPartialUpdate(
     contractId,
     subscriptionId,
-    patchedContractProductBundleUpdate
+    patchedContractProductBundleUpdateRequest
 );
 ```
 
@@ -2970,7 +3020,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractProductBundleUpdate** | **PatchedContractProductBundleUpdate**|  | |
+| **patchedContractProductBundleUpdateRequest** | **PatchedContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **subscriptionId** | [**number**] |  | defaults to undefined|
 
@@ -2981,7 +3031,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3035,7 +3085,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3051,7 +3101,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsSubscriptionsAllocationsUpdate**
-> ContractProductBundle rrApiV1ContractsSubscriptionsAllocationsUpdate(contractProductBundleUpdate)
+> ContractProductBundle rrApiV1ContractsSubscriptionsAllocationsUpdate(contractProductBundleUpdateRequest)
 
          Update the bundle allocations for a contract item.          The sum of all line amounts must equal the bundle\'s total_amount.         Changes will cascade to related RevenueTransactions and JournalEntries.         
 
@@ -3061,7 +3111,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractProductBundleUpdate
+    ContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3069,12 +3119,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let subscriptionId: number; // (default to undefined)
-let contractProductBundleUpdate: ContractProductBundleUpdate; //
+let contractProductBundleUpdateRequest: ContractProductBundleUpdateRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocationsUpdate(
     contractId,
     subscriptionId,
-    contractProductBundleUpdate
+    contractProductBundleUpdateRequest
 );
 ```
 
@@ -3082,7 +3132,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractProductBundleUpdate** | **ContractProductBundleUpdate**|  | |
+| **contractProductBundleUpdateRequest** | **ContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **subscriptionId** | [**number**] |  | defaults to undefined|
 
@@ -3093,7 +3143,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsAllocati
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3119,7 +3169,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3127,12 +3177,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsDeleteCreate(
     contractId,
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -3140,7 +3190,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsDeleteCr
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -3151,7 +3201,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3168,7 +3218,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsSubscriptionsDestroy**
-> rrApiV1ContractsSubscriptionsDestroy()
+> DraftQueue rrApiV1ContractsSubscriptionsDestroy()
 
 Deprecated: use `POST /rr/api/v1/contracts/{contract_id}/subscriptions/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -3202,22 +3252,23 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3231,7 +3282,7 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractSubscription
+    PatchedContractSubscriptionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3239,12 +3290,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedContractSubscription: PatchedContractSubscription; // (optional)
+let patchedContractSubscriptionRequest: PatchedContractSubscriptionRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsPartialUpdate(
     contractId,
     id,
-    patchedContractSubscription
+    patchedContractSubscriptionRequest
 );
 ```
 
@@ -3252,7 +3303,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsPartialU
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractSubscription** | **PatchedContractSubscription**|  | |
+| **patchedContractSubscriptionRequest** | **PatchedContractSubscriptionRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -3263,7 +3314,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsPartialU
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3275,6 +3326,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsPartialU
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3317,7 +3369,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsRetrieve
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3333,7 +3385,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsRetrieve
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsSubscriptionsUpdate**
-> ContractSubscription rrApiV1ContractsSubscriptionsUpdate(contractSubscription)
+> ContractSubscription rrApiV1ContractsSubscriptionsUpdate(contractSubscriptionRequest)
 
 
 ### Example
@@ -3342,7 +3394,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsRetrieve
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractSubscription
+    ContractSubscriptionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3350,12 +3402,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractSubscription: ContractSubscription; //
+let contractSubscriptionRequest: ContractSubscriptionRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsUpdate(
     contractId,
     id,
-    contractSubscription
+    contractSubscriptionRequest
 );
 ```
 
@@ -3363,7 +3415,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractSubscription** | **ContractSubscription**|  | |
+| **contractSubscriptionRequest** | **ContractSubscriptionRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -3374,7 +3426,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3386,11 +3438,12 @@ const { status, data } = await apiInstance.rrApiV1ContractsSubscriptionsUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsTerminateCreate**
-> TerminateContractResponse rrApiV1ContractsTerminateCreate(terminateContract)
+> TerminateContractResponse rrApiV1ContractsTerminateCreate(terminateContractRequest)
 
 Terminate a contract and optionally void associated invoices.          If the user has permission to terminate contracts and void invoices, both operations         are performed atomically. If the user lacks permission for either operation, a draft         is created instead, and the response indicates which operations were drafted.          Returns 400 if any of the provided void_invoice_ids are invalid (not found, already voided,         has payments, void date is before the invoice date, or in a closed period).
 
@@ -3400,18 +3453,18 @@ Terminate a contract and optionally void associated invoices.          If the us
 import {
     RevenueRecognitionApi,
     Configuration,
-    TerminateContract
+    TerminateContractRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let terminateContract: TerminateContract; //
+let terminateContractRequest: TerminateContractRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsTerminateCreate(
     id,
-    terminateContract
+    terminateContractRequest
 );
 ```
 
@@ -3419,7 +3472,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminateCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **terminateContract** | **TerminateContract**|  | |
+| **terminateContractRequest** | **TerminateContractRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -3429,7 +3482,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminateCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3461,12 +3514,24 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
 let terminationDate: string; // (default to undefined)
+let creditMemoDate: string; //Date the termination credit memo posts on, or the first open date after it when books are closed. Defaults to the termination date and cannot be earlier than it. Only reversals of periods that have already elapsed move to this date. Future scheduled reversals keep their dates. The termination date is the service cutoff. Only selected invoices dated after the posting date can be voided or have credits applied automatically. (optional) (default to undefined)
 let creditUnusedRevenue: boolean; // (optional) (default to true)
+let excludeUnlinkedCredit: boolean; // (optional) (default to false)
+let excludedInvoiceIds: Array<number>; //Current or future invoices to leave unchanged during termination. (optional) (default to undefined)
+let includeLaterInvoices: boolean; // (optional) (default to false)
+let successorContractId: number; // (optional) (default to undefined)
+let successorTargetId: number; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rrApiV1ContractsTerminationSettlementPreviewRetrieve(
     id,
     terminationDate,
-    creditUnusedRevenue
+    creditMemoDate,
+    creditUnusedRevenue,
+    excludeUnlinkedCredit,
+    excludedInvoiceIds,
+    includeLaterInvoices,
+    successorContractId,
+    successorTargetId
 );
 ```
 
@@ -3476,7 +3541,13 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminationSettlement
 |------------- | ------------- | ------------- | -------------|
 | **id** | [**number**] |  | defaults to undefined|
 | **terminationDate** | [**string**] |  | defaults to undefined|
+| **creditMemoDate** | [**string**] | Date the termination credit memo posts on, or the first open date after it when books are closed. Defaults to the termination date and cannot be earlier than it. Only reversals of periods that have already elapsed move to this date. Future scheduled reversals keep their dates. The termination date is the service cutoff. Only selected invoices dated after the posting date can be voided or have credits applied automatically. | (optional) defaults to undefined|
 | **creditUnusedRevenue** | [**boolean**] |  | (optional) defaults to true|
+| **excludeUnlinkedCredit** | [**boolean**] |  | (optional) defaults to false|
+| **excludedInvoiceIds** | **Array&lt;number&gt;** | Current or future invoices to leave unchanged during termination. | (optional) defaults to undefined|
+| **includeLaterInvoices** | [**boolean**] |  | (optional) defaults to false|
+| **successorContractId** | [**number**] |  | (optional) defaults to undefined|
+| **successorTargetId** | [**number**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3485,7 +3556,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminationSettlement
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3501,7 +3572,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminationSettlement
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsTierPriceOverridesCreate**
-> TierPriceOverride rrApiV1ContractsTierPriceOverridesCreate(tierPriceOverride)
+> TierPriceOverride rrApiV1ContractsTierPriceOverridesCreate(tierPriceOverrideRequest)
 
 
 ### Example
@@ -3510,18 +3581,18 @@ const { status, data } = await apiInstance.rrApiV1ContractsTerminationSettlement
 import {
     RevenueRecognitionApi,
     Configuration,
-    TierPriceOverride
+    TierPriceOverrideRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let tierPriceOverride: TierPriceOverride; //
+let tierPriceOverrideRequest: TierPriceOverrideRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesCreate(
     contractId,
-    tierPriceOverride
+    tierPriceOverrideRequest
 );
 ```
 
@@ -3529,7 +3600,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesCre
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **tierPriceOverride** | **TierPriceOverride**|  | |
+| **tierPriceOverrideRequest** | **TierPriceOverrideRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -3539,7 +3610,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesCre
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3551,6 +3622,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesCre
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3572,11 +3644,13 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 let contractId: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesList(
     contractId,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -3587,6 +3661,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesLis
 | **contractId** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3595,7 +3670,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesLis
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3611,7 +3686,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesLis
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsUpdate**
-> Contract rrApiV1ContractsUpdate(contract)
+> Contract rrApiV1ContractsUpdate()
 
 
 ### Example
@@ -3620,18 +3695,18 @@ const { status, data } = await apiInstance.rrApiV1ContractsTierPriceOverridesLis
 import {
     RevenueRecognitionApi,
     Configuration,
-    Contract
+    ContractRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let contract: Contract; //
+let contractRequest: ContractRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsUpdate(
     id,
-    contract
+    contractRequest
 );
 ```
 
@@ -3639,7 +3714,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contract** | **Contract**|  | |
+| **contractRequest** | **ContractRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -3649,7 +3724,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3661,6 +3736,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3675,7 +3751,7 @@ Partially update bundle allocations. Same behavior as PUT.
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractProductBundleUpdate
+    PatchedContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3683,12 +3759,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let usageId: number; // (default to undefined)
-let patchedContractProductBundleUpdate: PatchedContractProductBundleUpdate; // (optional)
+let patchedContractProductBundleUpdateRequest: PatchedContractProductBundleUpdateRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsPartialUpdate(
     contractId,
     usageId,
-    patchedContractProductBundleUpdate
+    patchedContractProductBundleUpdateRequest
 );
 ```
 
@@ -3696,7 +3772,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsParti
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractProductBundleUpdate** | **PatchedContractProductBundleUpdate**|  | |
+| **patchedContractProductBundleUpdateRequest** | **PatchedContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **usageId** | [**number**] |  | defaults to undefined|
 
@@ -3707,7 +3783,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsParti
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3761,7 +3837,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsRetri
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3777,7 +3853,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsRetri
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsUsageAllocationsUpdate**
-> ContractProductBundle rrApiV1ContractsUsageAllocationsUpdate(contractProductBundleUpdate)
+> ContractProductBundle rrApiV1ContractsUsageAllocationsUpdate(contractProductBundleUpdateRequest)
 
          Update the bundle allocations for a contract item.          The sum of all line amounts must equal the bundle\'s total_amount.         Changes will cascade to related RevenueTransactions and JournalEntries.         
 
@@ -3787,7 +3863,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsRetri
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractProductBundleUpdate
+    ContractProductBundleUpdateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3795,12 +3871,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let usageId: number; // (default to undefined)
-let contractProductBundleUpdate: ContractProductBundleUpdate; //
+let contractProductBundleUpdateRequest: ContractProductBundleUpdateRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsUpdate(
     contractId,
     usageId,
-    contractProductBundleUpdate
+    contractProductBundleUpdateRequest
 );
 ```
 
@@ -3808,7 +3884,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsUpdat
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractProductBundleUpdate** | **ContractProductBundleUpdate**|  | |
+| **contractProductBundleUpdateRequest** | **ContractProductBundleUpdateRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **usageId** | [**number**] |  | defaults to undefined|
 
@@ -3819,7 +3895,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsUpdat
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3835,7 +3911,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageAllocationsUpdat
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsUsageCreate**
-> ContractUsage rrApiV1ContractsUsageCreate(contractUsage)
+> ContractUsage rrApiV1ContractsUsageCreate(contractUsageRequest)
 
 List usage revenue records
 
@@ -3845,18 +3921,18 @@ List usage revenue records
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractUsage
+    ContractUsageRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
-let contractUsage: ContractUsage; //
+let contractUsageRequest: ContractUsageRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageCreate(
     contractId,
-    contractUsage
+    contractUsageRequest
 );
 ```
 
@@ -3864,7 +3940,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractUsage** | **ContractUsage**|  | |
+| **contractUsageRequest** | **ContractUsageRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 
 
@@ -3874,7 +3950,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3886,6 +3962,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3900,7 +3977,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -3908,12 +3985,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageDeleteCreate(
     contractId,
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -3921,7 +3998,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -3932,7 +4009,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -3949,7 +4026,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsUsageDestroy**
-> rrApiV1ContractsUsageDestroy()
+> DraftQueue rrApiV1ContractsUsageDestroy()
 
 Deprecated: use `POST /rr/api/v1/contracts/{contract_id}/usage/{id}/delete`, which also takes an optional reason for the audit log.  Retrieve, update, and delete contract usage revenue records
 
@@ -3983,22 +4060,23 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4021,11 +4099,13 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 let contractId: number; // (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageList(
     contractId,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -4036,6 +4116,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageList(
 | **contractId** | [**number**] |  | defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -4044,7 +4125,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4070,7 +4151,7 @@ Retrieve, update, and delete contract usage revenue records
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractUsage
+    PatchedContractUsageRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -4078,12 +4159,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let patchedContractUsage: PatchedContractUsage; // (optional)
+let patchedContractUsageRequest: PatchedContractUsageRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsagePartialUpdate(
     contractId,
     id,
-    patchedContractUsage
+    patchedContractUsageRequest
 );
 ```
 
@@ -4091,7 +4172,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsagePartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractUsage** | **PatchedContractUsage**|  | |
+| **patchedContractUsageRequest** | **PatchedContractUsageRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -4102,7 +4183,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsagePartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4114,6 +4195,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsagePartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4156,7 +4238,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4172,7 +4254,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ContractsUsageUpdate**
-> ContractUsage rrApiV1ContractsUsageUpdate(contractUsage)
+> ContractUsage rrApiV1ContractsUsageUpdate(contractUsageRequest)
 
 Retrieve, update, and delete contract usage revenue records
 
@@ -4182,7 +4264,7 @@ Retrieve, update, and delete contract usage revenue records
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractUsage
+    ContractUsageRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -4190,12 +4272,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractUsage: ContractUsage; //
+let contractUsageRequest: ContractUsageRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ContractsUsageUpdate(
     contractId,
     id,
-    contractUsage
+    contractUsageRequest
 );
 ```
 
@@ -4203,7 +4285,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractUsage** | **ContractUsage**|  | |
+| **contractUsageRequest** | **ContractUsageRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -4214,7 +4296,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4226,6 +4308,7 @@ const { status, data } = await apiInstance.rrApiV1ContractsUsageUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4264,7 +4347,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4295,18 +4378,22 @@ import {
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rrApiV1CustomersList(
+    cursor,
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -4314,11 +4401,13 @@ const { status, data } = await apiInstance.rrApiV1CustomersList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -4327,7 +4416,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4352,18 +4441,18 @@ const { status, data } = await apiInstance.rrApiV1CustomersList(
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedContractCustomer
+    PatchedContractCustomerRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedContractCustomer: PatchedContractCustomer; // (optional)
+let patchedContractCustomerRequest: PatchedContractCustomerRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1CustomersPartialUpdate(
     id,
-    patchedContractCustomer
+    patchedContractCustomerRequest
 );
 ```
 
@@ -4371,7 +4460,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedContractCustomer** | **PatchedContractCustomer**|  | |
+| **patchedContractCustomerRequest** | **PatchedContractCustomerRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4381,7 +4470,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4431,7 +4520,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4447,7 +4536,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1CustomersUpdate**
-> ContractCustomer rrApiV1CustomersUpdate(contractCustomer)
+> ContractCustomer rrApiV1CustomersUpdate(contractCustomerRequest)
 
 
 ### Example
@@ -4456,18 +4545,18 @@ const { status, data } = await apiInstance.rrApiV1CustomersRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractCustomer
+    ContractCustomerRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let contractCustomer: ContractCustomer; //
+let contractCustomerRequest: ContractCustomerRequest; //
 
 const { status, data } = await apiInstance.rrApiV1CustomersUpdate(
     id,
-    contractCustomer
+    contractCustomerRequest
 );
 ```
 
@@ -4475,7 +4564,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractCustomer** | **ContractCustomer**|  | |
+| **contractCustomerRequest** | **ContractCustomerRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4485,7 +4574,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4501,7 +4590,7 @@ const { status, data } = await apiInstance.rrApiV1CustomersUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductBulkSearchCreate**
-> BulkProductSearchResponse rrApiV1ProductBulkSearchCreate(bulkProductSearch)
+> BulkProductSearchResponse rrApiV1ProductBulkSearchCreate(bulkProductSearchRequest)
 
 Resolve many product cells in a single request. Each term is matched against product_id, display_name, product_uuid, id, then product_name, in that order. A term matching more than one product is returned in the ambiguous list instead of being resolved.
 
@@ -4511,16 +4600,16 @@ Resolve many product cells in a single request. Each term is matched against pro
 import {
     RevenueRecognitionApi,
     Configuration,
-    BulkProductSearch
+    BulkProductSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
-let bulkProductSearch: BulkProductSearch; //
+let bulkProductSearchRequest: BulkProductSearchRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
-    bulkProductSearch
+    bulkProductSearchRequest
 );
 ```
 
@@ -4528,7 +4617,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkProductSearch** | **BulkProductSearch**|  | |
+| **bulkProductSearchRequest** | **BulkProductSearchRequest**|  | |
 
 
 ### Return type
@@ -4537,7 +4626,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4587,7 +4676,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4612,18 +4701,18 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedProductBundle
+    PatchedProductBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedProductBundle: PatchedProductBundle; // (optional)
+let patchedProductBundleRequest: PatchedProductBundleRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductBundlesPartialUpdate(
     id,
-    patchedProductBundle
+    patchedProductBundleRequest
 );
 ```
 
@@ -4631,7 +4720,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedProductBundle** | **PatchedProductBundle**|  | |
+| **patchedProductBundleRequest** | **PatchedProductBundleRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4641,7 +4730,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4691,7 +4780,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4707,7 +4796,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductBundlesUpdate**
-> ProductBundle rrApiV1ProductBundlesUpdate(productBundle)
+> ProductBundle rrApiV1ProductBundlesUpdate(productBundleRequest)
 
 
 ### Example
@@ -4716,18 +4805,18 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ProductBundle
+    ProductBundleRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let productBundle: ProductBundle; //
+let productBundleRequest: ProductBundleRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ProductBundlesUpdate(
     id,
-    productBundle
+    productBundleRequest
 );
 ```
 
@@ -4735,7 +4824,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **productBundle** | **ProductBundle**|  | |
+| **productBundleRequest** | **ProductBundleRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4745,7 +4834,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBundlesUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4771,7 +4860,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -4779,12 +4868,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
 let newProduct: number; //ID of the product to reassign the deleted product\'s records to before deletion (optional) (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductDeleteCreate(
     id,
     newProduct,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -4792,7 +4881,7 @@ const { status, data } = await apiInstance.rrApiV1ProductDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 | **newProduct** | [**number**] | ID of the product to reassign the deleted product\&#39;s records to before deletion | (optional) defaults to undefined|
 
@@ -4803,7 +4892,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4820,7 +4909,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductDestroy**
-> rrApiV1ProductDestroy()
+> DraftQueue rrApiV1ProductDestroy()
 
 Deprecated: use `POST /rr/api/v1/product/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -4854,22 +4943,23 @@ const { status, data } = await apiInstance.rrApiV1ProductDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4883,18 +4973,18 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedProduct
+    PatchedProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedProduct: PatchedProduct; // (optional)
+let patchedProductRequest: PatchedProductRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
     id,
-    patchedProduct
+    patchedProductRequest
 );
 ```
 
@@ -4902,7 +4992,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedProduct** | **PatchedProduct**|  | |
+| **patchedProductRequest** | **PatchedProductRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -4912,7 +5002,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4924,6 +5014,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4962,7 +5053,7 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -4978,7 +5069,7 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductUpdate**
-> Product rrApiV1ProductUpdate(product)
+> Product rrApiV1ProductUpdate()
 
 
 ### Example
@@ -4987,18 +5078,18 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    Product
+    ProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let product: Product; //
+let productRequest: ProductRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductUpdate(
     id,
-    product
+    productRequest
 );
 ```
 
@@ -5006,7 +5097,7 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **product** | **Product**|  | |
+| **productRequest** | **ProductRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -5016,7 +5107,7 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5028,6 +5119,7 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -5042,18 +5134,18 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     RevenueRecognitionApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1TransactionsDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -5061,7 +5153,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -5071,7 +5163,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5088,7 +5180,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1TransactionsDestroy**
-> rrApiV1TransactionsDestroy()
+> DraftQueue rrApiV1TransactionsDestroy()
 
 Deprecated: use `POST /rr/api/v1/transactions/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -5119,22 +5211,23 @@ const { status, data } = await apiInstance.rrApiV1TransactionsDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -5148,18 +5241,18 @@ void (empty response body)
 import {
     RevenueRecognitionApi,
     Configuration,
-    PatchedRevenueTransaction
+    PatchedRevenueTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedRevenueTransaction: PatchedRevenueTransaction; // (optional)
+let patchedRevenueTransactionRequest: PatchedRevenueTransactionRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1TransactionsPartialUpdate(
     id,
-    patchedRevenueTransaction
+    patchedRevenueTransactionRequest
 );
 ```
 
@@ -5167,7 +5260,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedRevenueTransaction** | **PatchedRevenueTransaction**|  | |
+| **patchedRevenueTransactionRequest** | **PatchedRevenueTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -5177,7 +5270,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5189,6 +5282,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -5227,7 +5321,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5243,7 +5337,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1TransactionsUpdate**
-> RevenueTransaction rrApiV1TransactionsUpdate(revenueTransaction)
+> RevenueTransaction rrApiV1TransactionsUpdate()
 
 
 ### Example
@@ -5252,18 +5346,18 @@ const { status, data } = await apiInstance.rrApiV1TransactionsRetrieve(
 import {
     RevenueRecognitionApi,
     Configuration,
-    RevenueTransaction
+    RevenueTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new RevenueRecognitionApi(configuration);
 
 let id: number; // (default to undefined)
-let revenueTransaction: RevenueTransaction; //
+let revenueTransactionRequest: RevenueTransactionRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1TransactionsUpdate(
     id,
-    revenueTransaction
+    revenueTransactionRequest
 );
 ```
 
@@ -5271,7 +5365,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **revenueTransaction** | **RevenueTransaction**|  | |
+| **revenueTransactionRequest** | **RevenueTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -5281,7 +5375,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5293,11 +5387,12 @@ const { status, data } = await apiInstance.rrApiV1TransactionsUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updatePrepaidCommit**
-> ContractPrepaidCommit updatePrepaidCommit(contractPrepaidCommit)
+> ContractPrepaidCommit updatePrepaidCommit(contractPrepaidCommitRequest)
 
 
 ### Example
@@ -5306,7 +5401,7 @@ const { status, data } = await apiInstance.rrApiV1TransactionsUpdate(
 import {
     RevenueRecognitionApi,
     Configuration,
-    ContractPrepaidCommit
+    ContractPrepaidCommitRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -5314,12 +5409,12 @@ const apiInstance = new RevenueRecognitionApi(configuration);
 
 let contractId: number; // (default to undefined)
 let id: number; // (default to undefined)
-let contractPrepaidCommit: ContractPrepaidCommit; //
+let contractPrepaidCommitRequest: ContractPrepaidCommitRequest; //
 
 const { status, data } = await apiInstance.updatePrepaidCommit(
     contractId,
     id,
-    contractPrepaidCommit
+    contractPrepaidCommitRequest
 );
 ```
 
@@ -5327,7 +5422,7 @@ const { status, data } = await apiInstance.updatePrepaidCommit(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **contractPrepaidCommit** | **ContractPrepaidCommit**|  | |
+| **contractPrepaidCommitRequest** | **ContractPrepaidCommitRequest**|  | |
 | **contractId** | [**number**] |  | defaults to undefined|
 | **id** | [**number**] |  | defaults to undefined|
 
@@ -5338,7 +5433,7 @@ const { status, data } = await apiInstance.updatePrepaidCommit(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -5350,11 +5445,12 @@ const { status, data } = await apiInstance.updatePrepaidCommit(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updatePrepaidCommitConsumption**
-> updatePrepaidCommitConsumption()
+> ContractPrepaidCommitConsumption updatePrepaidCommitConsumption()
 
 
 ### Example
@@ -5390,27 +5486,27 @@ const { status, data } = await apiInstance.updatePrepaidCommitConsumption(
 
 ### Return type
 
-void (empty response body)
+**ContractPrepaidCommitConsumption**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **uploadPrepaidCommitUsageEvents**
-> uploadPrepaidCommitUsageEvents()
+> PrepaidUsageCSVUploadResponse uploadPrepaidCommitUsageEvents()
 
 Upload a CSV of usage events for a specific prepaid commit (commit-scoped).
 
@@ -5444,22 +5540,22 @@ const { status, data } = await apiInstance.uploadPrepaidCommitUsageEvents(
 
 ### Return type
 
-void (empty response body)
+**PrepaidUsageCSVUploadResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

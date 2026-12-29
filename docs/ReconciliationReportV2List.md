@@ -6,9 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
 **account** | **number** |  | [default to undefined]
 **accountName** | **string** |  | [readonly] [default to undefined]
 **accountNumber** | **string** |  | [readonly] [default to undefined]
@@ -27,12 +26,12 @@ Name | Type | Description | Notes
 **asyncTask** | [**AsyncTask**](AsyncTask.md) |  | [readonly] [default to undefined]
 **matchingTask** | **number** |  | [optional] [default to undefined]
 **reconciledBy** | **number** |  | [optional] [default to undefined]
-**reconciledByName** | **string** |  | [readonly] [default to undefined]
-**reconciledByEmail** | **string** |  | [readonly] [default to undefined]
+**reconciledByName** | **string** |  | [optional] [readonly] [default to undefined]
+**reconciledByEmail** | **string** |  | [optional] [readonly] [default to undefined]
 **reconciledOn** | **string** |  | [optional] [default to undefined]
 **approvedBy** | **number** |  | [readonly] [default to undefined]
-**approvedByName** | **string** |  | [readonly] [default to undefined]
-**approvedByEmail** | **string** |  | [readonly] [default to undefined]
+**approvedByName** | **string** |  | [optional] [readonly] [default to undefined]
+**approvedByEmail** | **string** |  | [optional] [readonly] [default to undefined]
 **approvedOn** | **string** |  | [readonly] [default to undefined]
 **status** | [**Status8ecEnum**](Status8ecEnum.md) |  | [optional] [default to undefined]
 **unmatchedStatementTransactions** | **any** |  | [optional] [default to undefined]
@@ -49,7 +48,6 @@ import { ReconciliationReportV2List } from 'campfire-typescript-sdk';
 
 const instance: ReconciliationReportV2List = {
     id,
-    customer,
     entity,
     entityName,
     account,

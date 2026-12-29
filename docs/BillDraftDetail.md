@@ -7,7 +7,6 @@ Detail read shape: the full draft plus vendor-history department suggestions.  K
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **source** | [**Source340Enum**](Source340Enum.md) |  | [default to undefined]
 **sourceFile** | **number** |  | [optional] [default to undefined]
@@ -41,7 +40,6 @@ import { BillDraftDetail } from 'campfire-typescript-sdk';
 
 const instance: BillDraftDetail = {
     id,
-    customer,
     entity,
     source,
     sourceFile,

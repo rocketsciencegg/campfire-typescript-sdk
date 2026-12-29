@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **bankAccountHasGlAccount** | **boolean** |  | [readonly] [default to undefined]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 **accountName** | **string** |  | [readonly] [default to undefined]
@@ -16,9 +16,13 @@ Name | Type | Description | Notes
 **journal** | **number** |  | [readonly] [default to undefined]
 **journalOrder** | **string** |  | [readonly] [default to undefined]
 **intercompanyJournal** | **number** |  | [readonly] [default to undefined]
-**reconciliationReport** | **number** |  | [readonly] [default to undefined]
-**reconciliationReportEndingDate** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**reconciliationReport** | **number** |  | [optional] [readonly] [default to undefined]
+**reconciliationReportEndingDate** | **string** |  | [optional] [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**hasProposal** | **boolean** |  | [optional] [readonly] [default to false]
+**amountUsed** | **number** |  | [readonly] [default to undefined]
+**amountRemaining** | **number** |  | [readonly] [default to undefined]
+**usageStatus** | [**BankTransactionUsageStatusEnum**](BankTransactionUsageStatusEnum.md) |  | [readonly] [default to undefined]
 **transactionId** | **string** |  | [optional] [default to undefined]
 **externalTransactionId** | **string** |  | [optional] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
@@ -37,7 +41,6 @@ Name | Type | Description | Notes
 **assigned** | **boolean** |  | [optional] [default to undefined]
 **metadata** | **any** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **account** | **number** |  | [default to undefined]
 
 ## Example
@@ -60,6 +63,10 @@ const instance: BankTransaction = {
     reconciliationReport,
     reconciliationReportEndingDate,
     lastModifiedAt,
+    hasProposal,
+    amountUsed,
+    amountRemaining,
+    usageStatus,
     transactionId,
     externalTransactionId,
     currency,
@@ -78,7 +85,6 @@ const instance: BankTransaction = {
     assigned,
     metadata,
     createdAt,
-    customer,
     account,
 };
 ```

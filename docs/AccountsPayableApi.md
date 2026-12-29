@@ -12,14 +12,14 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**coaApiV1BillDeleteCreate**](#coaapiv1billdeletecreate) | **POST** /coa/api/v1/bill/{id}/delete | Delete Accounting Bill|
 |[**coaApiV1BillDestroy**](#coaapiv1billdestroy) | **DELETE** /coa/api/v1/bill/{id} | Delete Accounting Bill (deprecated)|
 |[**coaApiV1BillEmptyTransactionDefaultDepartmentTagsRetrieve**](#coaapiv1billemptytransactiondefaultdepartmenttagsretrieve) | **GET** /coa/api/v1/bill/{bill_id}/empty-transaction-default-department-tags | Get Default Department and Tags for Empty Transaction|
+|[**coaApiV1BillList**](#coaapiv1billlist) | **GET** /coa/api/v1/bill | List Accounting Bills|
 |[**coaApiV1BillPartialUpdate**](#coaapiv1billpartialupdate) | **PATCH** /coa/api/v1/bill/{id} | Partial Update Accounting Bill|
 |[**coaApiV1BillPayCreate**](#coaapiv1billpaycreate) | **POST** /coa/api/v1/bill/{bill_id}/pay | Mark Bill as Paid|
 |[**coaApiV1BillPaymentVoidCreate**](#coaapiv1billpaymentvoidcreate) | **POST** /coa/api/v1/bill/{bill_id}/payment/{payment_id}/void | Void Bill Payment|
 |[**coaApiV1BillPaymentVoidDestroy**](#coaapiv1billpaymentvoiddestroy) | **DELETE** /coa/api/v1/bill/{bill_id}/payment/{payment_id}/void | Delete Bill Payment|
 |[**coaApiV1BillPaymentsList**](#coaapiv1billpaymentslist) | **GET** /coa/api/v1/bill-payments | List Bill Payments|
 |[**coaApiV1BillReopenCreate**](#coaapiv1billreopencreate) | **POST** /coa/api/v1/bill/{bill_id}/reopen | Reopen Voided Bill|
-|[**coaApiV1BillRetrieve**](#coaapiv1billretrieve) | **GET** /coa/api/v1/bill | List Accounting Bills|
-|[**coaApiV1BillRetrieve2**](#coaapiv1billretrieve2) | **GET** /coa/api/v1/bill/{id} | Retrieve Accounting Bill|
+|[**coaApiV1BillRetrieve**](#coaapiv1billretrieve) | **GET** /coa/api/v1/bill/{id} | Retrieve Accounting Bill|
 |[**coaApiV1BillStatsRetrieve**](#coaapiv1billstatsretrieve) | **GET** /coa/api/v1/bill/stats | Bill Stat Card Aggregates|
 |[**coaApiV1BillSyncToRampCreate**](#coaapiv1billsynctorampcreate) | **POST** /coa/api/v1/bill/{bill_id}/sync-to-ramp | Sync Bill to Ramp|
 |[**coaApiV1BillUpdate**](#coaapiv1billupdate) | **PUT** /coa/api/v1/bill/{id} | Update Accounting Bill|
@@ -84,7 +84,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -95,12 +95,12 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **billDraftInboxCount**
-> billDraftInboxCount()
+> BillDraftInboxCountResponse billDraftInboxCount()
 
 GET /bill-draft/inbox-count — count of open inbox drafts for the nav badge.
 
@@ -124,27 +124,27 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**BillDraftInboxCountResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **bulkSyncBillsToRamp**
-> bulkSyncBillsToRamp()
+> BulkSyncBillsToRampResponse bulkSyncBillsToRamp()
 
 Sync multiple bills without a source to Ramp using the enabled Ramp connection
 
@@ -168,28 +168,28 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**BulkSyncBillsToRampResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 |**400** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillBulkSearchCreate**
-> { [key: string]: any; } coaApiV1BillBulkSearchCreate(bulkBillSearch)
+> { [key: string]: any; } coaApiV1BillBulkSearchCreate(bulkBillSearchRequest)
 
 Search for thousands of bills by exact bill number match in a single request. Optimized for performance.
 
@@ -199,16 +199,16 @@ Search for thousands of bills by exact bill number match in a single request. Op
 import {
     AccountsPayableApi,
     Configuration,
-    BulkBillSearch
+    BulkBillSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
-let bulkBillSearch: BulkBillSearch; //
+let bulkBillSearchRequest: BulkBillSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiV1BillBulkSearchCreate(
-    bulkBillSearch
+    bulkBillSearchRequest
 );
 ```
 
@@ -216,7 +216,7 @@ const { status, data } = await apiInstance.coaApiV1BillBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkBillSearch** | **BulkBillSearch**|  | |
+| **bulkBillSearchRequest** | **BulkBillSearchRequest**|  | |
 
 
 ### Return type
@@ -225,7 +225,7 @@ const { status, data } = await apiInstance.coaApiV1BillBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -241,7 +241,7 @@ const { status, data } = await apiInstance.coaApiV1BillBulkSearchCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillCreate**
-> AccountingBill coaApiV1BillCreate(accountingBill)
+> AccountingBill coaApiV1BillCreate(accountingBillRequest)
 
          Creates a new accounting bill with line items and automatic journal entry generation.          This endpoint allows for complex bill creation with:         - Multiple line items with different accounts, departments, and vendor assignments         - Automatic accounts payable journal entry creation         - Tax calculations and tax account handling         - Exchange rate support for multi-currency transactions         - Custom field support for additional bill metadata          Requirements:         - All referenced accounts must exist and be active         - Vendor must exist         - Entity must exist         - Line items must have valid amounts and descriptions         - Currency must be valid for the entity         - Accounting date must be before closed book date         
 
@@ -251,16 +251,16 @@ const { status, data } = await apiInstance.coaApiV1BillBulkSearchCreate(
 import {
     AccountsPayableApi,
     Configuration,
-    AccountingBill
+    AccountingBillRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
-let accountingBill: AccountingBill; //
+let accountingBillRequest: AccountingBillRequest; //
 
 const { status, data } = await apiInstance.coaApiV1BillCreate(
-    accountingBill
+    accountingBillRequest
 );
 ```
 
@@ -268,7 +268,7 @@ const { status, data } = await apiInstance.coaApiV1BillCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingBill** | **AccountingBill**|  | |
+| **accountingBillRequest** | **AccountingBillRequest**|  | |
 
 
 ### Return type
@@ -277,7 +277,7 @@ const { status, data } = await apiInstance.coaApiV1BillCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -289,6 +289,7 @@ const { status, data } = await apiInstance.coaApiV1BillCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -303,18 +304,18 @@ const { status, data } = await apiInstance.coaApiV1BillCreate(
 import {
     AccountsPayableApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1BillDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -322,7 +323,7 @@ const { status, data } = await apiInstance.coaApiV1BillDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -332,7 +333,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -349,7 +350,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillDestroy**
-> coaApiV1BillDestroy()
+> DraftQueue coaApiV1BillDestroy()
 
 Deprecated: use `POST /coa/api/v1/bill/{id}/delete`, which also takes an optional reason for the audit log.           Permanently deletes an accounting bill and its associated journal entry.          This endpoint performs a complete deletion of the bill including:         - Removal of all bill line items and associated data         - Deletion of the corresponding accounts payable journal entry         - Cleanup of any tax calculations and allocations         - Removal of vendor payment allocations if applicable          **Important Notes:**         - This operation is irreversible and permanently removes the bill from the system         - The associated journal entry will be automatically deleted to maintain accounting integrity         - All double-entry bookkeeping records related to this bill will be removed         - Any payments allocated to this bill should be handled separately before deletion         - Deletion may affect financial reports and account balances          **Restrictions:**         - Bills with allocated payments may require payment reallocation first         - Consider the impact on historical financial reporting         - Bills cannot be deleted in a closed period         
 
@@ -380,22 +381,23 @@ const { status, data } = await apiInstance.coaApiV1BillDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -435,7 +437,7 @@ const { status, data } = await apiInstance.coaApiV1BillEmptyTransactionDefaultDe
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -451,6 +453,102 @@ const { status, data } = await apiInstance.coaApiV1BillEmptyTransactionDefaultDe
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **coaApiV1BillList**
+> PaginatedAccountingBillList coaApiV1BillList()
+
+         Retrieve a paginated list of accounting bills with comprehensive filtering, search, and sorting capabilities.          This endpoint provides complete access to your bills data with:         - Advanced filtering by date ranges, payment status, vendors, entities, and currency         - Full-text search across bill numbers, vendor names, addresses, and bill messages         - Flexible sorting by any field including calculated fields (totals, amounts due, etc.)         - Comprehensive pagination with customizable page sizes         - Aging calculations and payment status categorization         - Automatic calculation of totals, amounts paid, and amounts due          **Deleted Records Support:**         - When include_deleted=true: Returns ONLY deleted bills with minimal data (id, is_deleted, deleted_at, last_modified_at)         - When include_deleted=false or omitted: Returns ONLY active bills with full data         - Timestamp filtering (last_modified_at__gte/lte) works with both active and deleted records         
+
+### Example
+
+```typescript
+import {
+    AccountsPayableApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new AccountsPayableApi(configuration);
+
+let currency: string; //Filter by currency code (e.g., USD, EUR) (optional) (default to undefined)
+let download: boolean; //If true, triggers async download workflow and sends bills via email (optional) (default to false)
+let endDate: string; //Filter bills with bill_date on or before this date (YYYY-MM-DD) (optional) (default to undefined)
+let entity: number; //Filter by entity ID. Can be specified multiple times for multiple entities (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
+let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
+let limit: number; //Number of results to return per page (default: 50, max: 1000) (optional) (default to 50)
+let offset: number; //The initial index from which to return the results (optional) (default to 0)
+let purchaseOrder: number; //Filter by the ID of the purchase order the bill takes from (optional) (default to undefined)
+let q: string; //Search query - searches by mailing address, bill number, message on bill, or vendor name (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
+let sort: string; //Sort order. Use field name for ascending, -field for descending. Special fields: vendor_name, total_amount, amount_paid, amount_due, payment. Default: -bill_date (optional) (default to '-bill_date')
+let startDate: string; //Filter bills with bill_date on or after this date (YYYY-MM-DD) (optional) (default to undefined)
+let status: '1_30' | '31_60' | '61_90' | '91_120' | 'current' | 'needs_approval' | 'open' | 'over_120' | 'paid' | 'partially_paid' | 'past_due' | 'payment_not_found' | 'payment_pending' | 'unpaid' | 'voided'; //Filter by payment or approval status (optional) (default to undefined)
+let vendor: number; //Filter by vendor ID. Can be specified multiple times for multiple vendors (optional) (default to undefined)
+
+const { status, data } = await apiInstance.coaApiV1BillList(
+    currency,
+    download,
+    endDate,
+    entity,
+    includeDeleted,
+    lastModifiedAtGte,
+    lastModifiedAtLte,
+    limit,
+    offset,
+    purchaseOrder,
+    q,
+    skipCount,
+    sort,
+    startDate,
+    status,
+    vendor
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **currency** | [**string**] | Filter by currency code (e.g., USD, EUR) | (optional) defaults to undefined|
+| **download** | [**boolean**] | If true, triggers async download workflow and sends bills via email | (optional) defaults to false|
+| **endDate** | [**string**] | Filter bills with bill_date on or before this date (YYYY-MM-DD) | (optional) defaults to undefined|
+| **entity** | [**number**] | Filter by entity ID. Can be specified multiple times for multiple entities | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
+| **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
+| **limit** | [**number**] | Number of results to return per page (default: 50, max: 1000) | (optional) defaults to 50|
+| **offset** | [**number**] | The initial index from which to return the results | (optional) defaults to 0|
+| **purchaseOrder** | [**number**] | Filter by the ID of the purchase order the bill takes from | (optional) defaults to undefined|
+| **q** | [**string**] | Search query - searches by mailing address, bill number, message on bill, or vendor name | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
+| **sort** | [**string**] | Sort order. Use field name for ascending, -field for descending. Special fields: vendor_name, total_amount, amount_paid, amount_due, payment. Default: -bill_date | (optional) defaults to '-bill_date'|
+| **startDate** | [**string**] | Filter bills with bill_date on or after this date (YYYY-MM-DD) | (optional) defaults to undefined|
+| **status** | [**&#39;1_30&#39; | &#39;31_60&#39; | &#39;61_90&#39; | &#39;91_120&#39; | &#39;current&#39; | &#39;needs_approval&#39; | &#39;open&#39; | &#39;over_120&#39; | &#39;paid&#39; | &#39;partially_paid&#39; | &#39;past_due&#39; | &#39;payment_not_found&#39; | &#39;payment_pending&#39; | &#39;unpaid&#39; | &#39;voided&#39;**]**Array<&#39;1_30&#39; &#124; &#39;31_60&#39; &#124; &#39;61_90&#39; &#124; &#39;91_120&#39; &#124; &#39;current&#39; &#124; &#39;needs_approval&#39; &#124; &#39;open&#39; &#124; &#39;over_120&#39; &#124; &#39;paid&#39; &#124; &#39;partially_paid&#39; &#124; &#39;past_due&#39; &#124; &#39;payment_not_found&#39; &#124; &#39;payment_pending&#39; &#124; &#39;unpaid&#39; &#124; &#39;voided&#39;>** | Filter by payment or approval status | (optional) defaults to undefined|
+| **vendor** | [**number**] | Filter by vendor ID. Can be specified multiple times for multiple vendors | (optional) defaults to undefined|
+
+
+### Return type
+
+**PaginatedAccountingBillList**
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **coaApiV1BillPartialUpdate**
 > AccountingBill coaApiV1BillPartialUpdate()
 
@@ -462,18 +560,18 @@ const { status, data } = await apiInstance.coaApiV1BillEmptyTransactionDefaultDe
 import {
     AccountsPayableApi,
     Configuration,
-    PatchedAccountingBill
+    PatchedAccountingBillRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedAccountingBill: PatchedAccountingBill; // (optional)
+let patchedAccountingBillRequest: PatchedAccountingBillRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1BillPartialUpdate(
     id,
-    patchedAccountingBill
+    patchedAccountingBillRequest
 );
 ```
 
@@ -481,7 +579,7 @@ const { status, data } = await apiInstance.coaApiV1BillPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedAccountingBill** | **PatchedAccountingBill**|  | |
+| **patchedAccountingBillRequest** | **PatchedAccountingBillRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -491,7 +589,7 @@ const { status, data } = await apiInstance.coaApiV1BillPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -503,6 +601,7 @@ const { status, data } = await apiInstance.coaApiV1BillPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -517,18 +616,18 @@ Mark a bill as paid, allowing partial payments.          This endpoint supports 
 import {
     AccountsPayableApi,
     Configuration,
-    MarkPaid
+    MarkPaidRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let billId: number; //ID of the bill to mark as paid (default to undefined)
-let markPaid: MarkPaid; // (optional)
+let markPaidRequest: MarkPaidRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1BillPayCreate(
     billId,
-    markPaid
+    markPaidRequest
 );
 ```
 
@@ -536,7 +635,7 @@ const { status, data } = await apiInstance.coaApiV1BillPayCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **markPaid** | **MarkPaid**|  | |
+| **markPaidRequest** | **MarkPaidRequest**|  | |
 | **billId** | [**number**] | ID of the bill to mark as paid | defaults to undefined|
 
 
@@ -546,7 +645,7 @@ const { status, data } = await apiInstance.coaApiV1BillPayCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -572,7 +671,7 @@ Void an existing bill payment.          This creates a reversing journal entry t
 import {
     AccountsPayableApi,
     Configuration,
-    VoidPayment
+    VoidPaymentRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -580,12 +679,12 @@ const apiInstance = new AccountsPayableApi(configuration);
 
 let billId: number; //ID of the bill (default to undefined)
 let paymentId: number; //ID of the payment to void (default to undefined)
-let voidPayment: VoidPayment; // (optional)
+let voidPaymentRequest: VoidPaymentRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1BillPaymentVoidCreate(
     billId,
     paymentId,
-    voidPayment
+    voidPaymentRequest
 );
 ```
 
@@ -593,7 +692,7 @@ const { status, data } = await apiInstance.coaApiV1BillPaymentVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidPayment** | **VoidPayment**|  | |
+| **voidPaymentRequest** | **VoidPaymentRequest**|  | |
 | **billId** | [**number**] | ID of the bill | defaults to undefined|
 | **paymentId** | [**number**] | ID of the payment to void | defaults to undefined|
 
@@ -604,7 +703,7 @@ const { status, data } = await apiInstance.coaApiV1BillPaymentVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -616,11 +715,12 @@ const { status, data } = await apiInstance.coaApiV1BillPaymentVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillPaymentVoidDestroy**
-> coaApiV1BillPaymentVoidDestroy()
+> DraftQueue coaApiV1BillPaymentVoidDestroy()
 
 Delete a bill payment.          This removes the payment record and updates the transaction to uncategorized.
 
@@ -654,22 +754,23 @@ const { status, data } = await apiInstance.coaApiV1BillPaymentVoidDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -727,7 +828,7 @@ const { status, data } = await apiInstance.coaApiV1BillPaymentsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -778,7 +879,7 @@ const { status, data } = await apiInstance.coaApiV1BillReopenCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -790,101 +891,12 @@ const { status, data } = await apiInstance.coaApiV1BillReopenCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillRetrieve**
-> coaApiV1BillRetrieve()
-
-         Retrieve a paginated list of accounting bills with comprehensive filtering, search, and sorting capabilities.          This endpoint provides complete access to your bills data with:         - Advanced filtering by date ranges, payment status, vendors, entities, and currency         - Full-text search across bill numbers, vendor names, addresses, and bill messages         - Flexible sorting by any field including calculated fields (totals, amounts due, etc.)         - Comprehensive pagination with customizable page sizes         - Aging calculations and payment status categorization         - Automatic calculation of totals, amounts paid, and amounts due          **Deleted Records Support:**         - When include_deleted=true: Returns ONLY deleted bills with minimal data (id, is_deleted, deleted_at, last_modified_at)         - When include_deleted=false or omitted: Returns ONLY active bills with full data         - Timestamp filtering (last_modified_at__gte/lte) works with both active and deleted records         
-
-### Example
-
-```typescript
-import {
-    AccountsPayableApi,
-    Configuration
-} from 'campfire-typescript-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new AccountsPayableApi(configuration);
-
-let currency: string; //Filter by currency code (e.g., USD, EUR) (optional) (default to undefined)
-let download: boolean; //If true, triggers async download workflow and sends bills via email (optional) (default to false)
-let endDate: string; //Filter bills with bill_date on or before this date (YYYY-MM-DD) (optional) (default to undefined)
-let entity: number; //Filter by entity ID. Can be specified multiple times for multiple entities (optional) (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
-let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
-let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
-let limit: number; //Number of results to return per page (default: 50, max: 1000) (optional) (default to 50)
-let offset: number; //The initial index from which to return the results (optional) (default to 0)
-let q: string; //Search query - searches by mailing address, bill number, message on bill, or vendor name (optional) (default to undefined)
-let sort: string; //Sort order. Use field name for ascending, -field for descending. Special fields: vendor_name, total_amount, amount_paid, amount_due, payment. Default: -bill_date (optional) (default to '-bill_date')
-let startDate: string; //Filter bills with bill_date on or after this date (YYYY-MM-DD) (optional) (default to undefined)
-let status: '1_30' | '31_60' | '61_90' | '91_120' | 'current' | 'needs_approval' | 'open' | 'over_120' | 'paid' | 'partially_paid' | 'past_due' | 'payment_not_found' | 'payment_pending' | 'unpaid' | 'voided'; //Filter by payment or approval status (optional) (default to undefined)
-let vendor: number; //Filter by vendor ID. Can be specified multiple times for multiple vendors (optional) (default to undefined)
-
-const { status, data } = await apiInstance.coaApiV1BillRetrieve(
-    currency,
-    download,
-    endDate,
-    entity,
-    includeDeleted,
-    lastModifiedAtGte,
-    lastModifiedAtLte,
-    limit,
-    offset,
-    q,
-    sort,
-    startDate,
-    status,
-    vendor
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **currency** | [**string**] | Filter by currency code (e.g., USD, EUR) | (optional) defaults to undefined|
-| **download** | [**boolean**] | If true, triggers async download workflow and sends bills via email | (optional) defaults to false|
-| **endDate** | [**string**] | Filter bills with bill_date on or before this date (YYYY-MM-DD) | (optional) defaults to undefined|
-| **entity** | [**number**] | Filter by entity ID. Can be specified multiple times for multiple entities | (optional) defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
-| **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
-| **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
-| **limit** | [**number**] | Number of results to return per page (default: 50, max: 1000) | (optional) defaults to 50|
-| **offset** | [**number**] | The initial index from which to return the results | (optional) defaults to 0|
-| **q** | [**string**] | Search query - searches by mailing address, bill number, message on bill, or vendor name | (optional) defaults to undefined|
-| **sort** | [**string**] | Sort order. Use field name for ascending, -field for descending. Special fields: vendor_name, total_amount, amount_paid, amount_due, payment. Default: -bill_date | (optional) defaults to '-bill_date'|
-| **startDate** | [**string**] | Filter bills with bill_date on or after this date (YYYY-MM-DD) | (optional) defaults to undefined|
-| **status** | [**&#39;1_30&#39; | &#39;31_60&#39; | &#39;61_90&#39; | &#39;91_120&#39; | &#39;current&#39; | &#39;needs_approval&#39; | &#39;open&#39; | &#39;over_120&#39; | &#39;paid&#39; | &#39;partially_paid&#39; | &#39;past_due&#39; | &#39;payment_not_found&#39; | &#39;payment_pending&#39; | &#39;unpaid&#39; | &#39;voided&#39;**]**Array<&#39;1_30&#39; &#124; &#39;31_60&#39; &#124; &#39;61_90&#39; &#124; &#39;91_120&#39; &#124; &#39;current&#39; &#124; &#39;needs_approval&#39; &#124; &#39;open&#39; &#124; &#39;over_120&#39; &#124; &#39;paid&#39; &#124; &#39;partially_paid&#39; &#124; &#39;past_due&#39; &#124; &#39;payment_not_found&#39; &#124; &#39;payment_pending&#39; &#124; &#39;unpaid&#39; &#124; &#39;voided&#39;>** | Filter by payment or approval status | (optional) defaults to undefined|
-| **vendor** | [**number**] | Filter by vendor ID. Can be specified multiple times for multiple vendors | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[knoxApiToken](../README.md#knoxApiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | No response body |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **coaApiV1BillRetrieve2**
-> AccountingBill coaApiV1BillRetrieve2()
+> AccountingBill coaApiV1BillRetrieve()
 
          Retrieve a single accounting bill by ID with complete detail including all line items, payments, and related data.          This endpoint returns comprehensive bill information including:         - Full bill details with vendor, entity, and customer information         - All line items with account details, departments, tags, and amortization schedules         - Complete payment history with journal entry references         - Calculated fields including total amounts, amounts paid, amounts due, and payment status         - Journal entry references for accounting integration         - Exchange rate information for multi-currency bills         
 
@@ -901,7 +913,7 @@ const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
 
-const { status, data } = await apiInstance.coaApiV1BillRetrieve2(
+const { status, data } = await apiInstance.coaApiV1BillRetrieve(
     id
 );
 ```
@@ -919,7 +931,7 @@ const { status, data } = await apiInstance.coaApiV1BillRetrieve2(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -963,7 +975,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -979,7 +991,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillSyncToRampCreate**
-> coaApiV1BillSyncToRampCreate()
+> SyncBillToRampResponse coaApiV1BillSyncToRampCreate()
 
 Sync a bill without a source to Ramp using the enabled Ramp connection
 
@@ -1010,29 +1022,29 @@ const { status, data } = await apiInstance.coaApiV1BillSyncToRampCreate(
 
 ### Return type
 
-void (empty response body)
+**SyncBillToRampResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 |**400** | No response body |  -  |
 |**404** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillUpdate**
-> AccountingBill coaApiV1BillUpdate(accountingBill)
+> AccountingBill coaApiV1BillUpdate(accountingBillRequest)
 
          Update an existing accounting bill with complete replacement of all data including line items and metadata.          This endpoint performs a full update (PUT) of an accounting bill with:         - Complete replacement of all bill data including vendor, entity, dates, and terms         - Full replacement of all line items with new account assignments, amounts, and descriptions         - Automatic recalculation of journal entries and accounting transactions         - Preservation of payment history while updating balances and amounts due         - Validation of all referenced accounts, vendors, entities, and departments         - Automatic exchange rate updates for multi-currency bills         - Custom field updates and attachment management         
 
@@ -1042,18 +1054,18 @@ void (empty response body)
 import {
     AccountsPayableApi,
     Configuration,
-    AccountingBill
+    AccountingBillRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let accountingBill: AccountingBill; //
+let accountingBillRequest: AccountingBillRequest; //
 
 const { status, data } = await apiInstance.coaApiV1BillUpdate(
     id,
-    accountingBill
+    accountingBillRequest
 );
 ```
 
@@ -1061,7 +1073,7 @@ const { status, data } = await apiInstance.coaApiV1BillUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingBill** | **AccountingBill**|  | |
+| **accountingBillRequest** | **AccountingBillRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1071,7 +1083,7 @@ const { status, data } = await apiInstance.coaApiV1BillUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1083,11 +1095,12 @@ const { status, data } = await apiInstance.coaApiV1BillUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1BillVoidCreate**
-> AccountingBill coaApiV1BillVoidCreate(voidBillRequest)
+> AccountingBill coaApiV1BillVoidCreate(voidBillRequestRequest)
 
 Void an existing bill.          This creates a reversing journal entry to void the bill by reversing all debit and credit amounts.         The bill status will be updated to reflect the void.
 
@@ -1097,18 +1110,18 @@ Void an existing bill.          This creates a reversing journal entry to void t
 import {
     AccountsPayableApi,
     Configuration,
-    VoidBillRequest
+    VoidBillRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let billId: number; //ID of the bill to void (default to undefined)
-let voidBillRequest: VoidBillRequest; //
+let voidBillRequestRequest: VoidBillRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV1BillVoidCreate(
     billId,
-    voidBillRequest
+    voidBillRequestRequest
 );
 ```
 
@@ -1116,7 +1129,7 @@ const { status, data } = await apiInstance.coaApiV1BillVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidBillRequest** | **VoidBillRequest**|  | |
+| **voidBillRequestRequest** | **VoidBillRequestRequest**|  | |
 | **billId** | [**number**] | ID of the bill to void | defaults to undefined|
 
 
@@ -1126,7 +1139,7 @@ const { status, data } = await apiInstance.coaApiV1BillVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1138,11 +1151,12 @@ const { status, data } = await apiInstance.coaApiV1BillVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoBulkSearchCreate**
-> { [key: string]: any; } coaApiV1DebitMemoBulkSearchCreate(bulkDebitMemoSearch)
+> { [key: string]: any; } coaApiV1DebitMemoBulkSearchCreate(bulkDebitMemoSearchRequest)
 
 Search for thousands of debit memos by exact debit memo number match in a single request. Optimized for performance.
 
@@ -1152,16 +1166,16 @@ Search for thousands of debit memos by exact debit memo number match in a single
 import {
     AccountsPayableApi,
     Configuration,
-    BulkDebitMemoSearch
+    BulkDebitMemoSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
-let bulkDebitMemoSearch: BulkDebitMemoSearch; //
+let bulkDebitMemoSearchRequest: BulkDebitMemoSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoBulkSearchCreate(
-    bulkDebitMemoSearch
+    bulkDebitMemoSearchRequest
 );
 ```
 
@@ -1169,7 +1183,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkDebitMemoSearch** | **BulkDebitMemoSearch**|  | |
+| **bulkDebitMemoSearchRequest** | **BulkDebitMemoSearchRequest**|  | |
 
 
 ### Return type
@@ -1178,7 +1192,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1194,7 +1208,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoBulkSearchCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoCreate**
-> AccountingDebitMemo coaApiV1DebitMemoCreate(accountingDebitMemo)
+> AccountingDebitMemo coaApiV1DebitMemoCreate(accountingDebitMemoRequest)
 
          Creates a new accounting debit memo with line items and automatic journal entry generation.          Debit memos are used to record amounts owed to vendors or to adjust vendor account balances.         This endpoint handles multi-currency transactions, departmental allocations, and automatic         double-entry bookkeeping.         
 
@@ -1204,16 +1218,16 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoBulkSearchCreate(
 import {
     AccountsPayableApi,
     Configuration,
-    AccountingDebitMemo
+    AccountingDebitMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
-let accountingDebitMemo: AccountingDebitMemo; //
+let accountingDebitMemoRequest: AccountingDebitMemoRequest; //
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoCreate(
-    accountingDebitMemo
+    accountingDebitMemoRequest
 );
 ```
 
@@ -1221,7 +1235,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingDebitMemo** | **AccountingDebitMemo**|  | |
+| **accountingDebitMemoRequest** | **AccountingDebitMemoRequest**|  | |
 
 
 ### Return type
@@ -1230,7 +1244,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1242,6 +1256,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1256,18 +1271,18 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     AccountsPayableApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -1275,7 +1290,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1285,7 +1300,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1302,7 +1317,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoDestroy**
-> coaApiV1DebitMemoDestroy()
+> DraftQueue coaApiV1DebitMemoDestroy()
 
 Deprecated: use `POST /coa/api/v1/debit-memo/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -1333,22 +1348,23 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1370,10 +1386,14 @@ const apiInstance = new AccountsPayableApi(configuration);
 
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let purchaseOrder: number; //Filter by the ID of the purchase order the debit memo gives back to (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoList(
     limit,
-    offset
+    offset,
+    purchaseOrder,
+    skipCount
 );
 ```
 
@@ -1383,6 +1403,8 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoList(
 |------------- | ------------- | ------------- | -------------|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **purchaseOrder** | [**number**] | Filter by the ID of the purchase order the debit memo gives back to | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1391,7 +1413,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1407,7 +1429,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoMarkUsedCreate**
-> object coaApiV1DebitMemoMarkUsedCreate(markDebitMemoUsed)
+> object coaApiV1DebitMemoMarkUsedCreate(markDebitMemoUsedRequest)
 
 Mark a debit memo as used by linking to an existing credit-side transaction.          The transaction\'s credit amount will be recategorized to A/P to clear the debit memo.         The debit memo\'s status will be updated to \"used\" or \"partially_used\" based on         the amount applied vs the total amount.
 
@@ -1417,18 +1439,18 @@ Mark a debit memo as used by linking to an existing credit-side transaction.    
 import {
     AccountsPayableApi,
     Configuration,
-    MarkDebitMemoUsed
+    MarkDebitMemoUsedRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let debitMemoId: number; //ID of the debit memo to mark as used (default to undefined)
-let markDebitMemoUsed: MarkDebitMemoUsed; //
+let markDebitMemoUsedRequest: MarkDebitMemoUsedRequest; //
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoMarkUsedCreate(
     debitMemoId,
-    markDebitMemoUsed
+    markDebitMemoUsedRequest
 );
 ```
 
@@ -1436,7 +1458,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoMarkUsedCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **markDebitMemoUsed** | **MarkDebitMemoUsed**|  | |
+| **markDebitMemoUsedRequest** | **MarkDebitMemoUsedRequest**|  | |
 | **debitMemoId** | [**number**] | ID of the debit memo to mark as used | defaults to undefined|
 
 
@@ -1446,7 +1468,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoMarkUsedCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1458,11 +1480,12 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoMarkUsedCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Debit memo marked as used successfully |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoNextDebitMemoNumberRetrieve**
-> coaApiV1DebitMemoNextDebitMemoNumberRetrieve()
+> NextDebitMemoNumberResponse coaApiV1DebitMemoNextDebitMemoNumberRetrieve()
 
 
 ### Example
@@ -1485,22 +1508,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**NextDebitMemoNumberResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1515,18 +1538,18 @@ void (empty response body)
 import {
     AccountsPayableApi,
     Configuration,
-    PatchedAccountingDebitMemo
+    PatchedAccountingDebitMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedAccountingDebitMemo: PatchedAccountingDebitMemo; // (optional)
+let patchedAccountingDebitMemoRequest: PatchedAccountingDebitMemoRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoPartialUpdate(
     id,
-    patchedAccountingDebitMemo
+    patchedAccountingDebitMemoRequest
 );
 ```
 
@@ -1534,7 +1557,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedAccountingDebitMemo** | **PatchedAccountingDebitMemo**|  | |
+| **patchedAccountingDebitMemoRequest** | **PatchedAccountingDebitMemoRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1544,7 +1567,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1556,6 +1579,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1570,7 +1594,7 @@ Void a debit memo \'mark used\' payment by creating a reversing journal entry.  
 import {
     AccountsPayableApi,
     Configuration,
-    VoidPayment
+    VoidPaymentRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -1578,12 +1602,12 @@ const apiInstance = new AccountsPayableApi(configuration);
 
 let debitMemoId: number; //ID of the debit memo (default to undefined)
 let paymentId: number; //ID of the payment to void (default to undefined)
-let voidPayment: VoidPayment; // (optional)
+let voidPaymentRequest: VoidPaymentRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoPaymentVoidCreate(
     debitMemoId,
     paymentId,
-    voidPayment
+    voidPaymentRequest
 );
 ```
 
@@ -1591,7 +1615,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPaymentVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidPayment** | **VoidPayment**|  | |
+| **voidPaymentRequest** | **VoidPaymentRequest**|  | |
 | **debitMemoId** | [**number**] | ID of the debit memo | defaults to undefined|
 | **paymentId** | [**number**] | ID of the payment to void | defaults to undefined|
 
@@ -1602,7 +1626,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPaymentVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1614,11 +1638,12 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPaymentVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoPaymentVoidDestroy**
-> coaApiV1DebitMemoPaymentVoidDestroy()
+> DraftQueue coaApiV1DebitMemoPaymentVoidDestroy()
 
 Remove a debit memo \'mark used\' payment application.          An application to a bill is removed from both the debit memo and the bill, along with its         journal entry, so the bill reopens. Any other application recategorizes the transaction         back to Uncategorized and deletes the payment record.
 
@@ -1652,22 +1677,23 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoPaymentVoidDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1707,7 +1733,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoReopenCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1758,7 +1784,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1774,7 +1800,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoUpdate**
-> AccountingDebitMemo coaApiV1DebitMemoUpdate(accountingDebitMemo)
+> AccountingDebitMemo coaApiV1DebitMemoUpdate(accountingDebitMemoRequest)
 
          Performs a complete update of an existing accounting debit memo using PUT semantics.          This endpoint allows full replacement of debit memo data including line items         and journal entry recalculation.         
 
@@ -1784,18 +1810,18 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoRetrieve(
 import {
     AccountsPayableApi,
     Configuration,
-    AccountingDebitMemo
+    AccountingDebitMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let accountingDebitMemo: AccountingDebitMemo; //
+let accountingDebitMemoRequest: AccountingDebitMemoRequest; //
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoUpdate(
     id,
-    accountingDebitMemo
+    accountingDebitMemoRequest
 );
 ```
 
@@ -1803,7 +1829,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingDebitMemo** | **AccountingDebitMemo**|  | |
+| **accountingDebitMemoRequest** | **AccountingDebitMemoRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1813,7 +1839,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1825,11 +1851,12 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1DebitMemoVoidCreate**
-> AccountingDebitMemo coaApiV1DebitMemoVoidCreate(voidDebitMemoRequest)
+> AccountingDebitMemo coaApiV1DebitMemoVoidCreate(voidDebitMemoRequestRequest)
 
 Void an existing debit memo.          This creates a reversing journal entry to void the debit memo by reversing all debit and credit amounts.         The debit memo status will be updated to reflect the void.
 
@@ -1839,18 +1866,18 @@ Void an existing debit memo.          This creates a reversing journal entry to 
 import {
     AccountsPayableApi,
     Configuration,
-    VoidDebitMemoRequest
+    VoidDebitMemoRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let debitMemoId: number; //ID of the debit memo to void (default to undefined)
-let voidDebitMemoRequest: VoidDebitMemoRequest; //
+let voidDebitMemoRequestRequest: VoidDebitMemoRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV1DebitMemoVoidCreate(
     debitMemoId,
-    voidDebitMemoRequest
+    voidDebitMemoRequestRequest
 );
 ```
 
@@ -1858,7 +1885,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidDebitMemoRequest** | **VoidDebitMemoRequest**|  | |
+| **voidDebitMemoRequestRequest** | **VoidDebitMemoRequestRequest**|  | |
 | **debitMemoId** | [**number**] | ID of the debit memo to void | defaults to undefined|
 
 
@@ -1868,7 +1895,7 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1880,11 +1907,12 @@ const { status, data } = await apiInstance.coaApiV1DebitMemoVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createBillDraft**
-> BillDraftCreate createBillDraft(billDraftCreate)
+> BillDraftCreate createBillDraft(billDraftCreateRequest)
 
 GET list (customer-scoped, AG Grid server-side: paginate / sort / filter) + POST UI upload.
 
@@ -1894,16 +1922,16 @@ GET list (customer-scoped, AG Grid server-side: paginate / sort / filter) + POST
 import {
     AccountsPayableApi,
     Configuration,
-    BillDraftCreate
+    BillDraftCreateRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
-let billDraftCreate: BillDraftCreate; //
+let billDraftCreateRequest: BillDraftCreateRequest; //
 
 const { status, data } = await apiInstance.createBillDraft(
-    billDraftCreate
+    billDraftCreateRequest
 );
 ```
 
@@ -1911,7 +1939,7 @@ const { status, data } = await apiInstance.createBillDraft(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **billDraftCreate** | **BillDraftCreate**|  | |
+| **billDraftCreateRequest** | **BillDraftCreateRequest**|  | |
 
 
 ### Return type
@@ -1920,7 +1948,7 @@ const { status, data } = await apiInstance.createBillDraft(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1936,7 +1964,7 @@ const { status, data } = await apiInstance.createBillDraft(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **discardBillDraft**
-> discardBillDraft()
+> BillDraftRead discardBillDraft()
 
 POST /bill-draft/<pk>/discard — terminal state with a required reason.
 
@@ -1967,27 +1995,27 @@ const { status, data } = await apiInstance.discardBillDraft(
 
 ### Return type
 
-void (empty response body)
+**BillDraftRead**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **generateBillAmortizationSchedule**
-> generateBillAmortizationSchedule()
+> AmortizationScheduleGenerateResponse generateBillAmortizationSchedule()
 
 
 ### Example
@@ -2010,22 +2038,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**AmortizationScheduleGenerateResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2065,7 +2093,7 @@ const { status, data } = await apiInstance.getBillDraft(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2098,10 +2126,12 @@ const apiInstance = new AccountsPayableApi(configuration);
 
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listBillDrafts(
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -2111,6 +2141,7 @@ const { status, data } = await apiInstance.listBillDrafts(
 |------------- | ------------- | ------------- | -------------|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -2119,7 +2150,7 @@ const { status, data } = await apiInstance.listBillDrafts(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2145,18 +2176,18 @@ GET detail + PATCH update on a single BillDraft.
 import {
     AccountsPayableApi,
     Configuration,
-    PatchedBillDraftWrite
+    PatchedBillDraftWriteRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedBillDraftWrite: PatchedBillDraftWrite; // (optional)
+let patchedBillDraftWriteRequest: PatchedBillDraftWriteRequest; // (optional)
 
 const { status, data } = await apiInstance.partialUpdateBillDraft(
     id,
-    patchedBillDraftWrite
+    patchedBillDraftWriteRequest
 );
 ```
 
@@ -2164,7 +2195,7 @@ const { status, data } = await apiInstance.partialUpdateBillDraft(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedBillDraftWrite** | **PatchedBillDraftWrite**|  | |
+| **patchedBillDraftWriteRequest** | **PatchedBillDraftWriteRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2174,7 +2205,7 @@ const { status, data } = await apiInstance.partialUpdateBillDraft(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2190,7 +2221,7 @@ const { status, data } = await apiInstance.partialUpdateBillDraft(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promoteBillDraft**
-> promoteBillDraft()
+> BillDraftPromoted promoteBillDraft()
 
 POST /bill-draft/<pk>/promote — routes through the promote service.
 
@@ -2221,22 +2252,23 @@ const { status, data } = await apiInstance.promoteBillDraft(
 
 ### Return type
 
-void (empty response body)
+**BillDraftPromoted**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2268,7 +2300,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2294,18 +2326,18 @@ GET detail + PATCH update on a single BillDraft.
 import {
     AccountsPayableApi,
     Configuration,
-    BillDraftWrite
+    BillDraftWriteRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsPayableApi(configuration);
 
 let id: number; // (default to undefined)
-let billDraftWrite: BillDraftWrite; // (optional)
+let billDraftWriteRequest: BillDraftWriteRequest; // (optional)
 
 const { status, data } = await apiInstance.updateBillDraft(
     id,
-    billDraftWrite
+    billDraftWriteRequest
 );
 ```
 
@@ -2313,7 +2345,7 @@ const { status, data } = await apiInstance.updateBillDraft(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **billDraftWrite** | **BillDraftWrite**|  | |
+| **billDraftWriteRequest** | **BillDraftWriteRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2323,7 +2355,7 @@ const { status, data } = await apiInstance.updateBillDraft(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
 **name** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**decimalPlaces** | **number** |  | [readonly] [default to undefined]
 **currency** | **string** |  | [optional] [default to 'USD']
 **isCustom** | **boolean** | Campfire-provisioned placeholder code with no provider rates. Rates must be uploaded. | [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 
 ## Example
 
@@ -26,10 +26,10 @@ const instance: CustomerCurrency = {
     lastModifiedAt,
     isDeleted,
     deletedAt,
+    decimalPlaces,
     currency,
     isCustom,
     createdAt,
-    customer,
 };
 ```
 

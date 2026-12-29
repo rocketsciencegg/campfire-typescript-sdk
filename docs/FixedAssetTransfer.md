@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **id** | **number** |  | [readonly] [default to undefined]
 **sourceAssetClassName** | **string** |  | [readonly] [default to undefined]
 **newAssetClassName** | **string** |  | [readonly] [default to undefined]
-**reclassificationJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**catchupDepreciationJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**createdAssetName** | **string** |  | [readonly] [default to undefined]
+**reclassificationJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**catchupDepreciationJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**createdAssetName** | **string** |  | [optional] [readonly] [default to undefined]
 **effectiveDate** | **string** |  | [default to undefined]
 **isPartial** | **boolean** |  | [optional] [default to undefined]
 **transferAmount** | **number** |  | [optional] [default to undefined]
@@ -23,7 +23,6 @@ Name | Type | Description | Notes
 **memo** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **fixedAsset** | **number** |  | [default to undefined]
 **sourceAssetClass** | **number** |  | [default to undefined]
 **newAssetClass** | **number** |  | [default to undefined]
@@ -55,7 +54,6 @@ const instance: FixedAssetTransfer = {
     memo,
     createdAt,
     lastModifiedAt,
-    customer,
     fixedAsset,
     sourceAssetClass,
     newAssetClass,

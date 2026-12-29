@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **productIdStr** | **string** |  | [readonly] [default to undefined]
 **percentageAllocation** | **number** |  | [default to undefined]
 **componentType** | [**ComponentTypeEnum**](ComponentTypeEnum.md) | Component type for this line in a mixed-type bundle. NULL &#x3D; legacy single-type bundle (type inherited from the referencing ContractSubscription/Milestone/Usage).  * &#x60;SUBSCRIPTION&#x60; - Subscription * &#x60;MILESTONE&#x60; - Milestone * &#x60;USAGE&#x60; - Usage | [optional] [default to undefined]
+**milestoneFrequency** | [**MilestoneFrequencyEnum**](MilestoneFrequencyEnum.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: ProductBundleLine = {
     productIdStr,
     percentageAllocation,
     componentType,
+    milestoneFrequency,
 };
 ```
 

@@ -6,8 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**rebalance** | **boolean** |  | [optional] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 **endDate** | **string** | Bundle end date. Required for standard contracts. For evergreen contracts this may be null to follow the contract timeline, or set to a billing-period end date. | [optional] [default to undefined]
 **rebalanceJournalEntriesIndefinitely** | **boolean** | Should only be used for Evergreen contracts. When true, linked invoice journal entries are rebalanced on each evergreen contract extension. | [optional] [default to false]
@@ -21,7 +20,6 @@ Name | Type | Description | Notes
 **catchupDate** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **contract** | **number** |  | [default to undefined]
 
 ## Example
@@ -31,7 +29,6 @@ import { ContractBundle } from 'campfire-typescript-sdk';
 
 const instance: ContractBundle = {
     id,
-    rebalance,
     isDeleted,
     deletedAt,
     endDate,
@@ -46,7 +43,6 @@ const instance: ContractBundle = {
     catchupDate,
     createdAt,
     lastModifiedAt,
-    customer,
     contract,
 };
 ```

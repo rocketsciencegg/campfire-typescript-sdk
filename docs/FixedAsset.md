@@ -6,22 +6,22 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
-**entityCurrency** | **string** |  | [readonly] [default to undefined]
-**usefulLife** | **string** |  | [readonly] [default to undefined]
-**assetClassUsefulLife** | **number** |  | [readonly] [default to undefined]
-**assetClassName** | **string** |  | [readonly] [default to undefined]
-**assetAccount** | **string** |  | [readonly] [default to undefined]
-**assetAccountName** | **string** |  | [readonly] [default to undefined]
-**depreciationExpenseAccount** | **string** |  | [readonly] [default to undefined]
-**depreciationExpenseAccountName** | **string** |  | [readonly] [default to undefined]
-**accumulatedDepreciationAccount** | **string** |  | [readonly] [default to undefined]
-**accumulatedDepreciationAccountName** | **string** |  | [readonly] [default to undefined]
-**purchaseJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**purchaseTransactionId** | **string** |  | [readonly] [default to undefined]
-**vendorName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
+**entityCurrency** | **string** |  | [optional] [readonly] [default to undefined]
+**usefulLife** | **number** |  | [readonly] [default to undefined]
+**assetClassUsefulLife** | **number** |  | [optional] [readonly] [default to undefined]
+**assetClassName** | **string** |  | [optional] [readonly] [default to undefined]
+**assetAccount** | **string** |  | [optional] [readonly] [default to undefined]
+**assetAccountName** | **string** |  | [optional] [readonly] [default to undefined]
+**depreciationExpenseAccount** | **string** |  | [optional] [readonly] [default to undefined]
+**depreciationExpenseAccountName** | **string** |  | [optional] [readonly] [default to undefined]
+**accumulatedDepreciationAccount** | **string** |  | [optional] [readonly] [default to undefined]
+**accumulatedDepreciationAccountName** | **string** |  | [optional] [readonly] [default to undefined]
+**purchaseJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**purchaseTransactionId** | **string** |  | [optional] [readonly] [default to undefined]
+**vendorName** | **string** |  | [optional] [readonly] [default to undefined]
 **vendorCampfireId** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
 **depreciations** | [**Array&lt;FixedAssetDepreciation&gt;**](FixedAssetDepreciation.md) |  | [optional] [default to undefined]
@@ -30,13 +30,11 @@ Name | Type | Description | Notes
 **disposals** | [**Array&lt;FixedAssetDisposal&gt;**](FixedAssetDisposal.md) |  | [readonly] [default to undefined]
 **transfers** | [**Array&lt;FixedAssetTransfer&gt;**](FixedAssetTransfer.md) |  | [readonly] [default to undefined]
 **impairments** | [**Array&lt;FixedAssetImpairment&gt;**](FixedAssetImpairment.md) |  | [readonly] [default to undefined]
-**netBookValue** | **string** |  | [readonly] [default to undefined]
-**impairmentCap** | **string** |  | [readonly] [default to undefined]
-**depreciatedUntil** | **string** |  | [optional] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
-**chatUuid** | **string** |  | [optional] [default to undefined]
+**netBookValue** | **number** |  | [readonly] [default to undefined]
+**impairmentCap** | **number** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
@@ -54,7 +52,6 @@ Name | Type | Description | Notes
 **pauseReason** | **string** |  | [readonly] [default to undefined]
 **lastResumeDate** | **string** |  | [readonly] [default to undefined]
 **chatId** | **number** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **assetClass** | **number** |  | [optional] [default to undefined]
 **purchaseJournalEntry** | **number** |  | [optional] [default to undefined]
@@ -96,11 +93,9 @@ const instance: FixedAsset = {
     impairments,
     netBookValue,
     impairmentCap,
-    depreciatedUntil,
     lastModifiedAt,
     isDeleted,
     deletedAt,
-    chatUuid,
     name,
     description,
     currency,
@@ -118,7 +113,6 @@ const instance: FixedAsset = {
     pauseReason,
     lastResumeDate,
     chatId,
-    customer,
     entity,
     assetClass,
     purchaseJournalEntry,

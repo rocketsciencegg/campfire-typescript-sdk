@@ -5,6 +5,9 @@ All URIs are relative to *https://api.meetcampfire.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**bankAccountTotalsRetrieve**](#bankaccounttotalsretrieve) | **GET** /ca/api/account/totals | Bank Account Totals|
+|[**caApiAccountCheckSignatureCreate**](#caapiaccountchecksignaturecreate) | **POST** /ca/api/account/{id}/check-signature | Upload Check Signature|
+|[**caApiAccountCheckSignatureDestroy**](#caapiaccountchecksignaturedestroy) | **DELETE** /ca/api/account/{id}/check-signature | Remove Check Signature|
+|[**caApiAccountCheckSignatureRetrieve**](#caapiaccountchecksignatureretrieve) | **GET** /ca/api/account/{id}/check-signature | Get Check Signature Link|
 |[**caApiAccountDeleteCreate**](#caapiaccountdeletecreate) | **POST** /ca/api/account/{id}/delete | Delete Bank Account|
 |[**caApiAccountDestroy**](#caapiaccountdestroy) | **DELETE** /ca/api/account/{id} | Delete Bank Account (deprecated)|
 |[**caApiAccountPartialUpdate**](#caapiaccountpartialupdate) | **PATCH** /ca/api/account/{id} | Partial Update Bank Account|
@@ -23,7 +26,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 # **bankAccountTotalsRetrieve**
 > BankAccountTotals bankAccountTotalsRetrieve()
 
-Current balance per currency of the accounts in the cash total: everything except credit cards, loans, liability accounts and disconnected Plaid accounts.
+Current balance per currency of the accounts in the cash total: everything except credit cards, loans, liability accounts and disconnected Plaid accounts. For Cash Application customers, also the net amount and count per currency of bank rows not yet matched into the ledger.
 
 ### Example
 
@@ -36,7 +39,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 
 const { status, data } = await apiInstance.bankAccountTotalsRetrieve(
     includeDeleted
@@ -47,7 +50,7 @@ const { status, data } = await apiInstance.bankAccountTotalsRetrieve(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 
 
 ### Return type
@@ -56,7 +59,160 @@ const { status, data } = await apiInstance.bankAccountTotalsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **caApiAccountCheckSignatureCreate**
+> CheckSignatureUploaded caApiAccountCheckSignatureCreate()
+
+
+### Example
+
+```typescript
+import {
+    CashManagementApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new CashManagementApi(configuration);
+
+let id: number; // (default to undefined)
+let file: File; // (default to undefined)
+
+const { status, data } = await apiInstance.caApiAccountCheckSignatureCreate(
+    id,
+    file
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
+
+
+### Return type
+
+**CheckSignatureUploaded**
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **caApiAccountCheckSignatureDestroy**
+> caApiAccountCheckSignatureDestroy()
+
+
+### Example
+
+```typescript
+import {
+    CashManagementApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new CashManagementApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.caApiAccountCheckSignatureDestroy(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | No response body |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **caApiAccountCheckSignatureRetrieve**
+> CheckSignatureLink caApiAccountCheckSignatureRetrieve()
+
+
+### Example
+
+```typescript
+import {
+    CashManagementApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new CashManagementApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.caApiAccountCheckSignatureRetrieve(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**CheckSignatureLink**
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -82,7 +238,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     CashManagementApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -90,12 +246,12 @@ const apiInstance = new CashManagementApi(configuration);
 
 let id: number; // (default to undefined)
 let newAccount: number; //ID of the bank account to reassign transactions to before deletion (optional) (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiAccountDeleteCreate(
     id,
     newAccount,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -103,7 +259,7 @@ const { status, data } = await apiInstance.caApiAccountDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 | **newAccount** | [**number**] | ID of the bank account to reassign transactions to before deletion | (optional) defaults to undefined|
 
@@ -114,7 +270,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -131,7 +287,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiAccountDestroy**
-> caApiAccountDestroy()
+> DraftQueue caApiAccountDestroy()
 
 Deprecated: use `POST /ca/api/account/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -165,22 +321,24 @@ const { status, data } = await apiInstance.caApiAccountDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**400** | The account was not deleted: the reassignment target is invalid, or one of its bank transactions is used by Cash Application. The reason is in &#x60;error&#x60;. |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -194,18 +352,18 @@ void (empty response body)
 import {
     CashManagementApi,
     Configuration,
-    PatchedBankAccount
+    PatchedBankAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedBankAccount: PatchedBankAccount; // (optional)
+let patchedBankAccountRequest: PatchedBankAccountRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiAccountPartialUpdate(
     id,
-    patchedBankAccount
+    patchedBankAccountRequest
 );
 ```
 
@@ -213,7 +371,7 @@ const { status, data } = await apiInstance.caApiAccountPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedBankAccount** | **PatchedBankAccount**|  | |
+| **patchedBankAccountRequest** | **PatchedBankAccountRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -223,7 +381,7 @@ const { status, data } = await apiInstance.caApiAccountPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -235,6 +393,7 @@ const { status, data } = await apiInstance.caApiAccountPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -273,7 +432,7 @@ const { status, data } = await apiInstance.caApiAccountRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -289,7 +448,7 @@ const { status, data } = await apiInstance.caApiAccountRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiAccountUpdate**
-> BankAccount caApiAccountUpdate(bankAccount)
+> BankAccount caApiAccountUpdate(bankAccountRequest)
 
 
 ### Example
@@ -298,18 +457,18 @@ const { status, data } = await apiInstance.caApiAccountRetrieve(
 import {
     CashManagementApi,
     Configuration,
-    BankAccount
+    BankAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let id: number; // (default to undefined)
-let bankAccount: BankAccount; //
+let bankAccountRequest: BankAccountRequest; //
 
 const { status, data } = await apiInstance.caApiAccountUpdate(
     id,
-    bankAccount
+    bankAccountRequest
 );
 ```
 
@@ -317,7 +476,7 @@ const { status, data } = await apiInstance.caApiAccountUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bankAccount** | **BankAccount**|  | |
+| **bankAccountRequest** | **BankAccountRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -327,7 +486,7 @@ const { status, data } = await apiInstance.caApiAccountUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -339,11 +498,12 @@ const { status, data } = await apiInstance.caApiAccountUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiBankFeedCreate**
-> CaApiBankFeedCreate201Response caApiBankFeedCreate(bankFeed)
+> CaApiBankFeedCreate201Response caApiBankFeedCreate(bankFeedRequest)
 
 Ingest bank feed data for a specific bank account. Creates bank transactions, updates account balances, and triggers auto-categorization. Each transaction also posts a journal entry unless the customer has \'skip journal on bank sync\' enabled, in which case only the bank transaction is recorded.
 
@@ -353,18 +513,18 @@ Ingest bank feed data for a specific bank account. Creates bank transactions, up
 import {
     CashManagementApi,
     Configuration,
-    BankFeed
+    BankFeedRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let accountId: number; // (default to undefined)
-let bankFeed: BankFeed; //
+let bankFeedRequest: BankFeedRequest; //
 
 const { status, data } = await apiInstance.caApiBankFeedCreate(
     accountId,
-    bankFeed
+    bankFeedRequest
 );
 ```
 
@@ -372,7 +532,7 @@ const { status, data } = await apiInstance.caApiBankFeedCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bankFeed** | **BankFeed**|  | |
+| **bankFeedRequest** | **BankFeedRequest**|  | |
 | **accountId** | [**number**] |  | defaults to undefined|
 
 
@@ -382,7 +542,7 @@ const { status, data } = await apiInstance.caApiBankFeedCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -398,7 +558,7 @@ const { status, data } = await apiInstance.caApiBankFeedCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiTransactionDestroy**
-> caApiTransactionDestroy()
+> DraftQueue caApiTransactionDestroy()
 
 
 ### Example
@@ -428,22 +588,24 @@ const { status, data } = await apiInstance.caApiTransactionDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**400** | The bank transaction is used by Cash Application and was not deleted. The reason is in &#x60;error&#x60;. |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -457,18 +619,18 @@ void (empty response body)
 import {
     CashManagementApi,
     Configuration,
-    PatchedBankTransaction
+    PatchedBankTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedBankTransaction: PatchedBankTransaction; // (optional)
+let patchedBankTransactionRequest: PatchedBankTransactionRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiTransactionPartialUpdate(
     id,
-    patchedBankTransaction
+    patchedBankTransactionRequest
 );
 ```
 
@@ -476,7 +638,7 @@ const { status, data } = await apiInstance.caApiTransactionPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedBankTransaction** | **PatchedBankTransaction**|  | |
+| **patchedBankTransactionRequest** | **PatchedBankTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -486,7 +648,7 @@ const { status, data } = await apiInstance.caApiTransactionPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -498,6 +660,8 @@ const { status, data } = await apiInstance.caApiTransactionPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Invalid input, or &#x60;excluded: true&#x60; was refused because the bank transaction is posted to a journal entry beyond its feed journal or shares one with a Brex record. The reason is in &#x60;error&#x60;. |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -536,7 +700,7 @@ const { status, data } = await apiInstance.caApiTransactionRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -552,7 +716,7 @@ const { status, data } = await apiInstance.caApiTransactionRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiTransactionUpdate**
-> BankTransaction caApiTransactionUpdate(bankTransaction)
+> BankTransaction caApiTransactionUpdate(bankTransactionRequest)
 
 
 ### Example
@@ -561,18 +725,18 @@ const { status, data } = await apiInstance.caApiTransactionRetrieve(
 import {
     CashManagementApi,
     Configuration,
-    BankTransaction
+    BankTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let id: number; // (default to undefined)
-let bankTransaction: BankTransaction; //
+let bankTransactionRequest: BankTransactionRequest; //
 
 const { status, data } = await apiInstance.caApiTransactionUpdate(
     id,
-    bankTransaction
+    bankTransactionRequest
 );
 ```
 
@@ -580,7 +744,7 @@ const { status, data } = await apiInstance.caApiTransactionUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bankTransaction** | **BankTransaction**|  | |
+| **bankTransactionRequest** | **BankTransactionRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -590,7 +754,7 @@ const { status, data } = await apiInstance.caApiTransactionUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -602,11 +766,13 @@ const { status, data } = await apiInstance.caApiTransactionUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Invalid input, or &#x60;excluded: true&#x60; was refused because the bank transaction is posted to a journal entry beyond its feed journal or shares one with a Brex record. The reason is in &#x60;error&#x60;. |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createAccount**
-> BankAccount createAccount(bankAccount)
+> BankAccount createAccount(bankAccountRequest)
 
 Create a new bank account
 
@@ -616,16 +782,16 @@ Create a new bank account
 import {
     CashManagementApi,
     Configuration,
-    BankAccount
+    BankAccountRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
-let bankAccount: BankAccount; //
+let bankAccountRequest: BankAccountRequest; //
 
 const { status, data } = await apiInstance.createAccount(
-    bankAccount
+    bankAccountRequest
 );
 ```
 
@@ -633,7 +799,7 @@ const { status, data } = await apiInstance.createAccount(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bankAccount** | **BankAccount**|  | |
+| **bankAccountRequest** | **BankAccountRequest**|  | |
 
 
 ### Return type
@@ -642,7 +808,7 @@ const { status, data } = await apiInstance.createAccount(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -654,11 +820,12 @@ const { status, data } = await apiInstance.createAccount(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createBankTransaction**
-> BankTransaction createBankTransaction(bankTransaction)
+> BankTransaction createBankTransaction(bankTransactionRequest)
 
 Create a new bank transaction
 
@@ -668,16 +835,16 @@ Create a new bank transaction
 import {
     CashManagementApi,
     Configuration,
-    BankTransaction
+    BankTransactionRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
-let bankTransaction: BankTransaction; //
+let bankTransactionRequest: BankTransactionRequest; //
 
 const { status, data } = await apiInstance.createBankTransaction(
-    bankTransaction
+    bankTransactionRequest
 );
 ```
 
@@ -685,7 +852,7 @@ const { status, data } = await apiInstance.createBankTransaction(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bankTransaction** | **BankTransaction**|  | |
+| **bankTransactionRequest** | **BankTransactionRequest**|  | |
 
 
 ### Return type
@@ -694,7 +861,7 @@ const { status, data } = await apiInstance.createBankTransaction(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -706,6 +873,7 @@ const { status, data } = await apiInstance.createBankTransaction(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -726,11 +894,12 @@ const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
 let chartOfAccountsAccount: number; //Filter bank accounts by their linked chart of accounts account ID (optional) (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listAccounts(
     chartOfAccountsAccount,
@@ -738,7 +907,8 @@ const { status, data } = await apiInstance.listAccounts(
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -747,11 +917,12 @@ const { status, data } = await apiInstance.listAccounts(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **chartOfAccountsAccount** | [**number**] | Filter bank accounts by their linked chart of accounts account ID | (optional) defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -760,7 +931,7 @@ const { status, data } = await apiInstance.listAccounts(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -791,16 +962,28 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CashManagementApi(configuration);
 
+let excludeBank: Array<number>; //Hide bank transactions on these bank accounts. (optional) (default to undefined)
 let excludeDrafts: boolean; //If true, hide bank transactions that have a pending cash-application DraftQueue attached (match drafts or categorize drafts). Default false. (optional) (default to undefined)
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let excludeQ: Array<string>; //Hide bank transactions whose description or merchant name contains this text. (optional) (default to undefined)
+let excludeQDirection: 'incoming' | 'outgoing'; //Limit exclude_q to withdrawals (outgoing) or deposits (incoming). Omit for both. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let proposalKind: string; //Comma-separated cash-application suggestion kinds: label, rule, transfer, bill, invoice. Keeps bank transactions with a pending suggestion of one of these kinds. Unknown values are ignored. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
+let usageStatus: string; //Comma-separated usage statuses to keep: open, partially_used, fully_used. A row with a linked journal and no recorded usage counts as fully_used. Unknown values are ignored. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listBankTransactions(
+    excludeBank,
     excludeDrafts,
+    excludeQ,
+    excludeQDirection,
     includeDeleted,
     limit,
-    offset
+    offset,
+    proposalKind,
+    skipCount,
+    usageStatus
 );
 ```
 
@@ -808,10 +991,16 @@ const { status, data } = await apiInstance.listBankTransactions(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **excludeBank** | **Array&lt;number&gt;** | Hide bank transactions on these bank accounts. | (optional) defaults to undefined|
 | **excludeDrafts** | [**boolean**] | If true, hide bank transactions that have a pending cash-application DraftQueue attached (match drafts or categorize drafts). Default false. | (optional) defaults to undefined|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **excludeQ** | **Array&lt;string&gt;** | Hide bank transactions whose description or merchant name contains this text. | (optional) defaults to undefined|
+| **excludeQDirection** | [**&#39;incoming&#39; | &#39;outgoing&#39;**]**Array<&#39;incoming&#39; &#124; &#39;outgoing&#39;>** | Limit exclude_q to withdrawals (outgoing) or deposits (incoming). Omit for both. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **proposalKind** | [**string**] | Comma-separated cash-application suggestion kinds: label, rule, transfer, bill, invoice. Keeps bank transactions with a pending suggestion of one of these kinds. Unknown values are ignored. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
+| **usageStatus** | [**string**] | Comma-separated usage statuses to keep: open, partially_used, fully_used. A row with a linked journal and no recorded usage counts as fully_used. Unknown values are ignored. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -820,7 +1009,7 @@ const { status, data } = await apiInstance.listBankTransactions(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 

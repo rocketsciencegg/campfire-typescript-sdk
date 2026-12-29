@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **displayName** | **string** |  | [optional] [default to undefined]
 **productUuid** | **string** |  | [optional] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | [**Array&lt;TransactionTag&gt;**](TransactionTag.md) |  | [readonly] [default to undefined]
 
 ## Example
