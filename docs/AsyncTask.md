@@ -6,10 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **name** | **string** |  | [readonly] [default to undefined]
 **createdBy** | **number** |  | [readonly] [default to undefined]
-**createdByName** | **string** |  | [readonly] [default to undefined]
+**createdByName** | **string** |  | [optional] [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **status** | [**AsyncTaskStatusEnum**](AsyncTaskStatusEnum.md) |  | [readonly] [default to undefined]
 **errorMessage** | **string** |  | [readonly] [default to undefined]
@@ -34,7 +33,6 @@ import { AsyncTask } from 'campfire-typescript-sdk';
 
 const instance: AsyncTask = {
     id,
-    customer,
     name,
     createdBy,
     createdByName,

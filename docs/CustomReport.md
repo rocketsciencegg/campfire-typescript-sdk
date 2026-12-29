@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**createdByName** | **string** |  | [readonly] [default to undefined]
-**updatedByName** | **string** |  | [readonly] [default to undefined]
+**createdByName** | **string** |  | [optional] [readonly] [default to undefined]
+**updatedByName** | **string** |  | [optional] [readonly] [default to undefined]
 **isFavorite** | **boolean** |  | [readonly] [default to undefined]
 **dataSubtype** | [**DataSubtypeEnum**](DataSubtypeEnum.md) |  | [optional] [default to undefined]
 **searchVector** | **string** |  | [readonly] [default to undefined]
@@ -26,7 +26,6 @@ Name | Type | Description | Notes
 **customFormulaRows** | **any** |  | [optional] [default to undefined]
 **customGroups** | **any** |  | [optional] [default to undefined]
 **showEmptyLines** | **boolean** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **createdBy** | **number** |  | [readonly] [default to undefined]
 **updatedBy** | **number** |  | [readonly] [default to undefined]
 
@@ -57,7 +56,6 @@ const instance: CustomReport = {
     customFormulaRows,
     customGroups,
     showEmptyLines,
-    customer,
     createdBy,
     updatedBy,
 };

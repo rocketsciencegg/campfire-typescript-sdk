@@ -37,6 +37,14 @@ Name | Type | Description | Notes
 **tags** | [**Array&lt;GeneralLedgerTag&gt;**](GeneralLedgerTag.md) |  | [readonly] [default to undefined]
 **opposingAccountName** | **string** |  | [default to undefined]
 **opposingAccountNumber** | **string** |  | [default to undefined]
+**createdByName** | **string** |  | [readonly] [default to undefined]
+**journalCreatedAt** | **string** |  | [readonly] [default to undefined]
+**journalSourceLabel** | **string** |  | [readonly] [default to undefined]
+**journalMemo** | **string** |  | [readonly] [default to undefined]
+**lastModifiedByName** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**journalLastModifiedByName** | **string** |  | [readonly] [default to undefined]
+**journalLastModifiedAt** | **string** |  | [readonly] [default to undefined]
 **rowType** | **string** | &#x60;transaction&#x60;, or &#x60;translation_adjustment&#x60; on the translated basis | [optional] [default to undefined]
 **translationUnresolved** | **boolean** |  | [optional] [default to undefined]
 
@@ -78,6 +86,14 @@ const instance: GeneralLedgerTransaction = {
     tags,
     opposingAccountName,
     opposingAccountNumber,
+    createdByName,
+    journalCreatedAt,
+    journalSourceLabel,
+    journalMemo,
+    lastModifiedByName,
+    lastModifiedAt,
+    journalLastModifiedByName,
+    journalLastModifiedAt,
     rowType,
     translationUnresolved,
 };

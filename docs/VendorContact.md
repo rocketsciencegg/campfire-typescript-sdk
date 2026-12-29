@@ -14,9 +14,9 @@ Name | Type | Description | Notes
 **mobileNumber** | **string** |  | [optional] [default to undefined]
 **title** | **number** |  | [optional] [default to undefined]
 **titleName** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 
 ## Example
 

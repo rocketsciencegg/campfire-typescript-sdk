@@ -6,10 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**matchedObject** | **string** |  | [readonly] [default to undefined]
+**matchedObject** | **{ [key: string]: any; }** |  | [readonly] [default to undefined]
 **appLabel** | **string** |  | [readonly] [default to undefined]
 **model** | **string** |  | [readonly] [default to undefined]
-**drafts** | **string** |  | [readonly] [default to undefined]
+**drafts** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
 **objectId** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **reviewedAt** | **string** |  | [optional] [default to undefined]
@@ -23,7 +23,6 @@ Name | Type | Description | Notes
 **thresholdAtApply** | **number** | The agent\&#39;s auto-approve confidence threshold at the moment this match auto-applied. | [optional] [default to undefined]
 **agentRunId** | **string** | AgentRun that produced this match. Plain UUID, not a FK: the audit record must outlive the run. Enables group-by-run views and bulk undo. | [optional] [default to undefined]
 **revertedAt** | **string** |  | [optional] [default to undefined]
-**customer** | **number** |  | [default to undefined]
 **transaction** | **number** |  | [default to undefined]
 **bankTransaction** | **number** |  | [readonly] [default to undefined]
 **contentType** | **number** |  | [default to undefined]
@@ -54,7 +53,6 @@ const instance: TransactionMatch = {
     thresholdAtApply,
     agentRunId,
     revertedAt,
-    customer,
     transaction,
     bankTransaction,
     contentType,

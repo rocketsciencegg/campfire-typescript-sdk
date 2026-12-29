@@ -6,20 +6,20 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **invoiceAccountName** | **string** |  | [readonly] [default to undefined]
 **revenueAccountName** | **string** |  | [readonly] [default to undefined]
 **arAccountName** | **string** |  | [readonly] [default to undefined]
 **badDebtAccountName** | **string** |  | [readonly] [default to undefined]
 **invoiceUnbilledAccountName** | **string** |  | [readonly] [default to undefined]
-**taxAccountName** | **string** |  | [readonly] [default to undefined]
+**taxAccountName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **productUuid** | **string** |  | [readonly] [default to undefined]
 **displayName** | **string** |  | [readonly] [default to undefined]
-**usageGroupCount** | **number** |  | [readonly] [default to 0]
+**usageGroupCount** | **number** |  | [optional] [readonly] [default to 0]
 **usageGroups** | [**Array&lt;ProductUsageGroupSummary&gt;**](ProductUsageGroupSummary.md) |  | [readonly] [default to undefined]
 **productId** | **string** |  | [optional] [default to undefined]
 **productName** | **string** |  | [optional] [default to undefined]
@@ -46,7 +46,6 @@ Name | Type | Description | Notes
 **sphereItemId** | **string** |  | [optional] [default to undefined]
 **netsuiteItemId** | **string** |  | [optional] [default to undefined]
 **applyDeptTagToInvoiceJournals** | **boolean** | Apply Department and Tag categorization to all lines on Invoice Journals | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
 **invoiceAccount** | **number** |  | [optional] [default to undefined]
 **revenueAccount** | **number** |  | [optional] [default to undefined]
@@ -101,7 +100,6 @@ const instance: Product = {
     sphereItemId,
     netsuiteItemId,
     applyDeptTagToInvoiceJournals,
-    customer,
     department,
     invoiceAccount,
     revenueAccount,

@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **contractTerminated** | **boolean** | Whether the contract was terminated directly (True) or drafted (False). | [default to undefined]
 **contractDraftId** | **number** | Draft queue ID if contract termination was drafted instead of executed. | [optional] [default to undefined]
+**creditMemos** | [**Array&lt;TerminationCreditMemoResult&gt;**](TerminationCreditMemoResult.md) |  | [optional] [default to undefined]
+**currentInvoices** | [**Array&lt;LaterInvoiceResult&gt;**](LaterInvoiceResult.md) |  | [optional] [default to undefined]
+**laterInvoices** | [**Array&lt;LaterInvoiceResult&gt;**](LaterInvoiceResult.md) |  | [optional] [default to undefined]
 **voidedInvoiceIds** | **Array&lt;number&gt;** | List of invoice IDs that were voided directly. | [optional] [default to undefined]
 **draftedInvoiceIds** | **Array&lt;number&gt;** | List of invoice IDs that were drafted for voiding (user lacks void permission). | [optional] [default to undefined]
 **creditMemoId** | **number** | ID of the credit memo created for deferred revenue when remaining revenue was reversed. | [optional] [default to undefined]
@@ -23,6 +26,9 @@ import { TerminateContractResponse } from 'campfire-typescript-sdk';
 const instance: TerminateContractResponse = {
     contractTerminated,
     contractDraftId,
+    creditMemos,
+    currentInvoices,
+    laterInvoices,
     voidedInvoiceIds,
     draftedInvoiceIds,
     creditMemoId,

@@ -13,7 +13,6 @@ Name | Type | Description | Notes
 **active** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **app** | **string** |  | [readonly] [default to undefined]
 
 ## Example
@@ -30,7 +29,6 @@ const instance: Webhook = {
     active,
     createdAt,
     lastModifiedAt,
-    customer,
     app,
 };
 ```

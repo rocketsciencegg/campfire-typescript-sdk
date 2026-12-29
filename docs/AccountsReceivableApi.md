@@ -43,6 +43,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**createProduct**](#createproduct) | **POST** /rr/api/v1/product | Create Contract Product|
 |[**getClientInvoiceStatementPdf**](#getclientinvoicestatementpdf) | **GET** /coa/api/v1/invoice/statement/client/{client_id}/pdf | Get Client Invoice Statement PDF|
 |[**getCreditMemoPdf**](#getcreditmemopdf) | **GET** /coa/api/v1/credit-memo/{id}/pdf | Get Credit Memo PDF|
+|[**getInvoicePdf**](#getinvoicepdf) | **GET** /coa/api/v1/invoice/{id}/pdf | Get Invoice PDF|
 |[**listProducts**](#listproducts) | **GET** /rr/api/v1/product | List Contract Products|
 |[**rrApiV1ProductBulkSearchCreate**](#rrapiv1productbulksearchcreate) | **POST** /rr/api/v1/product/bulk-search | Bulk Search Products|
 |[**rrApiV1ProductDeleteCreate**](#rrapiv1productdeletecreate) | **POST** /rr/api/v1/product/{id}/delete | Delete Product|
@@ -53,7 +54,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**sendCreditMemo**](#sendcreditmemo) | **PUT** /coa/api/v1/credit-memo/{id}/send | Send Credit Memo|
 
 # **bulkCreateInvoices**
-> Array<AccountingInvoice> bulkCreateInvoices(bulkCreateInvoices)
+> Array<AccountingInvoice> bulkCreateInvoices(bulkCreateInvoicesRequest)
 
      Create multiple invoices atomically in a single transaction.      All invoices are created within a single database transaction. If any invoice creation fails,     all invoices are rolled back and no invoices are created.      This endpoint validates all invoices before creating any of them, ensuring data integrity.     
 
@@ -63,16 +64,16 @@ All URIs are relative to *https://api.meetcampfire.com*
 import {
     AccountsReceivableApi,
     Configuration,
-    BulkCreateInvoices
+    BulkCreateInvoicesRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let bulkCreateInvoices: BulkCreateInvoices; //
+let bulkCreateInvoicesRequest: BulkCreateInvoicesRequest; //
 
 const { status, data } = await apiInstance.bulkCreateInvoices(
-    bulkCreateInvoices
+    bulkCreateInvoicesRequest
 );
 ```
 
@@ -80,7 +81,7 @@ const { status, data } = await apiInstance.bulkCreateInvoices(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkCreateInvoices** | **BulkCreateInvoices**|  | |
+| **bulkCreateInvoicesRequest** | **BulkCreateInvoicesRequest**|  | |
 
 
 ### Return type
@@ -89,7 +90,7 @@ const { status, data } = await apiInstance.bulkCreateInvoices(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -106,7 +107,7 @@ const { status, data } = await apiInstance.bulkCreateInvoices(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoBulkSearchCreate**
-> { [key: string]: any; } coaApiV1CreditMemoBulkSearchCreate(bulkCreditMemoSearch)
+> { [key: string]: any; } coaApiV1CreditMemoBulkSearchCreate(bulkCreditMemoSearchRequest)
 
 Search for thousands of credit memos by exact credit memo number match in a single request. Optimized for performance.
 
@@ -116,16 +117,16 @@ Search for thousands of credit memos by exact credit memo number match in a sing
 import {
     AccountsReceivableApi,
     Configuration,
-    BulkCreditMemoSearch
+    BulkCreditMemoSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let bulkCreditMemoSearch: BulkCreditMemoSearch; //
+let bulkCreditMemoSearchRequest: BulkCreditMemoSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoBulkSearchCreate(
-    bulkCreditMemoSearch
+    bulkCreditMemoSearchRequest
 );
 ```
 
@@ -133,7 +134,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkCreditMemoSearch** | **BulkCreditMemoSearch**|  | |
+| **bulkCreditMemoSearchRequest** | **BulkCreditMemoSearchRequest**|  | |
 
 
 ### Return type
@@ -142,7 +143,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -158,7 +159,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoBulkSearchCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoCreate**
-> AccountingCreditMemo coaApiV1CreditMemoCreate(accountingCreditMemo)
+> AccountingCreditMemo coaApiV1CreditMemoCreate(accountingCreditMemoRequest)
 
          Creates a new accounting credit memo with line items and automatic journal entry generation.          This endpoint allows for comprehensive credit memo creation with:         - Multiple line items with different products, accounts, amounts, and departmental allocations         - Automatic journal entry creation following double-entry bookkeeping principles         - Multi-currency support with exchange rate handling         - Client and entity relationship management         - Contract associations for revenue recognition tracking         - Product-based line item categorization with tax handling         - Tag-based transaction categorization and reporting         
 
@@ -168,16 +169,16 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoBulkSearchCreate(
 import {
     AccountsReceivableApi,
     Configuration,
-    AccountingCreditMemo
+    AccountingCreditMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let accountingCreditMemo: AccountingCreditMemo; //
+let accountingCreditMemoRequest: AccountingCreditMemoRequest; //
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoCreate(
-    accountingCreditMemo
+    accountingCreditMemoRequest
 );
 ```
 
@@ -185,7 +186,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingCreditMemo** | **AccountingCreditMemo**|  | |
+| **accountingCreditMemoRequest** | **AccountingCreditMemoRequest**|  | |
 
 
 ### Return type
@@ -194,7 +195,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -206,6 +207,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -220,18 +222,18 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoCreate(
 import {
     AccountsReceivableApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -239,7 +241,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -249,7 +251,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -266,7 +268,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoDestroy**
-> coaApiV1CreditMemoDestroy()
+> DraftQueue coaApiV1CreditMemoDestroy()
 
 Deprecated: use `POST /coa/api/v1/credit-memo/{id}/delete`, which also takes an optional reason for the audit log.           Permanently deletes an accounting credit memo and all associated data from the system.          This endpoint performs a complete removal of the credit memo including:         - Complete credit memo record deletion with all line items         - Automatic journal entry removal and accounting transaction cleanup          **Accounting Impact:**         - Associated journal entries are automatically deleted to maintain accounting integrity         - Exchange rate records and multi-currency data are cleaned up          **Restrictions:**         - Credit memos that have been applied to invoices cannot be deleted         - Credit memos in closed accounting periods may have deletion restrictions         - Consider the impact on historical financial reporting         
 
@@ -297,22 +299,23 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -334,12 +337,15 @@ const apiInstance = new AccountsReceivableApi(configuration);
 
 let client: Array<number>; //Filter by client IDs (can specify multiple) (optional) (default to undefined)
 let contract: Array<number>; //Filter by contract IDs (can specify multiple) (optional) (default to undefined)
+let contractLinked: boolean; //true: only credit memos linked to a Revenue 2.0 contract. Ignored without Revenue 2.0. (optional) (default to undefined)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
 let endDate: string; //Filter credit memos created on or before this date (YYYY-MM-DD format) (optional) (default to undefined)
 let entity: Array<number>; //Filter by entity IDs (can specify multiple) (optional) (default to undefined)
 let limit: number; //Number of results to return per page (optional) (default to undefined)
 let offset: number; //Number of results to skip for pagination (optional) (default to undefined)
 let q: string; //Search credit memo numbers, messages, and client names (optional) (default to undefined)
 let revenueLinkableFor: number; //Revenue contract ID. Only credit memos that can be linked to that contract. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: '-amount_used' | '-client_name' | '-credit_memo_date' | '-credit_memo_number' | '-total_amount' | 'amount_used' | 'client_name' | 'credit_memo_date' | 'credit_memo_number' | 'total_amount'; //Sort results by field (prefix with - for descending) (optional) (default to undefined)
 let startDate: string; //Filter credit memos created on or after this date (YYYY-MM-DD format) (optional) (default to undefined)
 let status: 'open' | 'partially_used' | 'used' | 'voided'; //Filter by application status (optional) (default to undefined)
@@ -347,12 +353,15 @@ let status: 'open' | 'partially_used' | 'used' | 'voided'; //Filter by applicati
 const { status, data } = await apiInstance.coaApiV1CreditMemoList(
     client,
     contract,
+    contractLinked,
+    cursor,
     endDate,
     entity,
     limit,
     offset,
     q,
     revenueLinkableFor,
+    skipCount,
     sort,
     startDate,
     status
@@ -365,12 +374,15 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoList(
 |------------- | ------------- | ------------- | -------------|
 | **client** | **Array&lt;number&gt;** | Filter by client IDs (can specify multiple) | (optional) defaults to undefined|
 | **contract** | **Array&lt;number&gt;** | Filter by contract IDs (can specify multiple) | (optional) defaults to undefined|
+| **contractLinked** | [**boolean**] | true: only credit memos linked to a Revenue 2.0 contract. Ignored without Revenue 2.0. | (optional) defaults to undefined|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Filter credit memos created on or before this date (YYYY-MM-DD format) | (optional) defaults to undefined|
 | **entity** | **Array&lt;number&gt;** | Filter by entity IDs (can specify multiple) | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page | (optional) defaults to undefined|
 | **offset** | [**number**] | Number of results to skip for pagination | (optional) defaults to undefined|
 | **q** | [**string**] | Search credit memo numbers, messages, and client names | (optional) defaults to undefined|
 | **revenueLinkableFor** | [**number**] | Revenue contract ID. Only credit memos that can be linked to that contract. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**&#39;-amount_used&#39; | &#39;-client_name&#39; | &#39;-credit_memo_date&#39; | &#39;-credit_memo_number&#39; | &#39;-total_amount&#39; | &#39;amount_used&#39; | &#39;client_name&#39; | &#39;credit_memo_date&#39; | &#39;credit_memo_number&#39; | &#39;total_amount&#39;**]**Array<&#39;-amount_used&#39; &#124; &#39;-client_name&#39; &#124; &#39;-credit_memo_date&#39; &#124; &#39;-credit_memo_number&#39; &#124; &#39;-total_amount&#39; &#124; &#39;amount_used&#39; &#124; &#39;client_name&#39; &#124; &#39;credit_memo_date&#39; &#124; &#39;credit_memo_number&#39; &#124; &#39;total_amount&#39;>** | Sort results by field (prefix with - for descending) | (optional) defaults to undefined|
 | **startDate** | [**string**] | Filter credit memos created on or after this date (YYYY-MM-DD format) | (optional) defaults to undefined|
 | **status** | [**&#39;open&#39; | &#39;partially_used&#39; | &#39;used&#39; | &#39;voided&#39;**]**Array<&#39;open&#39; &#124; &#39;partially_used&#39; &#124; &#39;used&#39; &#124; &#39;voided&#39;>** | Filter by application status | (optional) defaults to undefined|
@@ -382,7 +394,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -398,7 +410,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoMarkUsedCreate**
-> object coaApiV1CreditMemoMarkUsedCreate(markCreditMemoUsed)
+> object coaApiV1CreditMemoMarkUsedCreate(markCreditMemoUsedRequest)
 
 Mark a credit memo as used by linking to an existing transaction.          The transaction\'s debit amount will be recategorized to A/R to clear the credit memo.         The credit memo\'s status will be updated to \"used\" or \"partially_used\" based on         the amount applied vs the total amount.
 
@@ -408,18 +420,18 @@ Mark a credit memo as used by linking to an existing transaction.          The t
 import {
     AccountsReceivableApi,
     Configuration,
-    MarkCreditMemoUsed
+    MarkCreditMemoUsedRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let creditMemoId: number; //ID of the credit memo to mark as used (default to undefined)
-let markCreditMemoUsed: MarkCreditMemoUsed; //
+let markCreditMemoUsedRequest: MarkCreditMemoUsedRequest; //
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoMarkUsedCreate(
     creditMemoId,
-    markCreditMemoUsed
+    markCreditMemoUsedRequest
 );
 ```
 
@@ -427,7 +439,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoMarkUsedCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **markCreditMemoUsed** | **MarkCreditMemoUsed**|  | |
+| **markCreditMemoUsedRequest** | **MarkCreditMemoUsedRequest**|  | |
 | **creditMemoId** | [**number**] | ID of the credit memo to mark as used | defaults to undefined|
 
 
@@ -437,7 +449,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoMarkUsedCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -449,11 +461,12 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoMarkUsedCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Credit memo marked as used successfully |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoNextCreditMemoNumberRetrieve**
-> coaApiV1CreditMemoNextCreditMemoNumberRetrieve()
+> NextCreditMemoNumberResponse coaApiV1CreditMemoNextCreditMemoNumberRetrieve()
 
 
 ### Example
@@ -476,29 +489,29 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**NextCreditMemoNumberResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoPartialUpdate**
 > AccountingCreditMemo coaApiV1CreditMemoPartialUpdate()
 
-         Performs a partial update of an existing accounting credit memo using PATCH semantics.          This endpoint allows selective modification of credit memo fields without requiring         a complete credit memo replacement. You can update specific aspects of the credit memo while         leaving other fields unchanged.          **Updatable Fields:**         - Credit memo metadata (dates, messages, descriptions, client, entity, currency)         - Line items (amounts, accounts, descriptions, departments, products)         - Reference numbers and contract associations         - Exchange rates and currency information         - Custom fields and additional metadata         - Application status and tracking information         
+         Performs a partial update of an existing accounting credit memo using PATCH semantics.          This endpoint allows selective modification of credit memo fields without requiring         a complete credit memo replacement. You can update specific aspects of the credit memo while         leaving other fields unchanged.          **Updatable Fields:**         - Credit memo metadata (dates, messages, descriptions, client, entity, currency)         - Line items (amounts, accounts, descriptions, departments, products)         - Reference numbers and contract associations         - Exchange rates and currency information         - Custom fields and additional metadata         
 
 ### Example
 
@@ -506,18 +519,18 @@ void (empty response body)
 import {
     AccountsReceivableApi,
     Configuration,
-    PatchedAccountingCreditMemo
+    PatchedAccountingCreditMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedAccountingCreditMemo: PatchedAccountingCreditMemo; // (optional)
+let patchedAccountingCreditMemoRequest: PatchedAccountingCreditMemoRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoPartialUpdate(
     id,
-    patchedAccountingCreditMemo
+    patchedAccountingCreditMemoRequest
 );
 ```
 
@@ -525,7 +538,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedAccountingCreditMemo** | **PatchedAccountingCreditMemo**|  | |
+| **patchedAccountingCreditMemoRequest** | **PatchedAccountingCreditMemoRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -535,7 +548,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -547,6 +560,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -561,7 +575,7 @@ Void a credit memo \'mark used\' payment by creating a reversing journal entry. 
 import {
     AccountsReceivableApi,
     Configuration,
-    VoidPayment
+    VoidPaymentRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -569,12 +583,12 @@ const apiInstance = new AccountsReceivableApi(configuration);
 
 let creditMemoId: number; //ID of the credit memo (default to undefined)
 let paymentId: number; //ID of the payment to void (default to undefined)
-let voidPayment: VoidPayment; // (optional)
+let voidPaymentRequest: VoidPaymentRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoPaymentVoidCreate(
     creditMemoId,
     paymentId,
-    voidPayment
+    voidPaymentRequest
 );
 ```
 
@@ -582,7 +596,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPaymentVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidPayment** | **VoidPayment**|  | |
+| **voidPaymentRequest** | **VoidPaymentRequest**|  | |
 | **creditMemoId** | [**number**] | ID of the credit memo | defaults to undefined|
 | **paymentId** | [**number**] | ID of the payment to void | defaults to undefined|
 
@@ -593,7 +607,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPaymentVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -605,11 +619,12 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPaymentVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoPaymentVoidDestroy**
-> coaApiV1CreditMemoPaymentVoidDestroy()
+> DraftQueue coaApiV1CreditMemoPaymentVoidDestroy()
 
 Remove a credit memo \'mark used\' payment application.          An application to an invoice is removed from both the credit memo and the invoice, along with         its journal entry, as removing it from the invoice does. Any other application recategorizes         the transaction back to Uncategorized and deletes the payment record.
 
@@ -643,22 +658,23 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoPaymentVoidDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -698,7 +714,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoReopenCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -711,6 +727,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoReopenCreate(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**409** | Conflict |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -750,7 +767,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -766,7 +783,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoUpdate**
-> AccountingCreditMemo coaApiV1CreditMemoUpdate(accountingCreditMemo)
+> AccountingCreditMemo coaApiV1CreditMemoUpdate(accountingCreditMemoRequest)
 
          Performs a complete update of an existing accounting credit memo using PUT semantics.          This endpoint allows full replacement of credit memo data including:         - Complete credit memo metadata update (dates, amounts, client, entity, currency)         - Full line item replacement with new products, accounts, amounts, and departmental allocations         - Journal entry recalculation and update with new accounting transactions         - Exchange rate updates for multi-currency credit memos         - Contract and reference number association updates         - Custom field updates and modifications          **Important Notes:**         - This is a full replacement operation - all credit memo data will be updated         - Missing fields in the request will be set to null or default values         - Existing line items will be completely replaced with the new line items         - Journal entries will be updated to reflect all changes         
 
@@ -776,18 +793,18 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoRetrieve(
 import {
     AccountsReceivableApi,
     Configuration,
-    AccountingCreditMemo
+    AccountingCreditMemoRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let accountingCreditMemo: AccountingCreditMemo; //
+let accountingCreditMemoRequest: AccountingCreditMemoRequest; //
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoUpdate(
     id,
-    accountingCreditMemo
+    accountingCreditMemoRequest
 );
 ```
 
@@ -795,7 +812,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingCreditMemo** | **AccountingCreditMemo**|  | |
+| **accountingCreditMemoRequest** | **AccountingCreditMemoRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -805,7 +822,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -817,11 +834,12 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1CreditMemoVoidCreate**
-> AccountingCreditMemo coaApiV1CreditMemoVoidCreate(voidCreditMemoRequest)
+> AccountingCreditMemo coaApiV1CreditMemoVoidCreate(voidCreditMemoRequestRequest)
 
 Void an existing credit memo.          This creates a reversing journal entry to void the credit memo by reversing all debit and credit amounts.         The credit memo status will be updated to reflect the void.
 
@@ -831,18 +849,18 @@ Void an existing credit memo.          This creates a reversing journal entry to
 import {
     AccountsReceivableApi,
     Configuration,
-    VoidCreditMemoRequest
+    VoidCreditMemoRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let creditMemoId: number; //ID of the credit memo to void (default to undefined)
-let voidCreditMemoRequest: VoidCreditMemoRequest; //
+let voidCreditMemoRequestRequest: VoidCreditMemoRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV1CreditMemoVoidCreate(
     creditMemoId,
-    voidCreditMemoRequest
+    voidCreditMemoRequestRequest
 );
 ```
 
@@ -850,7 +868,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidCreditMemoRequest** | **VoidCreditMemoRequest**|  | |
+| **voidCreditMemoRequestRequest** | **VoidCreditMemoRequestRequest**|  | |
 | **creditMemoId** | [**number**] | ID of the credit memo to void | defaults to undefined|
 
 
@@ -860,7 +878,7 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -873,11 +891,12 @@ const { status, data } = await apiInstance.coaApiV1CreditMemoVoidCreate(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**409** | Conflict |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceBulkApplyPaymentCreate**
-> { [key: string]: any; } coaApiV1InvoiceBulkApplyPaymentCreate(bulkApplyInvoicePayment)
+> { [key: string]: any; } coaApiV1InvoiceBulkApplyPaymentCreate(bulkApplyInvoicePaymentRequest)
 
 Apply a single transaction payment to multiple selected invoices.  Supports two selection modes: - Explicit invoice IDs (``invoice_ids``) - Filter-based selection (``filters``) for \"select all matching\" behaviour  Reuses :meth:`MarkInvoicePaidView.apply_transaction_payment` so that line-level payment splitting, FX gain/loss realisation, and transaction cleanup are all respected.  A single ``DraftQueue`` is created when approval is required.
 
@@ -887,16 +906,16 @@ Apply a single transaction payment to multiple selected invoices.  Supports two 
 import {
     AccountsReceivableApi,
     Configuration,
-    BulkApplyInvoicePayment
+    BulkApplyInvoicePaymentRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let bulkApplyInvoicePayment: BulkApplyInvoicePayment; //
+let bulkApplyInvoicePaymentRequest: BulkApplyInvoicePaymentRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceBulkApplyPaymentCreate(
-    bulkApplyInvoicePayment
+    bulkApplyInvoicePaymentRequest
 );
 ```
 
@@ -904,7 +923,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceBulkApplyPaymentCreate
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkApplyInvoicePayment** | **BulkApplyInvoicePayment**|  | |
+| **bulkApplyInvoicePaymentRequest** | **BulkApplyInvoicePaymentRequest**|  | |
 
 
 ### Return type
@@ -913,7 +932,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceBulkApplyPaymentCreate
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -925,11 +944,12 @@ const { status, data } = await apiInstance.coaApiV1InvoiceBulkApplyPaymentCreate
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceBulkSearchCreate**
-> { [key: string]: any; } coaApiV1InvoiceBulkSearchCreate(bulkInvoiceSearch)
+> { [key: string]: any; } coaApiV1InvoiceBulkSearchCreate(bulkInvoiceSearchRequest)
 
 Search for thousands of invoices by exact invoice number match in a single request. Optimized for performance.
 
@@ -939,16 +959,16 @@ Search for thousands of invoices by exact invoice number match in a single reque
 import {
     AccountsReceivableApi,
     Configuration,
-    BulkInvoiceSearch
+    BulkInvoiceSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let bulkInvoiceSearch: BulkInvoiceSearch; //
+let bulkInvoiceSearchRequest: BulkInvoiceSearchRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceBulkSearchCreate(
-    bulkInvoiceSearch
+    bulkInvoiceSearchRequest
 );
 ```
 
@@ -956,7 +976,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkInvoiceSearch** | **BulkInvoiceSearch**|  | |
+| **bulkInvoiceSearchRequest** | **BulkInvoiceSearchRequest**|  | |
 
 
 ### Return type
@@ -965,7 +985,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -991,18 +1011,18 @@ Calculate the payment details for an invoice.          This endpoint calculates:
 import {
     AccountsReceivableApi,
     Configuration,
-    CalculatePaymentInput
+    CalculatePaymentInputRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let invoiceId: number; //ID of the invoice (default to undefined)
-let calculatePaymentInput: CalculatePaymentInput; // (optional)
+let calculatePaymentInputRequest: CalculatePaymentInputRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoiceCalculatePaymentCreate(
     invoiceId,
-    calculatePaymentInput
+    calculatePaymentInputRequest
 );
 ```
 
@@ -1010,7 +1030,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCalculatePaymentCreate
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **calculatePaymentInput** | **CalculatePaymentInput**|  | |
+| **calculatePaymentInputRequest** | **CalculatePaymentInputRequest**|  | |
 | **invoiceId** | [**number**] | ID of the invoice | defaults to undefined|
 
 
@@ -1020,7 +1040,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCalculatePaymentCreate
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1038,7 +1058,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCalculatePaymentCreate
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceCreate**
-> AccountingInvoice coaApiV1InvoiceCreate(accountingInvoice)
+> AccountingInvoice coaApiV1InvoiceCreate(accountingInvoiceRequest)
 
          Creates a new accounting invoice with line items and automatic journal entry generation.          This endpoint allows for comprehensive invoice creation with:         - Multiple line items with different products, rates, quantities, and tax handling         - Automatic accounts receivable journal entry creation         - Tax calculations and tax account handling         - Multi-currency support with exchange rate handling         - Product-based taxation rules         - Service date tracking for revenue recognition         - Contract and purchase order integration         - Stripe payment integration support          Key features:         - Credits revenue accounts for each line item amount         - Debits accounts receivable for the total amount         - Handles tax calculations with appropriate tax accounts         - Supports entity-specific currency conversions         - Creates proper double-entry accounting transactions         - Validates client, entity, and product relationships         - Integrates with Stripe for payment processing          Requirements:         - All referenced products, clients, and entities must exist and be active         - Client must be of type \'customer\'         - Line items must have valid amounts, quantities, and rates         - Currency must be valid for the entity         - Tax calculations must comply with configured tax rules         
 
@@ -1048,16 +1068,16 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCalculatePaymentCreate
 import {
     AccountsReceivableApi,
     Configuration,
-    AccountingInvoice
+    AccountingInvoiceRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let accountingInvoice: AccountingInvoice; //
+let accountingInvoiceRequest: AccountingInvoiceRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceCreate(
-    accountingInvoice
+    accountingInvoiceRequest
 );
 ```
 
@@ -1065,7 +1085,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingInvoice** | **AccountingInvoice**|  | |
+| **accountingInvoiceRequest** | **AccountingInvoiceRequest**|  | |
 
 
 ### Return type
@@ -1074,7 +1094,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1086,11 +1106,12 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceCsvRevenuePreviewCreate**
-> UploadRevenuePreview coaApiV1InvoiceCsvRevenuePreviewCreate(uploadRevenuePreviewRequest)
+> UploadRevenuePreview coaApiV1InvoiceCsvRevenuePreviewCreate(uploadRevenuePreviewRequestRequest)
 
 Dry run of the invoice upload\'s revenue linking, in the order given (the order the upload posts them). Nothing is saved.
 
@@ -1100,16 +1121,16 @@ Dry run of the invoice upload\'s revenue linking, in the order given (the order 
 import {
     AccountsReceivableApi,
     Configuration,
-    UploadRevenuePreviewRequest
+    UploadRevenuePreviewRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let uploadRevenuePreviewRequest: UploadRevenuePreviewRequest; //
+let uploadRevenuePreviewRequestRequest: UploadRevenuePreviewRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceCsvRevenuePreviewCreate(
-    uploadRevenuePreviewRequest
+    uploadRevenuePreviewRequestRequest
 );
 ```
 
@@ -1117,7 +1138,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCsvRevenuePreviewCreat
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **uploadRevenuePreviewRequest** | **UploadRevenuePreviewRequest**|  | |
+| **uploadRevenuePreviewRequestRequest** | **UploadRevenuePreviewRequestRequest**|  | |
 
 
 ### Return type
@@ -1126,7 +1147,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCsvRevenuePreviewCreat
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1142,7 +1163,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceCsvRevenuePreviewCreat
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceDefaultPaymentCreate**
-> GetDefaultPaymentOutput coaApiV1InvoiceDefaultPaymentCreate(getDefaultPaymentInput)
+> GetDefaultPaymentOutput coaApiV1InvoiceDefaultPaymentCreate(getDefaultPaymentInputRequest)
 
 Get the default payment amount for an invoice based on when payment is posted.          If the invoice has discount terms and the posted date is within the discount period,         the discounted amount is returned. Otherwise, the full amount is returned.         
 
@@ -1152,18 +1173,18 @@ Get the default payment amount for an invoice based on when payment is posted.  
 import {
     AccountsReceivableApi,
     Configuration,
-    GetDefaultPaymentInput
+    GetDefaultPaymentInputRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let invoiceId: number; //ID of the invoice (default to undefined)
-let getDefaultPaymentInput: GetDefaultPaymentInput; //
+let getDefaultPaymentInputRequest: GetDefaultPaymentInputRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceDefaultPaymentCreate(
     invoiceId,
-    getDefaultPaymentInput
+    getDefaultPaymentInputRequest
 );
 ```
 
@@ -1171,7 +1192,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceDefaultPaymentCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **getDefaultPaymentInput** | **GetDefaultPaymentInput**|  | |
+| **getDefaultPaymentInputRequest** | **GetDefaultPaymentInputRequest**|  | |
 | **invoiceId** | [**number**] | ID of the invoice | defaults to undefined|
 
 
@@ -1181,7 +1202,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceDefaultPaymentCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1209,18 +1230,18 @@ const { status, data } = await apiInstance.coaApiV1InvoiceDefaultPaymentCreate(
 import {
     AccountsReceivableApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoiceDeleteCreate(
     id,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -1228,7 +1249,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1238,7 +1259,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1255,7 +1276,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceDestroy**
-> coaApiV1InvoiceDestroy()
+> DraftQueue coaApiV1InvoiceDestroy()
 
 Deprecated: use `POST /coa/api/v1/invoice/{id}/delete`, which also takes an optional reason for the audit log.           Permanently deletes an accounting invoice and its associated journal entry and related data.          This endpoint performs a complete deletion of the invoice including:         - Removal of all invoice line items and associated product data         - Deletion of the corresponding accounts receivable journal entry         - Removal of payment records and journal entries          **Important Notes:**         - This operation is irreversible and permanently removes the invoice from the system         - The associated journal entry will be automatically deleted to maintain accounting integrity          **Restrictions:**         - Invoices in closed accounting periods cannot be deleted         - Consider the impact on historical financial reporting         
 
@@ -1286,22 +1307,23 @@ const { status, data } = await apiInstance.coaApiV1InvoiceDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1323,12 +1345,17 @@ const apiInstance = new AccountsReceivableApi(configuration);
 
 let client: number; //Filter by client ID. Can be specified multiple times (optional) (default to undefined)
 let contract: number; //Filter by contract ID (optional) (default to undefined)
+let contractLinked: boolean; //true: only invoices linked to a Revenue 2.0 contract. Ignored without Revenue 2.0. (optional) (default to undefined)
 let currency: string; //Filter by currency code (e.g., USD, EUR) (optional) (default to undefined)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
 let download: boolean; //If true, triggers async CSV download workflow and sends result via email (optional) (default to false)
 let endDate: string; //Filter invoices with invoice_date on or before this date (YYYY-MM-DD) (optional) (default to undefined)
 let entity: number; //Filter by entity ID. Can be specified multiple times (optional) (default to undefined)
 let expenseBillingAttachable: boolean; //Only invoices project expenses can still be billed onto: draft or open, never sent, unpaid (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let invoiceNumber: string; //Filter by exact invoice number (optional) (default to undefined)
+let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
+let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let lineTagGroupId: number; //Filter invoices with at least one line item assigned a tag from this tag group ID (optional) (default to undefined)
 let lineTagId: number; //Filter invoices with at least one line item assigned this tag ID (optional) (default to undefined)
@@ -1340,6 +1367,7 @@ let q: string; //Search query - searches shipping address, invoice number, messa
 let refNumber: string; //Filter by exact ref number (optional) (default to undefined)
 let revenueLinkableFor: number; //Revenue contract ID. Only invoices that can be linked to that contract. (optional) (default to undefined)
 let sentStatus: 'not_sent' | 'sent'; //Filter by sent status (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: string; //Sort order. Use field name for ascending, -field for descending. Special fields: client_name, amount_due. Default: -invoice_date (optional) (default to '-invoice_date')
 let startDate: string; //Filter invoices with invoice_date on or after this date (YYYY-MM-DD) (optional) (default to undefined)
 let status: '1_30' | '31_60' | '61_90' | '91_120' | 'current' | 'open' | 'over_120' | 'paid' | 'partially_paid' | 'past_due' | 'scheduled' | 'sent' | 'uncollectible' | 'unpaid' | 'voided'; //Filter by payment status (optional) (default to undefined)
@@ -1347,12 +1375,17 @@ let status: '1_30' | '31_60' | '61_90' | '91_120' | 'current' | 'open' | 'over_1
 const { status, data } = await apiInstance.coaApiV1InvoiceList(
     client,
     contract,
+    contractLinked,
     currency,
+    cursor,
     download,
     endDate,
     entity,
     expenseBillingAttachable,
+    includeDeleted,
     invoiceNumber,
+    lastModifiedAtGte,
+    lastModifiedAtLte,
     limit,
     lineTagGroupId,
     lineTagId,
@@ -1364,6 +1397,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceList(
     refNumber,
     revenueLinkableFor,
     sentStatus,
+    skipCount,
     sort,
     startDate,
     status
@@ -1376,12 +1410,17 @@ const { status, data } = await apiInstance.coaApiV1InvoiceList(
 |------------- | ------------- | ------------- | -------------|
 | **client** | [**number**] | Filter by client ID. Can be specified multiple times | (optional) defaults to undefined|
 | **contract** | [**number**] | Filter by contract ID | (optional) defaults to undefined|
+| **contractLinked** | [**boolean**] | true: only invoices linked to a Revenue 2.0 contract. Ignored without Revenue 2.0. | (optional) defaults to undefined|
 | **currency** | [**string**] | Filter by currency code (e.g., USD, EUR) | (optional) defaults to undefined|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
 | **download** | [**boolean**] | If true, triggers async CSV download workflow and sends result via email | (optional) defaults to false|
 | **endDate** | [**string**] | Filter invoices with invoice_date on or before this date (YYYY-MM-DD) | (optional) defaults to undefined|
 | **entity** | [**number**] | Filter by entity ID. Can be specified multiple times | (optional) defaults to undefined|
 | **expenseBillingAttachable** | [**boolean**] | Only invoices project expenses can still be billed onto: draft or open, never sent, unpaid | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **invoiceNumber** | [**string**] | Filter by exact invoice number | (optional) defaults to undefined|
+| **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
+| **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **lineTagGroupId** | [**number**] | Filter invoices with at least one line item assigned a tag from this tag group ID | (optional) defaults to undefined|
 | **lineTagId** | [**number**] | Filter invoices with at least one line item assigned this tag ID | (optional) defaults to undefined|
@@ -1393,6 +1432,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceList(
 | **refNumber** | [**string**] | Filter by exact ref number | (optional) defaults to undefined|
 | **revenueLinkableFor** | [**number**] | Revenue contract ID. Only invoices that can be linked to that contract. | (optional) defaults to undefined|
 | **sentStatus** | [**&#39;not_sent&#39; | &#39;sent&#39;**]**Array<&#39;not_sent&#39; &#124; &#39;sent&#39;>** | Filter by sent status | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**string**] | Sort order. Use field name for ascending, -field for descending. Special fields: client_name, amount_due. Default: -invoice_date | (optional) defaults to '-invoice_date'|
 | **startDate** | [**string**] | Filter invoices with invoice_date on or after this date (YYYY-MM-DD) | (optional) defaults to undefined|
 | **status** | [**&#39;1_30&#39; | &#39;31_60&#39; | &#39;61_90&#39; | &#39;91_120&#39; | &#39;current&#39; | &#39;open&#39; | &#39;over_120&#39; | &#39;paid&#39; | &#39;partially_paid&#39; | &#39;past_due&#39; | &#39;scheduled&#39; | &#39;sent&#39; | &#39;uncollectible&#39; | &#39;unpaid&#39; | &#39;voided&#39;**]**Array<&#39;1_30&#39; &#124; &#39;31_60&#39; &#124; &#39;61_90&#39; &#124; &#39;91_120&#39; &#124; &#39;current&#39; &#124; &#39;open&#39; &#124; &#39;over_120&#39; &#124; &#39;paid&#39; &#124; &#39;partially_paid&#39; &#124; &#39;past_due&#39; &#124; &#39;scheduled&#39; &#124; &#39;sent&#39; &#124; &#39;uncollectible&#39; &#124; &#39;unpaid&#39; &#124; &#39;voided&#39;>** | Filter by payment status | (optional) defaults to undefined|
@@ -1404,7 +1444,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1430,18 +1470,18 @@ const { status, data } = await apiInstance.coaApiV1InvoiceList(
 import {
     AccountsReceivableApi,
     Configuration,
-    PatchedAccountingInvoice
+    PatchedAccountingInvoiceRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedAccountingInvoice: PatchedAccountingInvoice; // (optional)
+let patchedAccountingInvoiceRequest: PatchedAccountingInvoiceRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoicePartialUpdate(
     id,
-    patchedAccountingInvoice
+    patchedAccountingInvoiceRequest
 );
 ```
 
@@ -1449,7 +1489,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedAccountingInvoice** | **PatchedAccountingInvoice**|  | |
+| **patchedAccountingInvoiceRequest** | **PatchedAccountingInvoiceRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1459,7 +1499,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1471,6 +1511,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1485,18 +1526,18 @@ Mark an invoice as paid, allowing partial payments.          This endpoint suppo
 import {
     AccountsReceivableApi,
     Configuration,
-    MarkPaid
+    MarkPaidRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let invoiceId: number; //ID of the invoice to mark as paid (default to undefined)
-let markPaid: MarkPaid; // (optional)
+let markPaidRequest: MarkPaidRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoicePayCreate(
     invoiceId,
-    markPaid
+    markPaidRequest
 );
 ```
 
@@ -1504,7 +1545,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePayCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **markPaid** | **MarkPaid**|  | |
+| **markPaidRequest** | **MarkPaidRequest**|  | |
 | **invoiceId** | [**number**] | ID of the invoice to mark as paid | defaults to undefined|
 
 
@@ -1514,7 +1555,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePayCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1526,6 +1567,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePayCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1540,7 +1582,7 @@ Void an existing invoice payment.          This creates a reversing journal entr
 import {
     AccountsReceivableApi,
     Configuration,
-    VoidPayment
+    VoidPaymentRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -1548,12 +1590,12 @@ const apiInstance = new AccountsReceivableApi(configuration);
 
 let invoiceId: number; //ID of the invoice (default to undefined)
 let paymentId: number; //ID of the payment to void (default to undefined)
-let voidPayment: VoidPayment; // (optional)
+let voidPaymentRequest: VoidPaymentRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoicePaymentVoidCreate(
     invoiceId,
     paymentId,
-    voidPayment
+    voidPaymentRequest
 );
 ```
 
@@ -1561,7 +1603,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePaymentVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidPayment** | **VoidPayment**|  | |
+| **voidPaymentRequest** | **VoidPaymentRequest**|  | |
 | **invoiceId** | [**number**] | ID of the invoice | defaults to undefined|
 | **paymentId** | [**number**] | ID of the payment to void | defaults to undefined|
 
@@ -1572,7 +1614,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePaymentVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1584,11 +1626,12 @@ const { status, data } = await apiInstance.coaApiV1InvoicePaymentVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoicePaymentVoidDestroy**
-> coaApiV1InvoicePaymentVoidDestroy()
+> DraftQueue coaApiV1InvoicePaymentVoidDestroy()
 
 Delete an invoice payment.          This removes the payment record and updates the transaction to uncategorized.         For Stripe payments, this will also process a refund through Stripe.
 
@@ -1622,22 +1665,23 @@ const { status, data } = await apiInstance.coaApiV1InvoicePaymentVoidDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1701,7 +1745,7 @@ const { status, data } = await apiInstance.coaApiV1InvoicePaymentsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1752,7 +1796,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceReopenCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1764,6 +1808,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceReopenCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1857,7 +1902,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceReportDataRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1959,7 +2004,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceReportPreviewRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2010,7 +2055,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2054,7 +2099,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2070,7 +2115,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV1InvoiceUpdate**
-> AccountingInvoice coaApiV1InvoiceUpdate(accountingInvoice)
+> AccountingInvoice coaApiV1InvoiceUpdate(accountingInvoiceRequest)
 
          Performs a complete update of an existing accounting invoice using PUT semantics.          This endpoint allows full replacement of invoice data including:         - Complete invoice metadata update (dates, amounts, terms, client, entity)         - Full line item replacement with new products, quantities, rates, and tax calculations         - Journal entry recalculation and update with new accounting transactions         - Exchange rate updates for multi-currency invoices          **Important Notes:**         - This is a full replacement operation - all invoice data will be updated         - Missing fields in the request will be set to null or default values         - Existing line items will be completely replaced with the new line items         - Journal entries will be updated to reflect all changes         
 
@@ -2080,18 +2125,18 @@ This endpoint does not have any parameters.
 import {
     AccountsReceivableApi,
     Configuration,
-    AccountingInvoice
+    AccountingInvoiceRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let accountingInvoice: AccountingInvoice; //
+let accountingInvoiceRequest: AccountingInvoiceRequest; //
 
 const { status, data } = await apiInstance.coaApiV1InvoiceUpdate(
     id,
-    accountingInvoice
+    accountingInvoiceRequest
 );
 ```
 
@@ -2099,7 +2144,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **accountingInvoice** | **AccountingInvoice**|  | |
+| **accountingInvoiceRequest** | **AccountingInvoiceRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2109,7 +2154,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2121,6 +2166,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2135,18 +2181,18 @@ Void an existing invoice.          This creates a reversing journal entry to voi
 import {
     AccountsReceivableApi,
     Configuration,
-    VoidInvoiceRequest
+    VoidInvoiceRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let invoiceId: number; //ID of the invoice to void (default to undefined)
-let voidInvoiceRequest: VoidInvoiceRequest; // (optional)
+let voidInvoiceRequestRequest: VoidInvoiceRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiV1InvoiceVoidCreate(
     invoiceId,
-    voidInvoiceRequest
+    voidInvoiceRequestRequest
 );
 ```
 
@@ -2154,7 +2200,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceVoidCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **voidInvoiceRequest** | **VoidInvoiceRequest**|  | |
+| **voidInvoiceRequestRequest** | **VoidInvoiceRequestRequest**|  | |
 | **invoiceId** | [**number**] | ID of the invoice to void | defaults to undefined|
 
 
@@ -2164,7 +2210,7 @@ const { status, data } = await apiInstance.coaApiV1InvoiceVoidCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2176,11 +2222,12 @@ const { status, data } = await apiInstance.coaApiV1InvoiceVoidCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createProduct**
-> Product createProduct(product)
+> Product createProduct()
 
 Create a new product
 
@@ -2190,16 +2237,16 @@ Create a new product
 import {
     AccountsReceivableApi,
     Configuration,
-    Product
+    ProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let product: Product; //
+let productRequest: ProductRequest; // (optional)
 
 const { status, data } = await apiInstance.createProduct(
-    product
+    productRequest
 );
 ```
 
@@ -2207,7 +2254,7 @@ const { status, data } = await apiInstance.createProduct(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **product** | **Product**|  | |
+| **productRequest** | **ProductRequest**|  | |
 
 
 ### Return type
@@ -2216,7 +2263,7 @@ const { status, data } = await apiInstance.createProduct(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2228,11 +2275,12 @@ const { status, data } = await apiInstance.createProduct(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getClientInvoiceStatementPdf**
-> getClientInvoiceStatementPdf()
+> File getClientInvoiceStatementPdf()
 
 Generate a customer statement PDF for a specific client.  This creates a professional, customer-facing statement showing: - All outstanding invoices as of the specified date - Running balance - Total balance due - Payment advice slip
 
@@ -2263,27 +2311,27 @@ const { status, data } = await apiInstance.getClientInvoiceStatementPdf(
 
 ### Return type
 
-void (empty response body)
+**File**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/pdf
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCreditMemoPdf**
-> getCreditMemoPdf()
+> File getCreditMemoPdf()
 
 
 ### Example
@@ -2313,22 +2361,72 @@ const { status, data } = await apiInstance.getCreditMemoPdf(
 
 ### Return type
 
-void (empty response body)
+**File**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/pdf
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getInvoicePdf**
+> File getInvoicePdf()
+
+
+### Example
+
+```typescript
+import {
+    AccountsReceivableApi,
+    Configuration
+} from 'campfire-typescript-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new AccountsReceivableApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.getInvoicePdf(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/pdf
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The invoice as a PDF file. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2348,18 +2446,22 @@ import {
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let cursor: string; //Pass an empty value (`cursor=`) to start cursor paging, then follow `next` until it is null. The value is opaque. `offset` is ignored in cursor mode. Check `pagination_mode`: if the current sort can\'t be paged by cursor, the page is served by offset paging instead. (optional) (default to undefined)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listProducts(
+    cursor,
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -2367,11 +2469,13 @@ const { status, data } = await apiInstance.listProducts(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **cursor** | [**string**] | Pass an empty value (&#x60;cursor&#x3D;&#x60;) to start cursor paging, then follow &#x60;next&#x60; until it is null. The value is opaque. &#x60;offset&#x60; is ignored in cursor mode. Check &#x60;pagination_mode&#x60;: if the current sort can\&#39;t be paged by cursor, the page is served by offset paging instead. | (optional) defaults to undefined|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -2380,7 +2484,7 @@ const { status, data } = await apiInstance.listProducts(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2396,7 +2500,7 @@ const { status, data } = await apiInstance.listProducts(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductBulkSearchCreate**
-> BulkProductSearchResponse rrApiV1ProductBulkSearchCreate(bulkProductSearch)
+> BulkProductSearchResponse rrApiV1ProductBulkSearchCreate(bulkProductSearchRequest)
 
 Resolve many product cells in a single request. Each term is matched against product_id, display_name, product_uuid, id, then product_name, in that order. A term matching more than one product is returned in the ambiguous list instead of being resolved.
 
@@ -2406,16 +2510,16 @@ Resolve many product cells in a single request. Each term is matched against pro
 import {
     AccountsReceivableApi,
     Configuration,
-    BulkProductSearch
+    BulkProductSearchRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
-let bulkProductSearch: BulkProductSearch; //
+let bulkProductSearchRequest: BulkProductSearchRequest; //
 
 const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
-    bulkProductSearch
+    bulkProductSearchRequest
 );
 ```
 
@@ -2423,7 +2527,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkProductSearch** | **BulkProductSearch**|  | |
+| **bulkProductSearchRequest** | **BulkProductSearchRequest**|  | |
 
 
 ### Return type
@@ -2432,7 +2536,7 @@ const { status, data } = await apiInstance.rrApiV1ProductBulkSearchCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2458,7 +2562,7 @@ Delete the record. The body can carry a reason, which is saved to the audit log.
 import {
     AccountsReceivableApi,
     Configuration,
-    DeleteRequest
+    DeleteRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
@@ -2466,12 +2570,12 @@ const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
 let newProduct: number; //ID of the product to reassign the deleted product\'s records to before deletion (optional) (default to undefined)
-let deleteRequest: DeleteRequest; // (optional)
+let deleteRequestRequest: DeleteRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductDeleteCreate(
     id,
     newProduct,
-    deleteRequest
+    deleteRequestRequest
 );
 ```
 
@@ -2479,7 +2583,7 @@ const { status, data } = await apiInstance.rrApiV1ProductDeleteCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deleteRequest** | **DeleteRequest**|  | |
+| **deleteRequestRequest** | **DeleteRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 | **newProduct** | [**number**] | ID of the product to reassign the deleted product\&#39;s records to before deletion | (optional) defaults to undefined|
 
@@ -2490,7 +2594,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2507,7 +2611,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductDestroy**
-> rrApiV1ProductDestroy()
+> DraftQueue rrApiV1ProductDestroy()
 
 Deprecated: use `POST /rr/api/v1/product/{id}/delete`, which also takes an optional reason for the audit log.
 
@@ -2541,22 +2645,23 @@ const { status, data } = await apiInstance.rrApiV1ProductDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2570,18 +2675,18 @@ void (empty response body)
 import {
     AccountsReceivableApi,
     Configuration,
-    PatchedProduct
+    PatchedProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedProduct: PatchedProduct; // (optional)
+let patchedProductRequest: PatchedProductRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
     id,
-    patchedProduct
+    patchedProductRequest
 );
 ```
 
@@ -2589,7 +2694,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedProduct** | **PatchedProduct**|  | |
+| **patchedProductRequest** | **PatchedProductRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2599,7 +2704,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2611,6 +2716,7 @@ const { status, data } = await apiInstance.rrApiV1ProductPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2649,7 +2755,7 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2665,7 +2771,7 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rrApiV1ProductUpdate**
-> Product rrApiV1ProductUpdate(product)
+> Product rrApiV1ProductUpdate()
 
 
 ### Example
@@ -2674,18 +2780,18 @@ const { status, data } = await apiInstance.rrApiV1ProductRetrieve(
 import {
     AccountsReceivableApi,
     Configuration,
-    Product
+    ProductRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AccountsReceivableApi(configuration);
 
 let id: number; // (default to undefined)
-let product: Product; //
+let productRequest: ProductRequest; // (optional)
 
 const { status, data } = await apiInstance.rrApiV1ProductUpdate(
     id,
-    product
+    productRequest
 );
 ```
 
@@ -2693,7 +2799,7 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **product** | **Product**|  | |
+| **productRequest** | **ProductRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -2703,7 +2809,7 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -2715,11 +2821,12 @@ const { status, data } = await apiInstance.rrApiV1ProductUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sendCreditMemo**
-> sendCreditMemo()
+> CreditMemoSendResponse sendCreditMemo()
 
 Send a single credit memo via email.
 
@@ -2750,22 +2857,22 @@ const { status, data } = await apiInstance.sendCreditMemo(
 
 ### Return type
 
-void (empty response body)
+**CreditMemoSendResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

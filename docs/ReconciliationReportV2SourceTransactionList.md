@@ -6,14 +6,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**currency** | **string** |  | [readonly] [default to undefined]
+**currency** | **string** | Return currency that corresponds to the amounts in currency. | [readonly] [default to undefined]
 **postedAt** | **string** |  | [optional] [default to undefined]
-**debitAmountInCurrency** | **string** |  | [readonly] [default to undefined]
-**creditAmountInCurrency** | **string** |  | [readonly] [default to undefined]
+**debitAmountInCurrency** | **number** | Return debit amount in the reconciliation report\&#39;s currency context. | [readonly] [default to undefined]
+**creditAmountInCurrency** | **number** | Return credit amount in the reconciliation report\&#39;s currency context. | [readonly] [default to undefined]
 **bankDescription** | **string** |  | [optional] [default to undefined]
 **reconciliationTransaction** | [**Array&lt;ReconciliationReportV2SourceReconciliationTransaction&gt;**](ReconciliationReportV2SourceReconciliationTransaction.md) |  | [readonly] [default to undefined]
-**isCleared** | **string** |  | [readonly] [default to undefined]
-**isMatched** | **string** |  | [readonly] [default to undefined]
+**isCleared** | **boolean** |  | [readonly] [default to undefined]
+**isMatched** | **boolean** |  | [readonly] [default to undefined]
 **journalId** | **number** |  | [readonly] [default to undefined]
 **journalOrder** | **string** |  | [readonly] [default to undefined]
 

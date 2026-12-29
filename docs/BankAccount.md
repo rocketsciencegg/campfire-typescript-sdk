@@ -6,20 +6,21 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 **entityName** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **chartOfAccountsAccountName** | **string** |  | [readonly] [default to undefined]
-**accountType** | **string** |  | [readonly] [default to undefined]
-**accountSubtype** | **string** |  | [readonly] [default to undefined]
-**accountCashflowClassification** | **string** |  | [readonly] [default to undefined]
+**accountType** | **string** |  | [optional] [readonly] [default to undefined]
+**accountSubtype** | **string** |  | [optional] [readonly] [default to undefined]
+**accountCashflowClassification** | **string** |  | [optional] [readonly] [default to undefined]
 **typeName** | **string** |  | [readonly] [default to undefined]
 **subtypeName** | **string** |  | [readonly] [default to undefined]
 **cashflowClassificationName** | **string** |  | [readonly] [default to undefined]
-**isDisconnected** | **boolean** |  | [readonly] [default to false]
-**inCashTotal** | **boolean** |  | [readonly] [default to false]
+**isDisconnected** | **boolean** |  | [optional] [readonly] [default to false]
+**inCashTotal** | **boolean** |  | [optional] [readonly] [default to false]
 **checkFieldOffsetsMm** | **any** |  | [optional] [default to undefined]
+**hasCheckSignature** | **boolean** |  | [readonly] [default to undefined]
 **accountId** | **string** |  | [readonly] [default to undefined]
 **currency** | **string** |  | [optional] [default to undefined]
 **externalAccountId** | **string** |  | [optional] [default to undefined]
@@ -41,11 +42,18 @@ Name | Type | Description | Notes
 **checkPrintCompanyBlock** | **boolean** |  | [optional] [default to undefined]
 **checkStockPrenumbered** | **boolean** |  | [optional] [default to undefined]
 **checkPrintCurrencySymbol** | **boolean** |  | [optional] [default to undefined]
+**checkPrintNumber** | **boolean** |  | [optional] [default to undefined]
+**checkStockBlank** | **boolean** |  | [optional] [default to undefined]
+**checkBankName** | **string** |  | [optional] [default to undefined]
+**checkBankAddress** | **string** |  | [optional] [default to undefined]
+**checkFractionalRoutingNumber** | **string** |  | [optional] [default to undefined]
+**checkAccountNumberLast4** | **string** |  | [readonly] [default to undefined]
+**checkAccountNumberFingerprint** | **string** |  | [readonly] [default to undefined]
+**checkSignatureMaxAmount** | **number** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
 **tagIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **tagGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [default to undefined]
 **chartOfAccountsAccount** | **number** |  | [optional] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
@@ -72,6 +80,7 @@ const instance: BankAccount = {
     isDisconnected,
     inCashTotal,
     checkFieldOffsetsMm,
+    hasCheckSignature,
     accountId,
     currency,
     externalAccountId,
@@ -93,11 +102,18 @@ const instance: BankAccount = {
     checkPrintCompanyBlock,
     checkStockPrenumbered,
     checkPrintCurrencySymbol,
+    checkPrintNumber,
+    checkStockBlank,
+    checkBankName,
+    checkBankAddress,
+    checkFractionalRoutingNumber,
+    checkAccountNumberLast4,
+    checkAccountNumberFingerprint,
+    checkSignatureMaxAmount,
     createdAt,
     lastModifiedAt,
     tagIds,
     tagGroupIds,
-    customer,
     entity,
     chartOfAccountsAccount,
     department,

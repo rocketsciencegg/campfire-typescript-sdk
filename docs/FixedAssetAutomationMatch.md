@@ -13,10 +13,11 @@ Name | Type | Description | Notes
 **ruleThreshold** | **number** |  | [readonly] [default to undefined]
 **ruleNeedsReview** | **boolean** |  | [readonly] [default to undefined]
 **transaction** | **number** |  | [readonly] [default to undefined]
-**transactionDescription** | **string** |  | [readonly] [default to undefined]
+**transactionDescription** | **string** | Get transaction description from available fields | [readonly] [default to undefined]
 **transactionDate** | **string** |  | [readonly] [default to undefined]
 **transactionAmount** | **string** |  | [readonly] [default to undefined]
-**assetCurrency** | **string** |  | [readonly] [default to undefined]
+**assetCurrency** | **string** | The book currency the transaction amount and the proposed asset are denominated in | [readonly] [default to undefined]
+**exchangeRateError** | **string** | Why accepting this match would be refused today, or None: the purchase journal\&#39;s exchange rate check. | [readonly] [default to undefined]
 **proposedName** | **string** |  | [default to undefined]
 **proposedAssetClass** | **number** |  | [default to undefined]
 **proposedInitialValue** | **number** |  | [default to undefined]
@@ -46,6 +47,7 @@ const instance: FixedAssetAutomationMatch = {
     transactionDate,
     transactionAmount,
     assetCurrency,
+    exchangeRateError,
     proposedName,
     proposedAssetClass,
     proposedInitialValue,

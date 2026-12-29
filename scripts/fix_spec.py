@@ -15,11 +15,15 @@ cleanly to Campfire's own copy.
 Deliberately NOT changed:
 - Boolean `exclusiveMinimum` / `exclusiveMaximum`. They are valid OAS 3.0.3 (Speakeasy warns
   because it expects the 3.1 number form) and carry real bounds from Django decimal fields.
+- Authentication. Campfire's spec had no security scheme from 2026-10-15 until info.version 2.0.0, and
+  this script put one back. It now declares `apiKey` (`Authorization: Token <key>`) and, on most
+  operations, `oauthApp` (bearer). `just check-auth` fails if a later spec drops them again.
 - Optional request bodies whose schema has no required fields (PATCH, mostly). Sending no body
   there is legal, so marking it required would be a guess.
 """
 
 import json
+import re
 import sys
 
 METHODS = ('get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace')
@@ -49,38 +53,25 @@ def main(src, dst):
             for value in list(node.values()):
                 walk(value, visit)
 
+    # Campfire's server sometimes publishes a spec whose schemas changed at run time: `Product` gains
+    # `tag_group_none` and one `tag_group_<id>` for a real tag group, and `ContractMilestone` loses
+    # `tags` (1 of 12 downloads on 2026-12-29; the other 11 were identical). Fields are missing as
+    # well as added, so this cannot be cleaned up here. Refuse it and download again.
+    leaked = sorted(
+        f'{name}.{prop}'
+        for name, schema in spec['components']['schemas'].items()
+        for prop in schema.get('properties', {})
+        if re.fullmatch(r'tag_group_(none|\d+)(_name)?', prop)
+    )
+    if leaked:
+        raise SystemExit(f'this download has run-time fields in it ({", ".join(leaked)}): run `just fetch-spec` again')
+
     steps = []
 
     def step(name):
         def run(fn):
             steps.append((name, fn()))
         return run
-
-    # 0. Campfire's spec stopped declaring how to authenticate on 2026-10-15: no
-    #    `components.securitySchemes`, no `security` anywhere. The generator writes the
-    #    Authorization header only for operations that declare a scheme, so from v2.0.0 to v5.0.0
-    #    `Configuration.apiKey` was silently ignored and every call went out unauthenticated.
-    #    Restore the scheme the spec carried until then (Knox token, `Authorization: Token <key>`)
-    #    and require it globally. Every operation needs it; the old spec put it on all 318.
-    #    The count is 1 when we add the scheme and 1 when we add the global requirement.
-    auth_scheme = {
-        'type': 'apiKey',
-        'in': 'header',
-        'name': 'Authorization',
-        'description': 'Token-based authentication with required prefix "Token"',
-    }
-
-    @step('authentication scheme declared and required')
-    def _():
-        n = 0
-        schemes = spec.setdefault('components', {}).setdefault('securitySchemes', {})
-        if not schemes:
-            schemes['knoxApiToken'] = auth_scheme
-            n += 1
-        if not spec.get('security') and not any(op.get('security') for _, _, op in operations()):
-            spec['security'] = [{name: []} for name in schemes]
-            n += 1
-        return n
 
     # 1. A few responses put their text in `schema.description` and give the schema no type, so
     #    the response has no description and the body has no shape. Move the text to the

@@ -1,6 +1,6 @@
 # ContractProductBundleRead
 
-Read-only serializer for ContractProductBundle in milestone responses.
+Read-only serializer for ContractProductBundle.
 
 ## Properties
 

@@ -17,7 +17,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**caApiUserCurrencyRateRetrieve**](#caapiusercurrencyrateretrieve) | **GET** /ca/api/user_currency/rate | Get Currency Exchange Rate|
 |[**caApiUserCurrencyRetrieve**](#caapiusercurrencyretrieve) | **GET** /ca/api/user_currency/{id} | Retrieve Customer Currencies|
 |[**caApiUserCurrencyUpdate**](#caapiusercurrencyupdate) | **PUT** /ca/api/user_currency/{id} | Update Customer Currencies|
-|[**caApiUserCurrencyWithRateRetrieve**](#caapiusercurrencywithrateretrieve) | **GET** /ca/api/user_currency/with_rate | Get Currencies Exchange Rates for Currency|
+|[**caApiUserCurrencyWithRateList**](#caapiusercurrencywithratelist) | **GET** /ca/api/user_currency/with_rate | Get Currencies Exchange Rates for Currency|
 |[**caApiV1AuditLogList**](#caapiv1auditloglist) | **GET** /ca/api/v1/audit-log | List audit log entries|
 |[**caApiV1AuditLogRetrieve**](#caapiv1auditlogretrieve) | **GET** /ca/api/v1/audit-log/{id} | Get one audit log entry, with readable payloads|
 |[**coaApiEntityAttachmentCreate**](#coaapientityattachmentcreate) | **POST** /coa/api/entity/{entity_id}/attachment | Upload Entity Invoice Email Attachment|
@@ -69,7 +69,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -100,18 +100,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.caApiFileList(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -119,11 +121,12 @@ const { status, data } = await apiInstance.caApiFileList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -132,7 +135,7 @@ const { status, data } = await apiInstance.caApiFileList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -157,18 +160,18 @@ const { status, data } = await apiInstance.caApiFileList(
 import {
     SettingsApi,
     Configuration,
-    PatchedFile
+    PatchedFileRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedFile: PatchedFile; // (optional)
+let patchedFileRequest: PatchedFileRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiFilePartialUpdate(
     id,
-    patchedFile
+    patchedFileRequest
 );
 ```
 
@@ -176,7 +179,7 @@ const { status, data } = await apiInstance.caApiFilePartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedFile** | **PatchedFile**|  | |
+| **patchedFileRequest** | **PatchedFileRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -186,7 +189,7 @@ const { status, data } = await apiInstance.caApiFilePartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -236,7 +239,7 @@ const { status, data } = await apiInstance.caApiFileRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -252,7 +255,7 @@ const { status, data } = await apiInstance.caApiFileRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiFileUpdate**
-> any caApiFileUpdate(modelFile)
+> any caApiFileUpdate(fileRequest)
 
 
 ### Example
@@ -261,18 +264,18 @@ const { status, data } = await apiInstance.caApiFileRetrieve(
 import {
     SettingsApi,
     Configuration,
-    ModelFile
+    FileRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let modelFile: ModelFile; //
+let fileRequest: FileRequest; //
 
 const { status, data } = await apiInstance.caApiFileUpdate(
     id,
-    modelFile
+    fileRequest
 );
 ```
 
@@ -280,7 +283,7 @@ const { status, data } = await apiInstance.caApiFileUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **modelFile** | **ModelFile**|  | |
+| **fileRequest** | **FileRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -290,7 +293,7 @@ const { status, data } = await apiInstance.caApiFileUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -306,9 +309,9 @@ const { status, data } = await apiInstance.caApiFileUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiFileUploadCreate**
-> caApiFileUploadCreate()
+> any caApiFileUploadCreate()
 
-         Upload a file directly to Campfire. This is the primary way to upload files.          **Supported Models:**         bill, chat, close_task, closecheckitem, contract, credit_memo, customer, debit_memo, draft_queue, fixed_asset, forecast, intercompany_journal, invoice, journal_entry, journalentry, lease_v2, migration_record, policy, reconciliation, reconciliation_report, revenue_contract          **Supported Content Types:**         application/msword, application/pdf, application/vnd.ms-excel, application/vnd.ms-powerpoint, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.openxmlformats-officedocument.wordprocessingml.document, image/gif, image/jpeg, image/jpg, image/png, image/webp, text/csv, text/markdown, text/plain, text/x-markdown          **Maximum File Size:** 100MB          **Example:**         ```bash         curl -X POST \"https://api.meetcampfire.com/ca/api/file/upload?model=bill&object_id=12345\" \\           -H \"Authorization: Token YOUR_TOKEN\" \\           -F \"file=@receipt.pdf\"         ```          **OAuth Apps:** attaching a file changes the record, so an app token needs the write scope for         that record type (e.g. `journal_entries:write` for `model=journal_entry`), and the person who         connected the app must hold the same permission. Apps pass `model` alone, never `app`.          **Query Parameters:**         - `model` (required): Model type (e.g., \"bill\", \"invoice\", \"contract\")         - `object_id` (optional): ID of the object to attach the file to          **Request Body:**         - `file` (required): The file to upload (multipart/form-data)         
+         Upload a file directly to Campfire. This is the primary way to upload files.          **Supported Models:**         bill, chat, close_task, closecheckitem, contract, credit_memo, customer, debit_authorization, debit_memo, draft_queue, fixed_asset, forecast, intercompany_journal, invoice, journal_entry, journalentry, lease_v2, migration_record, policy, reconciliation, reconciliation_report, recurring_journal_entry, revenue_contract          **Supported Content Types:**         application/msword, application/pdf, application/vnd.ms-excel, application/vnd.ms-powerpoint, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.openxmlformats-officedocument.wordprocessingml.document, image/gif, image/jpeg, image/jpg, image/png, image/webp, text/csv, text/markdown, text/plain, text/x-markdown          **Maximum File Size:** 100MB          **Example:**         ```bash         curl -X POST \"https://api.meetcampfire.com/ca/api/file/upload?model=bill&object_id=12345\" \\           -H \"Authorization: Token YOUR_TOKEN\" \\           -F \"file=@receipt.pdf\"         ```          **OAuth Apps:** attaching a file changes the record, so an app token needs the write scope for         that record type (e.g. `journal_entries:write` for `model=journal_entry`), and the person who         connected the app must hold the same permission. Apps pass `model` alone, never `app`.          **Query Parameters:**         - `model` (required): Model type (e.g., \"bill\", \"invoice\", \"contract\")         - `object_id` (optional): ID of the object to attach the file to          **Request Body:**         - `file` (required): The file to upload (multipart/form-data)         
 
 ### Example
 
@@ -330,27 +333,27 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**any**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiUserCurrencyCreate**
-> CustomerCurrency caApiUserCurrencyCreate(customerCurrency)
+> CustomerCurrency caApiUserCurrencyCreate()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -360,16 +363,16 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     SettingsApi,
     Configuration,
-    CustomerCurrency
+    CustomerCurrencyRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let customerCurrency: CustomerCurrency; //
+let customerCurrencyRequest: CustomerCurrencyRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiUserCurrencyCreate(
-    customerCurrency
+    customerCurrencyRequest
 );
 ```
 
@@ -377,7 +380,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **customerCurrency** | **CustomerCurrency**|  | |
+| **customerCurrencyRequest** | **CustomerCurrencyRequest**|  | |
 
 
 ### Return type
@@ -386,7 +389,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -436,7 +439,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -467,18 +470,20 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\'. When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
+let includeDeleted: boolean; //When set to \'true\', returns ONLY deleted records instead of active records. Deleted records contain minimal data: \'id\', \'is_deleted=true\', \'deleted_at\' timestamp, and \'last_modified_at\' (the last edit before the delete, so track deletes by \'deleted_at\'). When \'false\' or omitted, returns ONLY active records. This provides clean separation between active and deleted data. (optional) (default to false)
 let lastModifiedAtGte: string; //Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \'2024-01-01T00:00:00Z\' or \'2024-01-01\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let lastModifiedAtLte: string; //Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \'2024-12-31T23:59:59Z\' or \'2024-12-31\'). Works with both active records and deleted records (filters by deletion time for deleted records). (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.caApiUserCurrencyList(
     includeDeleted,
     lastModifiedAtGte,
     lastModifiedAtLte,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -486,11 +491,12 @@ const { status, data } = await apiInstance.caApiUserCurrencyList(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39;. When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
+| **includeDeleted** | [**boolean**] | When set to \&#39;true\&#39;, returns ONLY deleted records instead of active records. Deleted records contain minimal data: \&#39;id\&#39;, \&#39;is_deleted&#x3D;true\&#39;, \&#39;deleted_at\&#39; timestamp, and \&#39;last_modified_at\&#39; (the last edit before the delete, so track deletes by \&#39;deleted_at\&#39;). When \&#39;false\&#39; or omitted, returns ONLY active records. This provides clean separation between active and deleted data. | (optional) defaults to false|
 | **lastModifiedAtGte** | [**string**] | Filter for records modified on or after this timestamp. Format: ISO 8601 (e.g., \&#39;2024-01-01T00:00:00Z\&#39; or \&#39;2024-01-01\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **lastModifiedAtLte** | [**string**] | Filter for records modified on or before this timestamp. Format: ISO 8601 (e.g., \&#39;2024-12-31T23:59:59Z\&#39; or \&#39;2024-12-31\&#39;). Works with both active records and deleted records (filters by deletion time for deleted records). | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -499,7 +505,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -524,18 +530,18 @@ const { status, data } = await apiInstance.caApiUserCurrencyList(
 import {
     SettingsApi,
     Configuration,
-    PatchedCustomerCurrency
+    PatchedCustomerCurrencyRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedCustomerCurrency: PatchedCustomerCurrency; // (optional)
+let patchedCustomerCurrencyRequest: PatchedCustomerCurrencyRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiUserCurrencyPartialUpdate(
     id,
-    patchedCustomerCurrency
+    patchedCustomerCurrencyRequest
 );
 ```
 
@@ -543,7 +549,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedCustomerCurrency** | **PatchedCustomerCurrency**|  | |
+| **patchedCustomerCurrencyRequest** | **PatchedCustomerCurrencyRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -553,7 +559,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -569,7 +575,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyPartialUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiUserCurrencyRateRetrieve**
-> caApiUserCurrencyRateRetrieve()
+> UserCurrencyRateResponse caApiUserCurrencyRateRetrieve()
 
 
 ### Example
@@ -592,22 +598,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**UserCurrencyRateResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -646,7 +652,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -662,7 +668,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiUserCurrencyUpdate**
-> CustomerCurrency caApiUserCurrencyUpdate(customerCurrency)
+> CustomerCurrency caApiUserCurrencyUpdate()
 
 
 ### Example
@@ -671,18 +677,18 @@ const { status, data } = await apiInstance.caApiUserCurrencyRetrieve(
 import {
     SettingsApi,
     Configuration,
-    CustomerCurrency
+    CustomerCurrencyRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let customerCurrency: CustomerCurrency; //
+let customerCurrencyRequest: CustomerCurrencyRequest; // (optional)
 
 const { status, data } = await apiInstance.caApiUserCurrencyUpdate(
     id,
-    customerCurrency
+    customerCurrencyRequest
 );
 ```
 
@@ -690,7 +696,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **customerCurrency** | **CustomerCurrency**|  | |
+| **customerCurrencyRequest** | **CustomerCurrencyRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -700,7 +706,7 @@ const { status, data } = await apiInstance.caApiUserCurrencyUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -715,8 +721,8 @@ const { status, data } = await apiInstance.caApiUserCurrencyUpdate(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **caApiUserCurrencyWithRateRetrieve**
-> caApiUserCurrencyWithRateRetrieve()
+# **caApiUserCurrencyWithRateList**
+> Array<UserCurrencyWithRatesItem> caApiUserCurrencyWithRateList()
 
 
 ### Example
@@ -730,7 +736,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-const { status, data } = await apiInstance.caApiUserCurrencyWithRateRetrieve();
+const { status, data } = await apiInstance.caApiUserCurrencyWithRateList();
 ```
 
 ### Parameters
@@ -739,22 +745,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**Array<UserCurrencyWithRatesItem>**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -830,7 +836,7 @@ const { status, data } = await apiInstance.caApiV1AuditLogList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -882,7 +888,7 @@ const { status, data } = await apiInstance.caApiV1AuditLogRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -899,7 +905,7 @@ const { status, data } = await apiInstance.caApiV1AuditLogRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiEntityAttachmentCreate**
-> coaApiEntityAttachmentCreate()
+> EntityUploadAttachmentResponse coaApiEntityAttachmentCreate()
 
 Upload invoice email attachment with proper permissions
 
@@ -930,27 +936,27 @@ const { status, data } = await apiInstance.coaApiEntityAttachmentCreate(
 
 ### Return type
 
-void (empty response body)
+**EntityUploadAttachmentResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**201** | Created |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiEntityCreate**
-> ChartEntity coaApiEntityCreate(chartEntity)
+> ChartEntity coaApiEntityCreate()
 
 Complete mixin for history filtering with pagination support. Returns either active OR deleted records based on include_deleted parameter.
 
@@ -960,16 +966,16 @@ Complete mixin for history filtering with pagination support. Returns either act
 import {
     SettingsApi,
     Configuration,
-    ChartEntity
+    ChartEntityRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let chartEntity: ChartEntity; //
+let chartEntityRequest: ChartEntityRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiEntityCreate(
-    chartEntity
+    chartEntityRequest
 );
 ```
 
@@ -977,7 +983,7 @@ const { status, data } = await apiInstance.coaApiEntityCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **chartEntity** | **ChartEntity**|  | |
+| **chartEntityRequest** | **ChartEntityRequest**|  | |
 
 
 ### Return type
@@ -986,7 +992,7 @@ const { status, data } = await apiInstance.coaApiEntityCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -998,11 +1004,12 @@ const { status, data } = await apiInstance.coaApiEntityCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Created |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiEntityDestroy**
-> coaApiEntityDestroy()
+> DraftQueue coaApiEntityDestroy()
 
 
 ### Example
@@ -1032,22 +1039,23 @@ const { status, data } = await apiInstance.coaApiEntityDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1080,7 +1088,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1134,7 +1142,7 @@ const { status, data } = await apiInstance.coaApiEntityList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1150,7 +1158,7 @@ const { status, data } = await apiInstance.coaApiEntityList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiEntityLogoCreate**
-> coaApiEntityLogoCreate()
+> ChartEntityLogoUploadResponse coaApiEntityLogoCreate()
 
 
 ### Example
@@ -1180,22 +1188,22 @@ const { status, data } = await apiInstance.coaApiEntityLogoCreate(
 
 ### Return type
 
-void (empty response body)
+**ChartEntityLogoUploadResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1209,18 +1217,18 @@ void (empty response body)
 import {
     SettingsApi,
     Configuration,
-    PatchedChartEntity
+    PatchedChartEntityRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedChartEntity: PatchedChartEntity; // (optional)
+let patchedChartEntityRequest: PatchedChartEntityRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiEntityPartialUpdate(
     id,
-    patchedChartEntity
+    patchedChartEntityRequest
 );
 ```
 
@@ -1228,7 +1236,7 @@ const { status, data } = await apiInstance.coaApiEntityPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedChartEntity** | **PatchedChartEntity**|  | |
+| **patchedChartEntityRequest** | **PatchedChartEntityRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1238,7 +1246,7 @@ const { status, data } = await apiInstance.coaApiEntityPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1250,6 +1258,7 @@ const { status, data } = await apiInstance.coaApiEntityPartialUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1288,7 +1297,7 @@ const { status, data } = await apiInstance.coaApiEntityRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1304,7 +1313,7 @@ const { status, data } = await apiInstance.coaApiEntityRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiEntityUpdate**
-> ChartEntity coaApiEntityUpdate(chartEntity)
+> ChartEntity coaApiEntityUpdate()
 
 
 ### Example
@@ -1313,18 +1322,18 @@ const { status, data } = await apiInstance.coaApiEntityRetrieve(
 import {
     SettingsApi,
     Configuration,
-    ChartEntity
+    ChartEntityRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
 let id: number; // (default to undefined)
-let chartEntity: ChartEntity; //
+let chartEntityRequest: ChartEntityRequest; // (optional)
 
 const { status, data } = await apiInstance.coaApiEntityUpdate(
     id,
-    chartEntity
+    chartEntityRequest
 );
 ```
 
@@ -1332,7 +1341,7 @@ const { status, data } = await apiInstance.coaApiEntityUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **chartEntity** | **ChartEntity**|  | |
+| **chartEntityRequest** | **ChartEntityRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1342,7 +1351,7 @@ const { status, data } = await apiInstance.coaApiEntityUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1354,11 +1363,12 @@ const { status, data } = await apiInstance.coaApiEntityUpdate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFileTempDownloadUrl**
-> getFileTempDownloadUrl()
+> TempDownloadUrlResponse getFileTempDownloadUrl()
 
 Return a short-lived presigned S3 URL for downloading a file.  Pass ``?disposition=inline`` to render preview-safe types (PDF, images) in the browser instead of forcing a download.  :param request: The incoming DRF request (must be authenticated). :return: JSON response with ``url`` key or an error.
 
@@ -1389,22 +1399,22 @@ const { status, data } = await apiInstance.getFileTempDownloadUrl(
 
 ### Return type
 
-void (empty response body)
+**TempDownloadUrlResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1419,16 +1429,16 @@ Partially update the default chart accounts to be used across the platform. Each
 import {
     SettingsApi,
     Configuration,
-    PatchedChartAccountSettings
+    PatchedChartAccountSettingsRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let patchedChartAccountSettings: PatchedChartAccountSettings; // (optional)
+let patchedChartAccountSettingsRequest: PatchedChartAccountSettingsRequest; // (optional)
 
 const { status, data } = await apiInstance.settingsPartialUpdateChartAccountSettings(
-    patchedChartAccountSettings
+    patchedChartAccountSettingsRequest
 );
 ```
 
@@ -1436,7 +1446,7 @@ const { status, data } = await apiInstance.settingsPartialUpdateChartAccountSett
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedChartAccountSettings** | **PatchedChartAccountSettings**|  | |
+| **patchedChartAccountSettingsRequest** | **PatchedChartAccountSettingsRequest**|  | |
 
 
 ### Return type
@@ -1445,7 +1455,7 @@ const { status, data } = await apiInstance.settingsPartialUpdateChartAccountSett
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1489,7 +1499,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1505,7 +1515,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdateChartAccountSettings**
-> ChartAccountSettings settingsUpdateChartAccountSettings(chartAccountSettings)
+> ChartAccountSettings settingsUpdateChartAccountSettings()
 
 These are the defaults chart accounts to be used across the platform. Each input is the id to an existing chart account.
 
@@ -1515,16 +1525,16 @@ These are the defaults chart accounts to be used across the platform. Each input
 import {
     SettingsApi,
     Configuration,
-    ChartAccountSettings
+    ChartAccountSettingsRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new SettingsApi(configuration);
 
-let chartAccountSettings: ChartAccountSettings; //
+let chartAccountSettingsRequest: ChartAccountSettingsRequest; // (optional)
 
 const { status, data } = await apiInstance.settingsUpdateChartAccountSettings(
-    chartAccountSettings
+    chartAccountSettingsRequest
 );
 ```
 
@@ -1532,7 +1542,7 @@ const { status, data } = await apiInstance.settingsUpdateChartAccountSettings(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **chartAccountSettings** | **ChartAccountSettings**|  | |
+| **chartAccountSettingsRequest** | **ChartAccountSettingsRequest**|  | |
 
 
 ### Return type
@@ -1541,7 +1551,7 @@ const { status, data } = await apiInstance.settingsUpdateChartAccountSettings(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 

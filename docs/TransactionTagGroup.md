@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **systemType** | [**SystemTypeEnum**](SystemTypeEnum.md) |  | [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 
 ## Example
 
@@ -27,7 +26,6 @@ const instance: TransactionTagGroup = {
     systemType,
     createdAt,
     lastModifiedAt,
-    customer,
 };
 ```
 

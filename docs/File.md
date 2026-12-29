@@ -6,11 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **createdBy** | **number** |  | [readonly] [default to undefined]
-**createdByName** | **string** |  | [readonly] [default to undefined]
-**createdByEmail** | **string** |  | [readonly] [default to undefined]
+**createdByName** | **string** |  | [optional] [readonly] [default to undefined]
+**createdByEmail** | **string** |  | [optional] [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **url** | **string** |  | [readonly] [default to undefined]
@@ -20,7 +19,7 @@ Name | Type | Description | Notes
 **objectId** | **number** |  | [optional] [default to undefined]
 **app** | **string** |  | [readonly] [default to undefined]
 **model** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 
 ## Example
@@ -30,7 +29,6 @@ import { ModelFile } from 'campfire-typescript-sdk';
 
 const instance: ModelFile = {
     id,
-    customer,
     createdAt,
     createdBy,
     createdByName,

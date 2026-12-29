@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
 **pageNumber** | **number** |  | [readonly] [default to undefined]
-**reconciliationTransactionId** | **string** |  | [readonly] [default to undefined]
-**sourceTransactionId** | **string** |  | [readonly] [default to undefined]
-**isMatched** | **string** |  | [readonly] [default to undefined]
+**reconciliationTransactionId** | **number** | Return the ID of the reconciliation transaction if matched, else None. | [readonly] [default to undefined]
+**sourceTransactionId** | **number** | Return the matched GL/source transaction ID if matched, else None. | [readonly] [default to undefined]
+**isMatched** | **boolean** |  | [readonly] [default to undefined]
 **date** | **string** |  | [default to undefined]
 **deposit** | **number** |  | [optional] [default to undefined]
 **withdrawal** | **number** |  | [optional] [default to undefined]
@@ -17,7 +17,6 @@ Name | Type | Description | Notes
 **isCleared** | **boolean** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **reconciliationReport** | **number** |  | [readonly] [default to undefined]
 **page** | **number** |  | [readonly] [default to undefined]
 
@@ -39,7 +38,6 @@ const instance: ReconciliationReportV2StatementTransaction = {
     isCleared,
     createdAt,
     lastModifiedAt,
-    customer,
     reconciliationReport,
     page,
 };

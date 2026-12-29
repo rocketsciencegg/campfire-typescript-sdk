@@ -6,13 +6,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**entityName** | **string** |  | [readonly] [default to undefined]
+**entityName** | **string** |  | [optional] [readonly] [default to undefined]
 **priorStartDate** | **string** |  | [readonly] [default to undefined]
 **priorEndDate** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **cadence** | **string** |  | [optional] [default to undefined]
@@ -25,7 +25,6 @@ Name | Type | Description | Notes
 **currency** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [optional] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
 
@@ -55,7 +54,6 @@ const instance: Budget = {
     currency,
     createdAt,
     lastModifiedAt,
-    customer,
     entity,
     department,
 };

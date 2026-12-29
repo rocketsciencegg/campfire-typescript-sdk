@@ -6,13 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**debitMemo** | **number** |  | [optional] [default to undefined]
 **accountNumber** | **string** |  | [readonly] [default to undefined]
 **accountName** | **string** | Combines account number and name in the format \&quot;number - name\&quot; | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **tags** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
-**taxRateName** | **string** |  | [readonly] [default to undefined]
-**taxRateValue** | **number** |  | [readonly] [default to undefined]
+**taxRateName** | **string** |  | [optional] [readonly] [default to undefined]
+**taxRateValue** | **number** |  | [optional] [readonly] [default to undefined]
 **amortizationSchedule** | [**Array&lt;AmortizationSchedule&gt;**](AmortizationSchedule.md) |  | [readonly] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **amount** | **number** |  | [optional] [default to undefined]
@@ -22,7 +21,6 @@ Name | Type | Description | Notes
 **tagGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **account** | **number** |  | [default to undefined]
 **taxRate** | **number** |  | [optional] [default to undefined]
 **department** | **number** |  | [optional] [default to undefined]
@@ -34,7 +32,6 @@ import { AccountingDebitMemoLine } from 'campfire-typescript-sdk';
 
 const instance: AccountingDebitMemoLine = {
     id,
-    debitMemo,
     accountNumber,
     accountName,
     departmentName,
@@ -50,7 +47,6 @@ const instance: AccountingDebitMemoLine = {
     tagGroupIds,
     createdAt,
     lastModifiedAt,
-    customer,
     account,
     taxRate,
     department,

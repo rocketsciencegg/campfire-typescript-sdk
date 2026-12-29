@@ -54,7 +54,7 @@ All TypeScript source files in the root directory are **auto-generated** from th
 - `scripts/feedback_package.sh` (`just feedback-package`) and `feedback/README.md` — the zip we send Campfire, and its README. The `campfire-refresh` skill has the full refresh → release → package procedure
 - `scripts/fix_spec.py` — every fix we apply to Campfire's spec, each with its reason and a count of what it touched. A step that touches nothing after a refresh is a fix Campfire adopted; delete it
 
-Speakeasy lint (`just lint-spec`) gives 0 errors. The warnings left are expected: boolean `exclusiveMinimum`/`exclusiveMaximum` (valid OAS 3.0.3; Speakeasy wants the 3.1 form), optional request bodies whose schema has no required field, and free-form error objects Speakeasy does not support.
+Speakeasy lint (`just lint-spec`) gives 0 errors. The warnings left are expected: boolean `exclusiveMinimum`/`exclusiveMaximum` (valid OAS 3.0.3; Speakeasy wants the 3.1 form), optional request bodies whose schema has no required field, free-form error objects Speakeasy does not support, and schemas that Campfire publishes but no operation uses.
 - `.openapi-generator-ignore` — controls which files the generator preserves
 - `.github/` — CI/CD workflows and Dependabot config
 - `LICENSE` — MIT license

@@ -65,7 +65,7 @@ const { status, data } = await apiInstance.caApiBalanceSheetComparativeRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -81,7 +81,7 @@ const { status, data } = await apiInstance.caApiBalanceSheetComparativeRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiCashBasisOperatingStatementRetrieve**
-> caApiCashBasisOperatingStatementRetrieve()
+> CashBasisOperatingStatementResponse caApiCashBasisOperatingStatementRetrieve()
 
 
 ### Example
@@ -138,27 +138,27 @@ const { status, data } = await apiInstance.caApiCashBasisOperatingStatementRetri
 
 ### Return type
 
-void (empty response body)
+**CashBasisOperatingStatementResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiCashBasisRetrieve**
-> caApiCashBasisRetrieve()
+> CashBasisStatementResponse caApiCashBasisRetrieve()
 
 
 ### Example
@@ -218,27 +218,27 @@ const { status, data } = await apiInstance.caApiCashBasisRetrieve(
 
 ### Return type
 
-void (empty response body)
+**CashBasisStatementResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiCashOperatingStatementTransactionsRetrieve**
-> caApiCashOperatingStatementTransactionsRetrieve()
+> CashOperatingTransactionsResponse caApiCashOperatingStatementTransactionsRetrieve()
 
 
 ### Example
@@ -271,22 +271,23 @@ const { status, data } = await apiInstance.caApiCashOperatingStatementTransactio
 
 ### Return type
 
-void (empty response body)
+**CashOperatingTransactionsResponse**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -407,7 +408,7 @@ const { status, data } = await apiInstance.caApiCustomReportsDataRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -440,11 +441,13 @@ const apiInstance = new FinancialStatementsApi(configuration);
 let dataType: string; //Filter by report type(s), comma-separated: transaction, invoice, financial_statement. Only transaction reports can be executed via the custom report data endpoint; invoice reports use the invoice report data endpoint. (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.caApiCustomReportsList(
     dataType,
     limit,
-    offset
+    offset,
+    skipCount
 );
 ```
 
@@ -455,6 +458,7 @@ const { status, data } = await apiInstance.caApiCustomReportsList(
 | **dataType** | [**string**] | Filter by report type(s), comma-separated: transaction, invoice, financial_statement. Only transaction reports can be executed via the custom report data endpoint; invoice reports use the invoice report data endpoint. | (optional) defaults to undefined|
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -463,7 +467,7 @@ const { status, data } = await apiInstance.caApiCustomReportsList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -513,7 +517,7 @@ const { status, data } = await apiInstance.caApiCustomReportsRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -579,7 +583,7 @@ const { status, data } = await apiInstance.caApiGetBalanceSheetRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -641,7 +645,7 @@ const { status, data } = await apiInstance.caApiGetCashFlowActivityRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -707,7 +711,7 @@ const { status, data } = await apiInstance.caApiGetCashFlowRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -723,7 +727,7 @@ const { status, data } = await apiInstance.caApiGetCashFlowRetrieve(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **caApiGetCashFlowV2Retrieve**
-> caApiGetCashFlowV2Retrieve()
+> CashFlowV2Response caApiGetCashFlowV2Retrieve()
 
 Sectioned cash flow statement (indirect method): operating (net income, non-cash adjustments, working-capital deltas), transactional investing and financing lines, the effect of exchange-rate changes on cash, and non-cash disclosures. The statement reconciles beginning to ending cash with a zero plug or is not rendered: an unreconciled ledger returns HTTP 422 with the plug by period and the journal entries whose accounts need cashflow classification. Monetary amounts are decimal strings. Pass export=xlsx for a workbook download.
 
@@ -766,22 +770,22 @@ const { status, data } = await apiInstance.caApiGetCashFlowV2Retrieve(
 
 ### Return type
 
-void (empty response body)
+**CashFlowV2Response**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -836,7 +840,7 @@ const { status, data } = await apiInstance.caApiGetIncomeStatementRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -908,7 +912,7 @@ const { status, data } = await apiInstance.caApiGetTrialBalanceRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -967,7 +971,7 @@ const { status, data } = await apiInstance.caApiIncomeStatementComparativeRetrie
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -1011,7 +1015,7 @@ This endpoint does not have any parameters.
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 

@@ -6,16 +6,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
 **accountName** | **string** |  | [readonly] [default to undefined]
-**accountLineage** | **string** |  | [readonly] [default to undefined]
-**departmentName** | **string** |  | [readonly] [default to undefined]
+**accountLineage** | **Array&lt;string&gt;** |  | [readonly] [default to undefined]
+**departmentName** | **string** |  | [optional] [readonly] [default to undefined]
 **period** | **number** |  | [optional] [default to 1]
 **amount** | **number** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [readonly] [default to undefined]
 **lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **budget** | **number** |  | [readonly] [default to undefined]
 **account** | **number** |  | [readonly] [default to undefined]
 **department** | **number** |  | [readonly] [default to undefined]
@@ -36,7 +35,6 @@ const instance: BudgetAccount = {
     amount,
     createdAt,
     lastModifiedAt,
-    customer,
     budget,
     account,
     department,

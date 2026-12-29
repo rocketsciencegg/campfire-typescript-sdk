@@ -11,19 +11,18 @@ Name | Type | Description | Notes
 **amountRemaining** | **number** | Calculate amount remaining from database fields | [readonly] [default to undefined]
 **entityName** | **string** |  | [readonly] [default to undefined]
 **entityCurrency** | **string** |  | [readonly] [default to undefined]
-**vendorName** | **string** |  | [readonly] [default to undefined]
+**vendorName** | **string** |  | [optional] [readonly] [default to undefined]
 **vendorCampfireId** | **string** |  | [readonly] [default to undefined]
-**debitAccountNumber** | **string** |  | [readonly] [default to undefined]
+**purchaseOrder** | **number** |  | [optional] [default to undefined]
+**debitAccountNumber** | **string** |  | [optional] [readonly] [default to undefined]
 **debitAccountName** | **string** | Combines account number and name in the format \&quot;number - name\&quot; | [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
 **debitMemoNumber** | **string** |  | [optional] [default to undefined]
-**migratedJournalId** | **number** |  | [optional] [default to undefined]
 **voidedDate** | **string** |  | [readonly] [default to undefined]
-**voidedJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
-**chatUuid** | **string** |  | [optional] [default to undefined]
+**voidedJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **amortizations** | **Array&lt;{ [key: string]: any; }&gt;** |  | [readonly] [default to undefined]
 **searchVector** | **string** |  | [readonly] [default to undefined]
 **searchText** | **string** |  | [readonly] [default to undefined]
@@ -42,7 +41,6 @@ Name | Type | Description | Notes
 **amountUsed** | **number** | Sum of all non-voided payment amounts | [readonly] [default to undefined]
 **chatId** | **number** |  | [optional] [default to undefined]
 **taxBehavior** | [**TaxBehaviorEnum**](TaxBehaviorEnum.md) |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [default to undefined]
 **vendor** | **number** |  | [optional] [default to undefined]
 **debitAccount** | **number** |  | [optional] [default to undefined]
@@ -63,17 +61,16 @@ const instance: AccountingDebitMemo = {
     entityCurrency,
     vendorName,
     vendorCampfireId,
+    purchaseOrder,
     debitAccountNumber,
     debitAccountName,
     attachments,
     debitMemoNumber,
-    migratedJournalId,
     voidedDate,
     voidedJournalEntryOrder,
     lastModifiedAt,
     isDeleted,
     deletedAt,
-    chatUuid,
     amortizations,
     searchVector,
     searchText,
@@ -92,7 +89,6 @@ const instance: AccountingDebitMemo = {
     amountUsed,
     chatId,
     taxBehavior,
-    customer,
     entity,
     vendor,
     debitAccount,

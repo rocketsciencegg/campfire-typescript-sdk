@@ -13,29 +13,26 @@ Name | Type | Description | Notes
 **pastDueDays** | **number** |  | [readonly] [default to undefined]
 **entityName** | **string** |  | [readonly] [default to undefined]
 **entityCurrency** | **string** |  | [readonly] [default to undefined]
-**vendorName** | **string** |  | [readonly] [default to undefined]
+**vendorName** | **string** |  | [optional] [readonly] [default to undefined]
 **vendorCampfireId** | **string** |  | [readonly] [default to undefined]
+**purchaseOrder** | **number** |  | [optional] [default to undefined]
 **apAccountName** | **string** | Return AP account name with number in \&#39;number - name\&#39; format, similar to name_and_number. | [readonly] [default to undefined]
 **attachments** | **Array&lt;any&gt;** |  | [readonly] [default to undefined]
 **totalAmount** | **number** |  | [readonly] [default to undefined]
 **amountDue** | **number** |  | [readonly] [default to undefined]
 **amountPaid** | **number** |  | [readonly] [default to undefined]
 **itemDate** | **string** |  | [optional] [default to undefined]
-**migratedJournalId** | **number** |  | [optional] [default to undefined]
 **voidedDate** | **string** |  | [readonly] [default to undefined]
-**voidedJournalEntryOrder** | **string** |  | [readonly] [default to undefined]
-**amortizations** | **string** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
-**rampUseSandbox** | **string** |  | [readonly] [default to undefined]
+**voidedJournalEntryOrder** | **string** |  | [optional] [readonly] [default to undefined]
+**amortizations** | **Array&lt;number&gt;** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**rampUseSandbox** | **boolean** | Check if this bill is from a sandbox Ramp connection. | [readonly] [default to undefined]
 **navanRegion** | **string** | Navan data region (&#x60;&#x60;US&#x60;&#x60;/&#x60;&#x60;EU&#x60;&#x60;) for a Navan-sourced bill, else &#x60;&#x60;None&#x60;&#x60;.  Mirrors &#x60;&#x60;ramp_use_sandbox&#x60;&#x60;: the frontend builds the \&quot;Open in Navan\&quot; deep link from &#x60;&#x60;source_id&#x60;&#x60; and uses this to pick the web-app host (US -&gt; app.navan.com, EU -&gt; app-fra.navan.com). Navan bills carry no FK to their connection, so the region is resolved per customer and memoized to avoid an N+1 lookup across a bill list. | [readonly] [default to undefined]
-**zipMetadata** | **string** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
-**deletedAt** | **string** |  | [readonly] [default to undefined]
-**paymentTermName** | **string** |  | [readonly] [default to undefined]
-**chatUuid** | **string** |  | [optional] [default to undefined]
+**zipMetadata** | **{ [key: string]: any; }** | Return Zip metadata if this is a Zip bill. | [readonly] [default to undefined]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
+**deletedAt** | **string** |  | [optional] [readonly] [default to undefined]
+**paymentTermName** | **string** |  | [optional] [readonly] [default to undefined]
 **withholdingInfo** | **{ [key: string]: any; }** | Withholding context for the bill\&#39;s entity (AP side).  &#x60;&#x60;estimated_withholding_amount&#x60;&#x60; covers only the remaining amount due (null once fully paid); &#x60;&#x60;withheld_to_date&#x60;&#x60; is the signed sum of posted withholding (AP legs are credits, reversals debits), so actuals replace the estimate as payments post. Certificate-based schemes estimate from the vendor certificate\&#39;s rate valid today (falling back to the scheme default). | [readonly] [default to undefined]
-**csvUploadRunId** | **number** | Upload run to record this row against; must be one of your own runs. Ignored on update. | [optional] [default to undefined]
-**csvUploadRowNumber** | **number** | Spreadsheet row this document starts on (the header is row 1), recorded with it. Ignored on update. | [optional] [default to undefined]
 **searchVector** | **string** |  | [readonly] [default to undefined]
 **searchText** | **string** |  | [readonly] [default to undefined]
 **mailingAddress** | **string** |  | [optional] [default to undefined]
@@ -47,6 +44,7 @@ Name | Type | Description | Notes
 **messageOnBill** | **string** |  | [optional] [default to undefined]
 **itaAllocationNumber** | **string** |  | [optional] [default to undefined]
 **itaBillType** | [**ItaBillTypeEnum**](ItaBillTypeEnum.md) | Israel tax compliance: bill classification type  * &#x60;other&#x60; - Other * &#x60;equipment&#x60; - Equipment | [optional] [default to undefined]
+**isMigrated** | **boolean** | True for bills created without a JE (opening balance). | [readonly] [default to undefined]
 **sourceId** | **string** |  | [optional] [default to undefined]
 **source** | **string** |  | [optional] [default to undefined]
 **sourceBillData** | **any** |  | [optional] [default to undefined]
@@ -63,7 +61,6 @@ Name | Type | Description | Notes
 **billType** | [**BillTypeEnum**](BillTypeEnum.md) |  | [optional] [default to undefined]
 **postsOpeningBalanceOffset** | **boolean** |  | [readonly] [default to undefined]
 **chatId** | **number** |  | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 **entity** | **number** |  | [default to undefined]
 **vendor** | **number** |  | [default to undefined]
 **paymentTerm** | **number** | Payment term for this bill | [optional] [default to undefined]
@@ -90,13 +87,13 @@ const instance: AccountingBill = {
     entityCurrency,
     vendorName,
     vendorCampfireId,
+    purchaseOrder,
     apAccountName,
     attachments,
     totalAmount,
     amountDue,
     amountPaid,
     itemDate,
-    migratedJournalId,
     voidedDate,
     voidedJournalEntryOrder,
     amortizations,
@@ -107,10 +104,7 @@ const instance: AccountingBill = {
     isDeleted,
     deletedAt,
     paymentTermName,
-    chatUuid,
     withholdingInfo,
-    csvUploadRunId,
-    csvUploadRowNumber,
     searchVector,
     searchText,
     mailingAddress,
@@ -122,6 +116,7 @@ const instance: AccountingBill = {
     messageOnBill,
     itaAllocationNumber,
     itaBillType,
+    isMigrated,
     sourceId,
     source,
     sourceBillData,
@@ -138,7 +133,6 @@ const instance: AccountingBill = {
     billType,
     postsOpeningBalanceOffset,
     chatId,
-    customer,
     entity,
     vendor,
     paymentTerm,

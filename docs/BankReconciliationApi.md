@@ -16,7 +16,7 @@ All URIs are relative to *https://api.meetcampfire.com*
 |[**parseBankStatementPage**](#parsebankstatementpage) | **POST** /coa/api/v2/reconciliation/parse-statement-page | Parse Bank Statement Page|
 
 # **coaApiV2ReconciliationBulkMatchTransactionsCreate**
-> coaApiV2ReconciliationBulkMatchTransactionsCreate(bulkMatchTransactionRequest)
+> ReconciliationBulkMatchTransactionV2Response coaApiV2ReconciliationBulkMatchTransactionsCreate(bulkMatchTransactionRequestRequest)
 
 Match multiple GL transactions to statement transactions in a single request. Pairs are validated atomically — all succeed or none are created.
 
@@ -26,18 +26,18 @@ Match multiple GL transactions to statement transactions in a single request. Pa
 import {
     BankReconciliationApi,
     Configuration,
-    BulkMatchTransactionRequest
+    BulkMatchTransactionRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new BankReconciliationApi(configuration);
 
 let id: number; // (default to undefined)
-let bulkMatchTransactionRequest: BulkMatchTransactionRequest; //
+let bulkMatchTransactionRequestRequest: BulkMatchTransactionRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV2ReconciliationBulkMatchTransactionsCreate(
     id,
-    bulkMatchTransactionRequest
+    bulkMatchTransactionRequestRequest
 );
 ```
 
@@ -45,22 +45,22 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationBulkMatchTransa
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **bulkMatchTransactionRequest** | **BulkMatchTransactionRequest**|  | |
+| **bulkMatchTransactionRequestRequest** | **BulkMatchTransactionRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
 ### Return type
 
-void (empty response body)
+**ReconciliationBulkMatchTransactionV2Response**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
@@ -73,7 +73,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV2ReconciliationCreate**
-> ReconciliationReportV2 coaApiV2ReconciliationCreate(reconciliationReportV2)
+> ReconciliationReportV2 coaApiV2ReconciliationCreate(reconciliationReportV2Request)
 
 Create a new bank reconciliation report for a specific account and date range. Cannot create overlapping date ranges for the same account and entity.
 
@@ -83,16 +83,16 @@ Create a new bank reconciliation report for a specific account and date range. C
 import {
     BankReconciliationApi,
     Configuration,
-    ReconciliationReportV2
+    ReconciliationReportV2Request
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new BankReconciliationApi(configuration);
 
-let reconciliationReportV2: ReconciliationReportV2; //
+let reconciliationReportV2Request: ReconciliationReportV2Request; //
 
 const { status, data } = await apiInstance.coaApiV2ReconciliationCreate(
-    reconciliationReportV2
+    reconciliationReportV2Request
 );
 ```
 
@@ -100,7 +100,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **reconciliationReportV2** | **ReconciliationReportV2**|  | |
+| **reconciliationReportV2Request** | **ReconciliationReportV2Request**|  | |
 
 
 ### Return type
@@ -109,7 +109,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationCreate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -125,7 +125,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV2ReconciliationDestroy**
-> coaApiV2ReconciliationDestroy()
+> DraftQueue coaApiV2ReconciliationDestroy()
 
 Delete a bank reconciliation report and all associated data.
 
@@ -156,22 +156,23 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationDestroy(
 
 ### Return type
 
-void (empty response body)
+**DraftQueue**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | No response body |  -  |
+|**202** | Accepted |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -197,6 +198,7 @@ let entity: number; //Filter by entity ID (optional) (default to undefined)
 let limit: number; //Number of results to return per page. (optional) (default to undefined)
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
 let q: string; //Search term for account name, number, or reconciled_by name (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: string; //Sort field (prefix with - for descending) (optional) (default to undefined)
 let startDate: string; //Filter by minimum statement ending date (YYYY-MM-DD) (optional) (default to undefined)
 
@@ -207,6 +209,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationList(
     limit,
     offset,
     q,
+    skipCount,
     sort,
     startDate
 );
@@ -222,6 +225,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationList(
 | **limit** | [**number**] | Number of results to return per page. | (optional) defaults to undefined|
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
 | **q** | [**string**] | Search term for account name, number, or reconciled_by name | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**string**] | Sort field (prefix with - for descending) | (optional) defaults to undefined|
 | **startDate** | [**string**] | Filter by minimum statement ending date (YYYY-MM-DD) | (optional) defaults to undefined|
 
@@ -232,7 +236,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationList(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -258,18 +262,18 @@ Partially update a bank reconciliation report. Only provided fields are modified
 import {
     BankReconciliationApi,
     Configuration,
-    PatchedReconciliationReportV2
+    PatchedReconciliationReportV2Request
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new BankReconciliationApi(configuration);
 
 let id: number; // (default to undefined)
-let patchedReconciliationReportV2: PatchedReconciliationReportV2; // (optional)
+let patchedReconciliationReportV2Request: PatchedReconciliationReportV2Request; // (optional)
 
 const { status, data } = await apiInstance.coaApiV2ReconciliationPartialUpdate(
     id,
-    patchedReconciliationReportV2
+    patchedReconciliationReportV2Request
 );
 ```
 
@@ -277,7 +281,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationPartialUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **patchedReconciliationReportV2** | **PatchedReconciliationReportV2**|  | |
+| **patchedReconciliationReportV2Request** | **PatchedReconciliationReportV2Request**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -287,7 +291,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationPartialUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -338,7 +342,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationRetrieve(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -380,6 +384,7 @@ let matched: string; //Set to \'true\' to show only transactions with an explici
 let offset: number; //The initial index from which to return the results. (optional) (default to undefined)
 let q: string; //Search term for bank description, journal memo, journal order, or amount (optional) (default to undefined)
 let reconciledOnly: string; //Set to \'true\' to show only reconciled transactions for this report (optional) (default to undefined)
+let skipCount: boolean; //Set to `true` to skip counting every match. `count` is then a lower bound, and `next` is null on the last page. (optional) (default to undefined)
 let sort: string; //Sort field(s), comma-separated (prefix with - for descending). Default: posted_at (optional) (default to undefined)
 let startDate: string; //Filter by minimum posted date (YYYY-MM-DD) (optional) (default to undefined)
 let tag: number; //Filter by tag ID (optional) (default to undefined)
@@ -398,6 +403,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationSourceTransacti
     offset,
     q,
     reconciledOnly,
+    skipCount,
     sort,
     startDate,
     tag,
@@ -421,6 +427,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationSourceTransacti
 | **offset** | [**number**] | The initial index from which to return the results. | (optional) defaults to undefined|
 | **q** | [**string**] | Search term for bank description, journal memo, journal order, or amount | (optional) defaults to undefined|
 | **reconciledOnly** | [**string**] | Set to \&#39;true\&#39; to show only reconciled transactions for this report | (optional) defaults to undefined|
+| **skipCount** | [**boolean**] | Set to &#x60;true&#x60; to skip counting every match. &#x60;count&#x60; is then a lower bound, and &#x60;next&#x60; is null on the last page. | (optional) defaults to undefined|
 | **sort** | [**string**] | Sort field(s), comma-separated (prefix with - for descending). Default: posted_at | (optional) defaults to undefined|
 | **startDate** | [**string**] | Filter by minimum posted date (YYYY-MM-DD) | (optional) defaults to undefined|
 | **tag** | [**number**] | Filter by tag ID | (optional) defaults to undefined|
@@ -434,7 +441,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationSourceTransacti
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -450,7 +457,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationSourceTransacti
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV2ReconciliationTransactionsConfirmCreate**
-> coaApiV2ReconciliationTransactionsConfirmCreate(confirmTransactionSelectionRequest)
+> coaApiV2ReconciliationTransactionsConfirmCreate(confirmTransactionSelectionRequestRequest)
 
 Confirm the selection of GL transactions for reconciliation. Pass selected transaction IDs in the request body. Selected transactions are marked as RECONCILED; deselected transactions have their status as suggested matches to this reconciliation report cleared.
 
@@ -460,18 +467,18 @@ Confirm the selection of GL transactions for reconciliation. Pass selected trans
 import {
     BankReconciliationApi,
     Configuration,
-    ConfirmTransactionSelectionRequest
+    ConfirmTransactionSelectionRequestRequest
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new BankReconciliationApi(configuration);
 
 let id: number; // (default to undefined)
-let confirmTransactionSelectionRequest: ConfirmTransactionSelectionRequest; //
+let confirmTransactionSelectionRequestRequest: ConfirmTransactionSelectionRequestRequest; //
 
 const { status, data } = await apiInstance.coaApiV2ReconciliationTransactionsConfirmCreate(
     id,
-    confirmTransactionSelectionRequest
+    confirmTransactionSelectionRequestRequest
 );
 ```
 
@@ -479,7 +486,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationTransactionsCon
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **confirmTransactionSelectionRequest** | **ConfirmTransactionSelectionRequest**|  | |
+| **confirmTransactionSelectionRequestRequest** | **ConfirmTransactionSelectionRequestRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -489,7 +496,7 @@ void (empty response body)
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -506,7 +513,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coaApiV2ReconciliationUpdate**
-> ReconciliationReportV2 coaApiV2ReconciliationUpdate(reconciliationReportV2)
+> ReconciliationReportV2 coaApiV2ReconciliationUpdate(reconciliationReportV2Request)
 
 Update a bank reconciliation report. Supports partial updates via PATCH.
 
@@ -516,18 +523,18 @@ Update a bank reconciliation report. Supports partial updates via PATCH.
 import {
     BankReconciliationApi,
     Configuration,
-    ReconciliationReportV2
+    ReconciliationReportV2Request
 } from 'campfire-typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new BankReconciliationApi(configuration);
 
 let id: number; // (default to undefined)
-let reconciliationReportV2: ReconciliationReportV2; //
+let reconciliationReportV2Request: ReconciliationReportV2Request; //
 
 const { status, data } = await apiInstance.coaApiV2ReconciliationUpdate(
     id,
-    reconciliationReportV2
+    reconciliationReportV2Request
 );
 ```
 
@@ -535,7 +542,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **reconciliationReportV2** | **ReconciliationReportV2**|  | |
+| **reconciliationReportV2Request** | **ReconciliationReportV2Request**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -545,7 +552,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationUpdate(
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
@@ -561,7 +568,7 @@ const { status, data } = await apiInstance.coaApiV2ReconciliationUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **parseBankStatementPage**
-> parseBankStatementPage()
+> { [key: string]: any; } parseBankStatementPage()
 
 Parse a bank statement PDF.  Accepts:     ``file_id`` (required) -- ID of the uploaded PDF ``File``.     ``pages`` (optional, int) -- How many pages to include in the first parse batch.         Defaults to ``BATCH_PAGE_SIZE``. Use a small value (e.g. 2) for         a fast initial response with just balances and dates.  Only the first batch is parsed in this request. Parsed output is cached under ``file_id`` and the effective first-batch page count (``pages`` or default ``BATCH_PAGE_SIZE``) so different ``pages`` values do not share one cache entry.
 
@@ -585,22 +592,22 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-void (empty response body)
+**{ [key: string]: any; }**
 
 ### Authorization
 
-[knoxApiToken](../README.md#knoxApiToken)
+[oauthApp](../README.md#oauthApp), [apiKey](../README.md#apiKey)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | No response body |  -  |
+|**200** | Statement data parsed from the first page batch, such as balances, dates and statement_transactions. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

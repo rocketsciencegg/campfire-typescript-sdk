@@ -6,21 +6,20 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [readonly] [default to undefined]
-**isDeleted** | **boolean** |  | [readonly] [default to false]
+**isDeleted** | **boolean** |  | [optional] [readonly] [default to false]
 **deletedAt** | **string** |  | [readonly] [default to undefined]
-**lines** | **string** |  | [readonly] [default to undefined]
-**productName** | **string** |  | [readonly] [default to undefined]
+**lines** | [**Array&lt;ContractSubscriptionLineOutput&gt;**](ContractSubscriptionLineOutput.md) |  | [readonly] [default to undefined]
+**productName** | **string** |  | [optional] [readonly] [default to undefined]
 **productIsRenewable** | **boolean** |  | [readonly] [default to undefined]
-**productBundle** | **string** |  | [readonly] [default to undefined]
-**productBundleName** | **string** |  | [readonly] [default to undefined]
+**productBundle** | **number** | Get bundle ID from contract_product_bundle.source_bundle or legacy product_bundle. | [readonly] [default to undefined]
+**productBundleName** | **string** | Get bundle name from contract_product_bundle or legacy product_bundle. | [readonly] [default to undefined]
 **contractProductBundle** | [**ContractProductBundleRead**](ContractProductBundleRead.md) |  | [readonly] [default to undefined]
 **totalValue** | **number** |  | [readonly] [default to undefined]
-**lastModifiedAt** | **string** |  | [readonly] [default to undefined]
+**lastModifiedAt** | **string** |  | [optional] [readonly] [default to undefined]
 **rate** | **number** |  | [optional] [default to undefined]
 **quantity** | **number** |  | [optional] [default to undefined]
 **renewalBehavior** | [**RenewalBehaviorEnum**](RenewalBehaviorEnum.md) | Controls how this subscription ends. FOLLOW_CONTRACT extends with the evergreen contract\&#39;s rolling end boundary (working_end_date / effective_end_date). FIXED_END keeps an explicit subscription end_date. Default is FIXED_END.  * &#x60;FOLLOW_CONTRACT&#x60; - Follow Contract * &#x60;FIXED_END&#x60; - Fixed End Date | [optional] [default to undefined]
 **periodAmount** | **number** | Evergreen-only input amount per billing period (for example 10000.00 for a quarterly period). Provide this to auto-generate lines for evergreen subscriptions. Ignored for non-evergreen writes. | [optional] [default to undefined]
-**invoicedAmountMigration** | **number** | Migration-only: total amount already invoiced in a prior system. When provided, marks revenue transactions as migration-invoiced up to this amount. | [optional] [default to undefined]
 **countsTowardMrr** | **boolean** |  | [optional] [default to undefined]
 **revenueRecognitionType** | [**RevenueRecognitionTypeEnum**](RevenueRecognitionTypeEnum.md) |  | [optional] [default to undefined]
 **billingCadence** | [**BillingCadence450Enum**](BillingCadence450Enum.md) |  | [optional] [default to undefined]
@@ -42,7 +41,7 @@ Name | Type | Description | Notes
 **source** | [**SourceFc1Enum**](SourceFc1Enum.md) |  | [optional] [default to undefined]
 **externalId** | **string** |  | [optional] [default to undefined]
 **ratesAreNet** | **boolean** | When True, this subscription\&#39;s rate and waterfall amounts already reflect post-discount (net) pricing. Prevents invoice creation from double-counting discounts via a separate Discount RevenueTransaction. | [optional] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
+**sourceProvider** | [**SourceProviderEnum**](SourceProviderEnum.md) |  | [readonly] [default to undefined]
 **contract** | **number** |  | [default to undefined]
 **relativePrepaidCommit** | **number** |  | [optional] [default to undefined]
 **billingPaymentTerm** | **number** |  | [optional] [default to undefined]
@@ -70,7 +69,6 @@ const instance: ContractSubscription = {
     quantity,
     renewalBehavior,
     periodAmount,
-    invoicedAmountMigration,
     countsTowardMrr,
     revenueRecognitionType,
     billingCadence,
@@ -92,7 +90,7 @@ const instance: ContractSubscription = {
     source,
     externalId,
     ratesAreNet,
-    customer,
+    sourceProvider,
     contract,
     relativePrepaidCommit,
     billingPaymentTerm,

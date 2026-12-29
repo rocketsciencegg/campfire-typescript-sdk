@@ -15,7 +15,6 @@ Name | Type | Description | Notes
 **webhook** | **number** |  | [readonly] [default to undefined]
 **subscription** | **string** |  | [readonly] [default to undefined]
 **app** | **string** |  | [readonly] [default to undefined]
-**customer** | **number** |  | [readonly] [default to undefined]
 
 ## Example
 
@@ -33,7 +32,6 @@ const instance: WebhookEvent = {
     webhook,
     subscription,
     app,
-    customer,
 };
 ```
 
