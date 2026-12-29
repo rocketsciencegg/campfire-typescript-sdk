@@ -33,7 +33,7 @@ jobs:
           # ignores, and false keeps a later bump from restoring a store here.
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec tsc
+      - run: pnpm run build
       - name: Get version
         id: version
         # A block scalar, not a one-liner. The previous form escaped its inner quotes

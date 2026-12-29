@@ -80,7 +80,7 @@ just install-jdk # OpenJDK via Homebrew (macOS). Not `install`: app repos use th
 just refresh     # Download Campfire's spec, apply our fixes, regenerate + compile
 just build       # Regenerate + compile from campfire.json
 just lint-spec   # Lint campfire.json with Speakeasy
-just compile     # TypeScript only
+just compile     # TypeScript only: dist/ (CommonJS) and dist/esm (ES modules)
 ```
 
 `campfire.upstream.json` is Campfire's published spec exactly as downloaded. `campfire.json` is that spec after `scripts/fix_spec.py`, which fixes validation problems (empty response descriptions, undefined tags, nullable enums) and fills a few missing summaries. Each fix in the script says why it exists, and `campfire.patch` (`just spec-diff`) is the full set of changes, as a patch Campfire can apply to their own copy.

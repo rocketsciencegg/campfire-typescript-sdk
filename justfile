@@ -68,12 +68,12 @@ build:
         -i {{ spec_file }} \
         -g typescript-axios \
         -o . \
-        --additional-properties=npmName={{ sdk_name }},modelPropertyNaming=camelCase,useSingleRequestParameter=true
+        --additional-properties=npmName={{ sdk_name }},modelPropertyNaming=camelCase,useSingleRequestParameter=true,importFileExtension=.js
     # The generator never deletes docs for models that no longer exist.
     comm -23 <(ls docs | sed 's#^#docs/#' | sort) <(grep '^docs/' .openapi-generator/FILES | sort) | xargs rm -f
     echo "Compiling TypeScript..."
-    pnpm exec tsc
+    pnpm run build
 
-# Compile TypeScript only (no regeneration)
+# Compile TypeScript only (no regeneration): dist/ (CommonJS) and dist/esm (ES modules)
 compile:
-    pnpm exec tsc
+    pnpm run build

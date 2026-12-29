@@ -43,7 +43,8 @@ jobs:
           path: ${{ steps.pnpm-store.outputs.path }}
           key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec tsc
+      # Deletes dist/ first, so a file nothing builds any more shows up below as a deletion.
+      - run: pnpm run build
 
       # `dist/` is COMMITTED, because consumers install this over `github:` and there is no
       # `prepare` build. That was the old arrangement: `prepare: npm run build` compiled at every
@@ -52,7 +53,12 @@ jobs:
       # someone edits api.ts and forgets to rebuild, every consumer silently gets stale code and
       # nothing anywhere complains.
       - name: committed dist/ must match a fresh build
-        run: git diff --exit-code dist/ || (echo "::error::dist/ is stale — run 'pnpm exec tsc' and commit dist/" && exit 1)
+        run: |
+          git add --all dist/
+          git diff --cached --exit-code --stat -- dist/ || (echo "::error::dist/ is stale — run 'pnpm run build' and commit dist/" && exit 1)
+
+      - name: require() and import both load
+        run: node scripts/check-package.mjs
 
       # Campfire's spec once dropped its security scheme, and four releases sent no Authorization
       # header without any build failing. This fails the build when any request goes out unauthenticated.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.1.0
+
+### Added
+
+- **ES module build.** `dist/esm` holds the same code as ES modules, for Node and for bundlers. `import` loads it through `exports`, and `module` points to it. With `"sideEffects": false`, a bundler keeps only what you use, for example one API class instead of all 11.
+- `require()` still loads the CommonJS build in `dist/`, and `main` is unchanged. Deep imports such as `dist/api` and `dist/api.js` keep working.
+
+### Good to know
+
+- **TypeScript may report errors it missed before.** With `"module": "esnext"` and `"moduleResolution": "bundler"`, the CommonJS typings did not resolve axios, and with `skipLibCheck` every response silently became `any`. The ES module typings fix that, so responses now have their real types.
+- In Node, `import` now loads the ES modules, which have no default export. Use named imports (`import { Configuration } from 'campfire-typescript-sdk'`), as the README shows. `import sdk from 'campfire-typescript-sdk'` worked in Node by accident of CommonJS and does not any more; write `import * as sdk`.
+- A program that both imports and requires the package loads two copies, so `instanceof` does not match across them.
+- The generated files now import each other with a `.js` extension (generator option `importFileExtension`).
+
 ## 6.0.0
 
 Campfire's spec moved to `info.version` 2.0.0. 423 operations (was 417): 6 added, none removed.

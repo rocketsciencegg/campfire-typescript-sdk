@@ -10,7 +10,7 @@ Auto-generated TypeScript SDK for the [Campfire API](https://api.meetcampfire.co
 
 ```bash
 pnpm install           # pnpm 12.25.1; dependencies from pnpm-lock.yaml
-pnpm run build         # Compile TypeScript to dist/
+pnpm run build         # Empty dist/, then compile: dist/ (CommonJS) and dist/esm (ES modules)
 just refresh           # Download Campfire's spec, apply scripts/fix_spec.py, write campfire.patch, regenerate + compile
 just build             # Full regeneration: generate SDK from campfire.json OpenAPI spec + compile
 just lint-spec         # Speakeasy lint of campfire.json
@@ -48,6 +48,8 @@ All TypeScript source files in the root directory are **auto-generated** from th
 
 **Key files that are NOT auto-generated:**
 - `justfile` — build/generation orchestration
+- `tsconfig.json` and `tsconfig.esm.json` — the CommonJS and ES module builds. Both outputs are committed; `scripts/esm-package.json` is copied to `dist/esm/package.json`, so Node reads that folder as ES modules
+- `scripts/check-package.mjs` — checks that `require()`, `import` and the older deep paths all load (runs in CI)
 - `campfire.upstream.json` — Campfire's published spec, untouched (`just fetch-spec`, from `https://api.meetcampfire.com/api/schema/?format=json`)
 - `campfire.json` — the spec the SDK is generated from: `campfire.upstream.json` after `scripts/fix_spec.py`. Never hand-edit it; add a named step to the script, so the next refresh keeps the fix
 - `campfire.patch` — `diff -u campfire.upstream.json campfire.json`, written by `just spec-diff`. This is what we send Campfire
