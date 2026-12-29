@@ -9,11 +9,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { Configuration } from './configuration';
+import type { Configuration } from './configuration.js';
 import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
-import type { RequestArgs } from './base';
-import { BaseAPI } from './base';
+import type { RequestArgs } from './base.js';
+import { BaseAPI } from './base.js';
 /**
  * * `NONE` - None * `OPERATING` - Operating * `INVESTING` - Investing * `FINANCING` - Financing
  */

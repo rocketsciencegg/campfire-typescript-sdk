@@ -1,6 +1,6 @@
 {
   "name": "campfire-typescript-sdk",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "TypeScript SDK for the Campfire API, auto-generated from OpenAPI spec",
   "author": "Rocket Science",
   "repository": {
@@ -20,14 +20,34 @@
   },
   "packageManager": "pnpm@12.26.0",
   "main": "./dist/index.js",
+  "module": "./dist/esm/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.js"
+    },
+    "./dist": "./dist/index.js",
+    "./dist/*.js": "./dist/*.js",
+    "./dist/*.d.ts": "./dist/*.d.ts",
+    "./dist/*": "./dist/*.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc"
+    "build": "rm -rf dist && tsc && tsc -p tsconfig.esm.json && cp scripts/esm-package.json dist/esm/package.json"
   },
   "dependencies": {
     "axios": "^1.22.0"

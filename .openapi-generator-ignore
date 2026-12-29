@@ -7,6 +7,7 @@ campfire.json
 .github/**
 package.json
 tsconfig.json
+tsconfig.esm.json
 .gitignore
 .npmignore
 .node-version
